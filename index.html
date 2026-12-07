@@ -4,13 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Airtable | Connected Apps, AI Workflows &amp; Collaborative Workspaces</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Poppins, Space Grotesk, Playfair Display & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
@@ -22,17 +19,20 @@
     }
 
     body {
-      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #0f172a;
       background-color: #ffffff;
       overflow-x: hidden;
+    }
+
+    .font-inter {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Smooth Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
       height: 7px;
@@ -41,11 +41,11 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: rgba(148, 163, 184, 0.45);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+      background: rgba(148, 163, 184, 0.75);
     }
 
     /* Hero Card Simulated Cursor & Animations */
@@ -120,7 +120,6 @@
       transform: translateY(-1px);
     }
 
-    /* Fade Transitions */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -155,7 +154,6 @@
     <!-- 2. STICKY GLASSMORPHIC NAVIGATION HEADER -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
       <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between">
-        <!-- Left: Logo + Nav -->
         <div class="flex items-center gap-8">
           <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2.5 focus:outline-none">
             <svg viewBox="0 0 36 32" fill="none" class="w-8 h-7" xmlns="http://www.w3.org/2000/svg">
@@ -199,7 +197,6 @@
           </nav>
         </div>
 
-        <!-- Right: CTA Buttons -->
         <div class="hidden md:flex items-center gap-2.5">
           <button onclick="openDemoModal()"
             class="px-4 py-2 rounded-lg text-[14px] font-semibold text-slate-800 border border-slate-300 hover:border-slate-400 hover:bg-slate-50 transition-all">
@@ -215,7 +212,6 @@
           </button>
         </div>
 
-        <!-- Mobile Menu Button -->
         <div class="flex items-center gap-2 md:hidden">
           <button onclick="navigateToScreen('dashboard')"
             class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#166ee1] text-white">
@@ -228,7 +224,7 @@
         </div>
       </div>
 
-      <!-- Interactive Mega Menu Container -->
+      <!-- Interactive Mega Menu -->
       <div id="mega-menu-panel" class="hidden border-t border-slate-200 bg-white shadow-2xl">
         <div id="mega-menu-content" class="max-w-[1280px] mx-auto px-8 py-8 grid grid-cols-12 gap-8"></div>
       </div>
@@ -259,7 +255,6 @@
           Build AI-powered workflows that unify data, maximize collaboration, and set your teams up for long-term success. No code required.
         </p>
 
-        <!-- Dual CTA Buttons -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
           <button onclick="navigateToScreen('dashboard', null, 'Welcome to your Airtable Workspace!')"
             class="w-full sm:w-auto px-7 py-3.5 rounded-xl text-[15px] font-semibold bg-[#166ee1] hover:bg-[#1259b8] text-white shadow-lg shadow-blue-600/20 transition-all inline-flex items-center justify-center gap-2">
@@ -286,9 +281,8 @@
             </svg>
           </div>
 
-          <!-- Top Window Bar (#166ee1 Blue matching screenshot) -->
+          <!-- Top Window Bar (#166ee1 Blue) -->
           <div class="bg-[#166ee1] text-white px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 relative">
-            <!-- Left Window Dots + Vertical Divider + Title -->
             <div class="flex items-center gap-3">
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-white/35"></span>
@@ -299,7 +293,7 @@
               <span class="font-bold text-xs sm:text-sm tracking-tight">Q4 Product Launch &amp; Ops</span>
             </div>
 
-            <!-- Centered Pill Tabs (Grid, Kanban, Interface, Omni AI) -->
+            <!-- Centered Pill Tabs -->
             <div id="hero-tab-bar" class="relative flex items-center gap-1 bg-black/20 p-1 rounded-xl text-xs">
               <button id="hero-tab-grid" onclick="selectHeroTab('grid', true)"
                 class="hero-tab-btn relative z-10 px-3.5 py-1.5 rounded-lg font-semibold bg-white text-slate-900 shadow-xs transition-all">
@@ -319,14 +313,12 @@
               </button>
             </div>
 
-            <!-- Right Button: Open Live Base -->
             <button onclick="navigateToScreen('base', 'base_q4', 'Opened Q4 Product Launch & Ops Live Base')"
               class="px-3.5 py-1.5 rounded-lg bg-white text-[#166ee1] hover:bg-blue-50 text-xs font-bold inline-flex items-center gap-1.5 shadow-2xs transition-colors">
               <span>Open Live Base</span>
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </button>
 
-            <!-- Autoplay Progress Line at bottom of blue header -->
             <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-black/15">
               <div id="hero-progress-bar" class="h-full bg-[#18bfff] transition-all duration-300" style="width: 25%;"></div>
             </div>
@@ -334,8 +326,7 @@
 
           <!-- HERO VIEWPORT CONTENT -->
           <div class="p-4 sm:p-6 bg-[#f8fafc] min-h-[225px]">
-
-            <!-- TAB 1: CONNECTED GRID (Exact match to screenshot) -->
+            <!-- TAB 1: CONNECTED GRID -->
             <div id="hero-view-grid" class="hero-view-pane bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
               <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2 font-semibold text-slate-800">
@@ -360,7 +351,6 @@
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-200">
-                    <!-- Row 1 -->
                     <tr class="hover:bg-slate-50/90 transition-colors">
                       <td class="py-3 px-4 font-semibold text-slate-900 border-r border-slate-200">
                         Ari Fitriansyah &mdash; Kickoff &amp; Scope Alignment
@@ -381,7 +371,6 @@
                       <td class="py-3 px-4 text-slate-600 border-r border-slate-200 font-mono-code text-[11px]">2026-12-12</td>
                       <td id="hero-row1-budget" class="py-3 px-4 font-mono-code font-semibold text-slate-800">$12,000</td>
                     </tr>
-                    <!-- Row 2 -->
                     <tr class="hover:bg-slate-50/90 transition-colors">
                       <td class="py-3 px-4 font-semibold text-slate-900 border-r border-slate-200">
                         Active Campaigns &mdash; Core Execution &amp; Review
@@ -492,7 +481,6 @@
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -507,59 +495,47 @@
 
         <div class="marquee-viewport marquee-mask w-full overflow-hidden relative py-1">
           <div class="marquee-track flex items-center">
-            <!-- Set A (10 Dummy Company Logos) -->
             <div class="flex items-center gap-12 sm:gap-16 md:gap-20 pr-12 sm:pr-16 md:pr-20 shrink-0">
-              <!-- 1. veloce -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h5.2l3.8 11.4L15.8 4H21l-6.6 16H9.6L3 4z"/></svg>
                 <span class="font-extrabold italic text-[22px] tracking-[-0.03em] lowercase">veloce</span>
               </div>
-              <!-- 2. NORTHSTAR -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1z"/></svg>
                 <span style="font-family: 'Space Grotesk', sans-serif;" class="font-bold text-[19px] tracking-[0.15em] uppercase">NORTHSTAR</span>
               </div>
-              <!-- 3. KINETIX -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <span style="font-family: 'Playfair Display', Georgia, serif;" class="font-extrabold text-[22px] tracking-[0.08em] uppercase">KINETIX</span>
               </div>
-              <!-- 4. Aeris -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="8"/><path d="M7 15c2.5-4 7.5-4 10 0" stroke-linecap="round"/></svg>
                 <span class="font-bold text-[21px] tracking-[-0.025em]">Aeris</span>
               </div>
-              <!-- 5. NEXA -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="18" rx="1.5" fill-opacity="0.55"/></svg>
                 <span style="font-family: 'Space Grotesk', sans-serif;" class="font-bold text-[21px] tracking-[0.06em] uppercase">NEXA</span>
               </div>
-              <!-- 6. SOLARIS -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 <span class="font-extrabold text-[19px] tracking-[0.11em] uppercase">SOLARIS</span>
               </div>
-              <!-- 7. Lumina -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4v12h10v4H5V4z"/></svg>
                 <span class="font-bold text-[21px] tracking-[-0.02em]">Lumina</span>
               </div>
-              <!-- 8. STRATOS -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <span class="font-mono-code font-bold text-[18px] tracking-[0.18em] uppercase">STRATOS</span>
               </div>
-              <!-- 9. Aetheris -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 3 21 19 3 19" stroke-linejoin="round"/></svg>
                 <span style="font-family: 'Space Grotesk', sans-serif;" class="font-bold text-[20px] tracking-[-0.01em]">Aetheris</span>
               </div>
-              <!-- 10. ORBITAL -->
               <div class="dummy-logo inline-flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
                 <span class="font-extrabold text-[18px] tracking-[0.14em] uppercase">ORBITAL</span>
               </div>
             </div>
 
-            <!-- Set B (Duplicate for Seamless Infinite Loop) -->
             <div aria-hidden="true" class="flex items-center gap-12 sm:gap-16 md:gap-20 pr-12 sm:pr-16 md:pr-20 shrink-0">
               <div class="dummy-logo inline-flex items-center gap-2"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h5.2l3.8 11.4L15.8 4H21l-6.6 16H9.6L3 4z"/></svg><span class="font-extrabold italic text-[22px] tracking-[-0.03em] lowercase">veloce</span></div>
               <div class="dummy-logo inline-flex items-center gap-2"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1z"/></svg><span style="font-family: 'Space Grotesk', sans-serif;" class="font-bold text-[19px] tracking-[0.15em] uppercase">NORTHSTAR</span></div>
@@ -588,7 +564,6 @@
         </p>
       </div>
 
-      <!-- 4 Numbered Tabs -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
         <button onclick="selectPillarTab('01')" id="pillar-btn-01"
           class="pillar-tab-btn p-4 rounded-2xl border text-left transition-all bg-[#0f172a] text-white border-[#0f172a] shadow-lg">
@@ -619,7 +594,7 @@
         </button>
       </div>
 
-      <!-- Pillar 01 Content: AI app building -->
+      <!-- Pillar 01 -->
       <div id="pillar-pane-01" class="pillar-pane bg-[#f8fafc] border border-slate-200 rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 space-y-4">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-[#166ee1]">01 &bull; AI app building</span>
@@ -637,13 +612,13 @@
         </div>
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-md space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <span class="text-xs font-bold text-slate-800">Generated App Blueprint &bull; Product Launch Hub</span>
+            <span class="text-xs font-bold text-slate-800">Generated App Blueprint &bull; ECOMMERCE-TEMPUR-DAP FAIR 2026</span>
             <span class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">Ready to deploy</span>
           </div>
           <div class="grid grid-cols-3 gap-3 text-center">
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-lg font-extrabold text-slate-900">3 Tables</div>
-              <div class="text-[11px] text-slate-500">Relational Schema</div>
+              <div class="text-lg font-extrabold text-slate-900">12 Tables</div>
+              <div class="text-[11px] text-slate-500">January &ndash; December</div>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
               <div class="text-lg font-extrabold text-slate-900">5 Views</div>
@@ -656,7 +631,7 @@
           </div>
           <div class="space-y-2 text-xs">
             <div class="px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
-              <span class="font-medium text-slate-700">Deliverable Tracker + Budget Rollups</span>
+              <span class="font-medium text-slate-700">Campaign Tracker + Ticket Number &amp; Brand Tags</span>
               <span class="text-emerald-600 font-semibold">&#10003; Active</span>
             </div>
             <div class="px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between">
@@ -667,7 +642,7 @@
         </div>
       </div>
 
-      <!-- Pillar 02 Content: Agents at Scale -->
+      <!-- Pillar 02 -->
       <div id="pillar-pane-02" class="pillar-pane hidden bg-[#f8fafc] border border-slate-200 rounded-3xl p-6 sm:p-10 space-y-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="max-w-2xl space-y-2">
@@ -696,7 +671,7 @@
                   <th class="py-3 px-4">Agent Status</th>
                 </tr>
               </thead>
-              <tbody id="landing-agent-tbody" class="divide-y divide-slate-200">
+              <tbody class="divide-y divide-slate-200">
                 <tr>
                   <td class="py-3 px-4 font-bold text-slate-900">Veloce Technologies</td>
                   <td class="py-3 px-4 text-slate-600">Expanded product org by 320 seats</td>
@@ -717,7 +692,7 @@
         </div>
       </div>
 
-      <!-- Pillar 03 Content: Meet Omni -->
+      <!-- Pillar 03 -->
       <div id="pillar-pane-03" class="pillar-pane hidden bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 space-y-4">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-[#18bfff]">03 &bull; Meet Omni</span>
@@ -749,7 +724,7 @@
         </div>
       </div>
 
-      <!-- Pillar 04 Content: Enterprise capabilities -->
+      <!-- Pillar 04 -->
       <div id="pillar-pane-04" class="pillar-pane hidden bg-[#f8fafc] border border-slate-200 rounded-3xl p-6 sm:p-10">
         <div class="max-w-3xl mb-8">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-800 mb-3">04 &bull; Enterprise capabilities</span>
@@ -827,7 +802,7 @@
       </div>
     </section>
 
-    <!-- 7. SECTION: "The path to 10x every person in your organization" (AI PLAYS) -->
+    <!-- 7. AI PLAYS SECTION -->
     <section id="section-ai-plays" class="py-24 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="max-w-2xl">
@@ -844,7 +819,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Play 1 -->
         <div class="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-xl hover:border-blue-300 transition-all flex flex-col justify-between">
           <div>
             <div class="h-2 bg-gradient-to-r from-blue-600 to-indigo-600"></div>
@@ -855,7 +829,7 @@
             </div>
           </div>
           <div class="px-7 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-            <button onclick="navigateToScreen('base', 'base_mkt', 'Loaded Marketing Campaigns AI Play')"
+            <button onclick="navigateToScreen('base', 'base_ecommerce', 'Opened ECOMMERCE-TEMPUR-DAP FAIR 2026')"
               class="text-sm font-bold text-[#166ee1] inline-flex items-center gap-1.5">
               <span>Explore AI Play in Base</span>
               <span>&rarr;</span>
@@ -863,7 +837,6 @@
           </div>
         </div>
 
-        <!-- Play 2 -->
         <div class="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-xl hover:border-emerald-300 transition-all flex flex-col justify-between">
           <div>
             <div class="h-2 bg-gradient-to-r from-emerald-600 to-teal-600"></div>
@@ -882,7 +855,6 @@
           </div>
         </div>
 
-        <!-- Play 3 -->
         <div class="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-xl hover:border-purple-300 transition-all flex flex-col justify-between">
           <div>
             <div class="h-2 bg-gradient-to-r from-purple-600 to-pink-600"></div>
@@ -901,7 +873,6 @@
           </div>
         </div>
 
-        <!-- Play 4 -->
         <div class="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-xl hover:border-amber-300 transition-all flex flex-col justify-between">
           <div>
             <div class="h-2 bg-gradient-to-r from-amber-500 to-rose-600"></div>
@@ -912,7 +883,7 @@
             </div>
           </div>
           <div class="px-7 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-            <button onclick="navigateToScreen('base', 'base_mkt', 'Loaded Localization AI Play')"
+            <button onclick="navigateToScreen('base', 'base_ecommerce', 'Loaded Localization AI Play')"
               class="text-sm font-bold text-[#166ee1] inline-flex items-center gap-1.5">
               <span>Explore AI Play in Base</span>
               <span>&rarr;</span>
@@ -922,7 +893,7 @@
       </div>
     </section>
 
-    <!-- 8. RESOURCES TO INSPIRE & ANGELA YANES TESTIMONIAL -->
+    <!-- 8. RESOURCES & ANGELA YANES TESTIMONIAL -->
     <section class="py-20 bg-[#f8fafc] border-y border-slate-200/80 px-4 sm:px-6 lg:px-8">
       <div class="max-w-[1240px] mx-auto">
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-10">Resources to inspire</h2>
@@ -947,7 +918,6 @@
           </div>
         </div>
 
-        <!-- Angela Yanes Quote Banner -->
         <div class="rounded-3xl bg-gradient-to-br from-[#eef2ff] via-white to-[#f0fdfa] border border-slate-200 p-8 sm:p-14 text-center shadow-2xs">
           <blockquote class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-snug max-w-3xl mx-auto mb-6">
             &ldquo;Airtable makes it easy to deliver AI insights to every team quickly and without complex builds.&rdquo;
@@ -969,17 +939,17 @@
               <li><button onclick="navigateToScreen('dashboard')" class="hover:text-[#166ee1]">AI App Building</button></li>
               <li><button onclick="navigateToScreen('dashboard')" class="hover:text-[#166ee1]">AI Agents</button></li>
               <li><button onclick="navigateToScreen('dashboard')" class="hover:text-[#166ee1]">HyperDB</button></li>
-              <li><button onclick="navigateToScreen('base', 'base_q4', 'Opened Automations', 'automations')" class="hover:text-[#166ee1]">Automations</button></li>
-              <li><button onclick="navigateToScreen('base', 'base_q4', 'Opened Interfaces', 'interfaces')" class="hover:text-[#166ee1]">Interfaces</button></li>
+              <li><button onclick="navigateToScreen('base', 'base_ecommerce', 'Opened Automations', 'automations')" class="hover:text-[#166ee1]">Automations</button></li>
+              <li><button onclick="navigateToScreen('base', 'base_ecommerce', 'Opened Interfaces', 'interfaces')" class="hover:text-[#166ee1]">Interfaces</button></li>
             </ul>
           </div>
           <div>
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">Solutions</h4>
             <ul class="space-y-2.5 text-xs text-slate-600">
               <li><button onclick="navigateToScreen('base', 'base_q4')" class="hover:text-[#166ee1]">Product</button></li>
-              <li><button onclick="navigateToScreen('base', 'base_mkt')" class="hover:text-[#166ee1]">Marketing</button></li>
+              <li><button onclick="navigateToScreen('base', 'base_ecommerce')" class="hover:text-[#166ee1]">Marketing</button></li>
               <li><button onclick="navigateToScreen('base', 'base_q4')" class="hover:text-[#166ee1]">Project Management</button></li>
-              <li><button onclick="navigateToScreen('base', 'base_q4')" class="hover:text-[#166ee1]">Operations</button></li>
+              <li><button onclick="navigateToScreen('base', 'base_ecommerce')" class="hover:text-[#166ee1]">Operations</button></li>
               <li><button onclick="navigateToScreen('dashboard')" class="hover:text-[#166ee1]">Finance &amp; Sales</button></li>
             </ul>
           </div>
@@ -1037,8 +1007,7 @@
   <!-- ===================================================================== -->
   <!-- SCREEN 2: AIRTABLE HOME DASHBOARD (WORKSPACE & BASE MANAGER)          -->
   <!-- ===================================================================== -->
-  <div id="screen-dashboard" class="hidden h-screen w-screen overflow-hidden flex flex-col bg-[#f8fafc]">
-    <!-- Top Dashboard Header -->
+  <div id="screen-dashboard" class="hidden h-screen w-screen overflow-hidden flex flex-col bg-[#f8fafc] font-inter">
     <header class="h-[56px] bg-white border-b border-slate-200 px-4 flex items-center justify-between shrink-0">
       <div class="flex items-center gap-3">
         <button onclick="toggleDashboardSidebar()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600" title="Toggle sidebar">
@@ -1054,7 +1023,6 @@
         </button>
       </div>
 
-      <!-- Center Global Search (Cmd+K) -->
       <div class="flex-1 max-w-md mx-4">
         <div class="relative">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -1065,23 +1033,20 @@
         </div>
       </div>
 
-      <!-- Right: Landing Link + User Profile -->
       <div class="flex items-center gap-3">
         <button onclick="navigateToScreen('landing')"
           class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-[#166ee1]"></i>
-          <span class="hidden sm:inline">Airtable.com Home</span>
+          <span class="hidden sm:inline">Back to Airtable.com</span>
         </button>
-        <div title="Rina Wijaya (Product Manager)"
-          class="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center cursor-pointer">
-          RW
+        <div title="Ari Fitriansyah (Creative & Product Lead)"
+          class="w-8 h-8 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center cursor-pointer">
+          AF
         </div>
       </div>
     </header>
 
-    <!-- Dashboard Body -->
     <div class="flex-1 flex overflow-hidden">
-      <!-- Left Navigation Sidebar -->
       <aside id="dash-sidebar" class="w-[260px] shrink-0 bg-white border-r border-slate-200 flex flex-col justify-between p-3 overflow-y-auto">
         <div class="space-y-4">
           <div class="space-y-1">
@@ -1100,7 +1065,7 @@
               <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
               <span>Shared</span>
             </button>
-            <button onclick="openCreateBaseModal(null, 'template')"
+            <button onclick="openCreateBaseModal(null, 'campaign')"
               class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2.5">
               <i data-lucide="layout-template" class="w-4 h-4 text-purple-500"></i>
               <span>Templates and apps</span>
@@ -1119,7 +1084,6 @@
           </div>
         </div>
 
-        <!-- Bottom Sidebar Create CTA -->
         <div class="pt-3 border-t border-slate-200 space-y-2">
           <button onclick="openCreateBaseModal()"
             class="w-full py-2.5 px-3 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-colors">
@@ -1129,7 +1093,6 @@
         </div>
       </aside>
 
-      <!-- Main Workspaces & Bases Canvas -->
       <main class="flex-1 overflow-y-auto p-6 sm:p-8">
         <div class="max-w-6xl mx-auto space-y-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1151,7 +1114,6 @@
             </div>
           </div>
 
-          <!-- Starred Bases Section -->
           <div id="dash-starred-section" class="space-y-3">
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
               <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i>
@@ -1160,7 +1122,6 @@
             <div id="dash-starred-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           </div>
 
-          <!-- Workspaces Container -->
           <div id="dash-workspaces-container" class="space-y-8"></div>
         </div>
       </main>
@@ -1169,295 +1130,393 @@
 
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 3: INSIDE AN AIRTABLE BASE (FULL MULTI-VIEW APP)               -->
+  <!-- SCREEN 3: INSIDE AN AIRTABLE BASE (100% AUTHENTIC AIRTABLE UI)         -->
   <!-- ===================================================================== -->
-  <div id="screen-base" class="hidden h-screen w-screen overflow-hidden flex flex-col bg-white select-none">
-    <!-- 1. Color-Matched Base Top Header -->
-    <header id="base-top-header" class="h-[54px] bg-[#166ee1] text-white px-4 flex items-center justify-between shrink-0 transition-colors">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Back to Dashboard (Screen 2) -->
-        <button onclick="navigateToScreen('dashboard')" title="Back to Airtable Home Workspaces"
-          class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition-colors">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+  <div id="screen-base" class="hidden h-screen w-screen overflow-hidden flex font-inter select-none">
+
+    <!-- A. FAR-LEFT VERTICAL ICON RAIL (44px WIDE) -->
+    <aside id="base-icon-rail" class="w-[44px] shrink-0 bg-[#131519] border-r border-[#2b2f38] flex flex-col items-center justify-between py-2.5 z-30">
+      <!-- Top Icons: Airtable Home + Omni AI -->
+      <div class="flex flex-col items-center gap-3">
+        <button onclick="navigateToScreen('dashboard')" title="Back to Airtable Home"
+          class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center transition-colors">
+          <svg viewBox="0 0 36 32" fill="none" class="w-5 h-5">
+            <path d="M16.65 1.15C17.48 0.81 18.52 0.81 19.35 1.15L32.85 6.65C33.72 7.01 33.72 8.24 32.85 8.6L19.35 14.1C18.52 14.44 17.48 14.44 16.65 14.1L3.15 8.6C2.28 8.24 2.28 7.01 3.15 6.65L16.65 1.15Z" fill="#FCB400"/>
+            <path d="M19.2 16.45V29.35C19.2 30.12 19.98 30.65 20.7 30.36L34.1 24.9C34.55 24.71 34.85 24.27 34.85 23.78V10.88C34.85 10.11 34.07 9.58 33.35 9.87L19.95 15.33C19.5 15.52 19.2 15.96 19.2 16.45Z" fill="#18BFFF"/>
+            <path d="M16.8 16.45V29.35C16.8 30.12 16.02 30.65 15.3 30.36L1.9 24.9C1.45 24.71 1.15 24.27 1.15 23.78V10.88C1.15 10.11 1.93 9.58 2.65 9.87L16.05 15.33C16.5 15.52 16.8 15.96 16.8 16.45Z" fill="#F82B60"/>
+          </svg>
         </button>
 
-        <!-- Base Color/Icon Picker Button -->
-        <div class="relative">
-          <button onclick="toggleBaseColorPopover()" id="base-icon-btn"
-            class="w-8 h-8 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-sm">
-            <i data-lucide="layers" class="w-4 h-4"></i>
-          </button>
-          <div id="base-color-popover" class="hidden absolute left-0 top-10 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 p-3 z-50 w-56">
-            <div class="text-xs font-bold text-slate-700 mb-2">Base Accent Color</div>
-            <div class="flex items-center gap-2">
-              <button onclick="changeActiveBaseColor('#166ee1')" class="w-7 h-7 rounded-full bg-[#166ee1]"></button>
-              <button onclick="changeActiveBaseColor('#0d9488')" class="w-7 h-7 rounded-full bg-[#0d9488]"></button>
-              <button onclick="changeActiveBaseColor('#7c3aed')" class="w-7 h-7 rounded-full bg-[#7c3aed]"></button>
-              <button onclick="changeActiveBaseColor('#e11d48')" class="w-7 h-7 rounded-full bg-[#e11d48]"></button>
-              <button onclick="changeActiveBaseColor('#d97706')" class="w-7 h-7 rounded-full bg-[#d97706]"></button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Inline Editable Base Title -->
-        <div class="flex flex-col min-w-0">
-          <input id="base-title-input" type="text" onchange="renameActiveBase(this.value)"
-            class="bg-transparent hover:bg-white/10 focus:bg-white/20 text-white font-bold text-[15px] px-1.5 py-0.5 -mx-1.5 rounded focus:outline-none truncate max-w-[200px] sm:max-w-xs" />
-          <div class="flex items-center gap-2 text-[11px] text-white/80">
-            <span id="base-workspace-label">Product &amp; Operations</span>
-            <span>&bull;</span>
-            <span id="base-save-indicator">All changes saved</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Center Mode Switcher: Data, Automations, Interfaces, Forms -->
-      <nav class="hidden md:flex items-center gap-1">
-        <button onclick="switchBaseMode('data')" id="base-mode-data"
-          class="base-mode-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-black/25 text-white">Data</button>
-        <button onclick="switchBaseMode('automations')" id="base-mode-automations"
-          class="base-mode-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-white/85 hover:bg-white/10">Automations</button>
-        <button onclick="switchBaseMode('interfaces')" id="base-mode-interfaces"
-          class="base-mode-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-white/85 hover:bg-white/10">Interfaces</button>
-        <button onclick="switchBaseMode('forms')" id="base-mode-forms"
-          class="base-mode-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-white/85 hover:bg-white/10">Forms</button>
-      </nav>
-
-      <!-- Right Actions: Omni AI Assistant, Homepage Link, Share -->
-      <div class="flex items-center gap-2">
-        <button onclick="toggleOmniDrawer()"
-          class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white inline-flex items-center gap-1.5">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Omni AI</span>
-        </button>
-        <button onclick="navigateToScreen('landing')" title="Airtable.com Homepage"
-          class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-white/15 hover:bg-white/25 text-white hidden lg:inline-flex items-center gap-1">
-          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-          <span>Homepage</span>
-        </button>
-        <button onclick="showToast('Shareable collaboration link copied to clipboard!')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-900 hover:bg-slate-100 inline-flex items-center gap-1.5 shadow-2xs">
-          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-          <span>Share</span>
+        <button onclick="toggleOmniDrawer()" title="Omni AI Assistant"
+          class="w-8 h-8 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
         </button>
       </div>
-    </header>
 
-    <!-- 2. Multi-Table Tabs Bar -->
-    <div class="h-[34px] bg-black/[0.04] border-b border-slate-200 px-3 flex items-center justify-between shrink-0">
-      <div id="base-table-tabs" class="flex items-center h-full overflow-x-auto"></div>
-      <button onclick="openAddTablePrompt()"
-        class="px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 inline-flex items-center gap-1 shrink-0">
-        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-        <span>Add or import</span>
-      </button>
-    </div>
-
-    <!-- 3. MODE: DATA (TOOLBAR + VIEWS SIDEBAR + MULTI-VIEW WORKSPACE) -->
-    <div id="base-pane-data" class="flex-1 flex flex-col overflow-hidden">
-      <!-- Data Toolbar -->
-      <div class="h-[44px] bg-white border-b border-slate-200 px-3 flex items-center justify-between gap-2 shrink-0 overflow-x-auto">
-        <div class="flex items-center gap-1.5">
-          <button onclick="toggleBaseViewsSidebar()"
-            class="px-2.5 py-1.5 rounded hover:bg-slate-100 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 border border-slate-200">
-            <i data-lucide="panel-left" class="w-3.5 h-3.5 text-slate-500"></i>
-            <span>Views</span>
-          </button>
-
-          <div class="h-4 w-[1px] bg-slate-200 mx-1"></div>
-
-          <!-- Filter Status -->
-          <select id="base-filter-status" onchange="renderBaseWorkspace()"
-            class="px-2.5 py-1.5 rounded text-xs font-medium text-slate-700 hover:bg-slate-100 border border-transparent focus:border-slate-300 bg-transparent cursor-pointer">
-            <option value="ALL">Filter: All Statuses</option>
-            <option value="To do">Status: To do</option>
-            <option value="In progress">Status: In progress</option>
-            <option value="In review">Status: In review</option>
-            <option value="Done">Status: Done</option>
-          </select>
-
-          <!-- Group Toggle -->
-          <button onclick="toggleBaseGroupByStatus()" id="base-group-btn"
-            class="px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-100 inline-flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-            <span>Group</span>
-          </button>
-
-          <!-- Sort Toggle -->
-          <button onclick="toggleBaseSort()" id="base-sort-btn"
-            class="px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-100 inline-flex items-center gap-1.5">
-            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
-            <span>Sort</span>
-          </button>
-
-          <!-- Add Field Button -->
-          <button onclick="openAddFieldModal()"
-            class="px-2.5 py-1.5 rounded text-xs font-semibold text-[#166ee1] hover:bg-blue-50 inline-flex items-center gap-1">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>Add field</span>
-          </button>
-        </div>
-
-        <!-- Search Records -->
-        <div class="relative">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-          <input id="base-record-search" type="text" oninput="renderBaseWorkspace()"
-            placeholder="Find in view..."
-            class="pl-8 pr-3 py-1 text-xs bg-slate-100 focus:bg-white border border-transparent focus:border-[#166ee1] rounded-md w-40 sm:w-52 focus:outline-none" />
+      <!-- Bottom Utility Icons: Theme Toggle, Help, Integrations, Bell, Avatar -->
+      <div class="flex flex-col items-center gap-2.5">
+        <button onclick="toggleBaseDarkMode()" title="Switch Dark / Light Mode"
+          class="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+          <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+        </button>
+        <button onclick="showToast('Keyboard shortcuts: Cmd+K Search, Click cell to edit, Click Expand for comments')" title="Help"
+          class="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+        </button>
+        <button onclick="showToast('Connected integrations: Slack, WhatsApp Alerts, Claude MCP')" title="Integrations"
+          class="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+        </button>
+        <button onclick="showToast('No unread notifications')" title="Notifications"
+          class="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+          <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+        </button>
+        <div title="Ari Fitriansyah"
+          class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-600 to-orange-400 text-white text-[10px] font-bold flex items-center justify-center mt-0.5 ring-1 ring-white/25 cursor-pointer">
+          AF
         </div>
       </div>
+    </aside>
 
-      <!-- Main Split: Views Sidebar + View Canvas -->
-      <div class="flex-1 flex overflow-hidden">
-        <aside id="base-views-sidebar" class="w-[225px] shrink-0 bg-[#fbfbfc] border-r border-slate-200 p-2.5 flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Views</div>
-            <button onclick="switchBaseView('grid')" id="view-btn-grid"
-              class="base-view-btn w-full px-2.5 py-1.5 rounded-md text-xs font-semibold bg-blue-50 text-[#166ee1] flex items-center gap-2">
-              <i data-lucide="table" class="w-3.5 h-3.5"></i>
-              <span>Grid view</span>
-            </button>
-            <button onclick="switchBaseView('kanban')" id="view-btn-kanban"
-              class="base-view-btn w-full px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2">
-              <i data-lucide="columns" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>Kanban board</span>
-            </button>
-            <button onclick="switchBaseView('calendar')" id="view-btn-calendar"
-              class="base-view-btn w-full px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2">
-              <i data-lucide="calendar" class="w-3.5 h-3.5 text-rose-600"></i>
-              <span>Calendar view</span>
-            </button>
-            <button onclick="switchBaseView('gallery')" id="view-btn-gallery"
-              class="base-view-btn w-full px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2">
-              <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-purple-600"></i>
-              <span>Gallery view</span>
-            </button>
-            <button onclick="switchBaseView('timeline')" id="view-btn-timeline"
-              class="base-view-btn w-full px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2">
-              <i data-lucide="gantt-chart" class="w-3.5 h-3.5 text-amber-600"></i>
-              <span>Timeline / Gantt</span>
-            </button>
-          </div>
+    <!-- B. MAIN BASE CONTENT SHELL -->
+    <div id="base-main-shell" class="flex-1 flex flex-col min-w-0 bg-[#181a1f] text-slate-100">
 
-          <div class="pt-3 border-t border-slate-200 text-[11px] text-slate-400 px-2">
-            Synced in real time &bull; LocalStorage persisted
-          </div>
-        </aside>
-
-        <!-- Dynamic View Canvas -->
-        <div id="base-view-canvas" class="flex-1 flex flex-col overflow-hidden bg-[#f8fafc]"></div>
-      </div>
-    </div>
-
-    <!-- 4. MODE: AUTOMATIONS -->
-    <div id="base-pane-automations" class="hidden flex-1 overflow-y-auto bg-[#f8fafc] p-6 sm:p-10">
-      <div class="max-w-4xl mx-auto space-y-6">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-xl font-extrabold text-slate-900">Automations</h2>
-            <p class="text-xs text-slate-500">Create custom trigger-and-action workflows for this base.</p>
-          </div>
-          <button onclick="addNewAutomationRule()"
-            class="px-4 py-2 rounded-xl bg-[#166ee1] text-white text-xs font-bold inline-flex items-center gap-1.5">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>New automation</span>
+      <!-- 1. TOP BASE HEADER BAR -->
+      <header id="base-top-header" class="h-[48px] bg-[#181a1f] border-b border-[#2b2f38] px-3.5 flex items-center justify-between shrink-0">
+        <!-- Left: Base Icon + Base Title Dropdown -->
+        <div class="flex items-center gap-2 min-w-0 relative">
+          <button onclick="toggleBaseSettingsPopover()" id="base-badge-icon"
+            class="w-7 h-7 rounded-md bg-[#0ea5e9] text-white flex items-center justify-center shrink-0 shadow-2xs">
+            <i data-lucide="target" class="w-4 h-4"></i>
           </button>
-        </div>
-        <div id="automations-list" class="space-y-4"></div>
-      </div>
-    </div>
 
-    <!-- 5. MODE: INTERFACES -->
-    <div id="base-pane-interfaces" class="hidden flex-1 overflow-y-auto bg-[#f8fafc] p-6 sm:p-10">
-      <div id="interfaces-dashboard-content" class="max-w-5xl mx-auto space-y-6"></div>
-    </div>
+          <button onclick="toggleBaseSettingsPopover()"
+            class="flex items-center gap-1.5 text-[14px] font-bold tracking-tight truncate hover:opacity-85">
+            <span id="base-header-title" class="truncate">ECOMMERCE-TEMPUR-DAP FAIR 2026</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-75 shrink-0"></i>
+          </button>
 
-    <!-- 6. MODE: FORMS -->
-    <div id="base-pane-forms" class="hidden flex-1 overflow-y-auto bg-[#f1f5f9] p-6 sm:p-10">
-      <div class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
-        <div class="h-3 bg-[#166ee1]"></div>
-        <form onsubmit="submitPublicIntakeForm(event)" class="p-6 sm:p-8 space-y-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#166ee1]">Airtable Intake Form</span>
-            <h2 class="text-xl font-extrabold text-slate-900 mt-1">Submit New Deliverable</h2>
-            <p class="text-xs text-slate-500">Submissions appear immediately inside your active Grid &amp; Kanban views.</p>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Deliverable / Task Name *</label>
-            <input id="form-input-title" type="text" required placeholder="e.g., Launch Q4 Partner Webinar"
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#166ee1]" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
+          <!-- Base Rename & Color Popover -->
+          <div id="base-settings-popover" class="hidden absolute left-0 top-9 w-72 bg-[#232730] border border-[#363b47] text-slate-100 rounded-xl shadow-2xl p-4 z-50 space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Assignee</label>
-              <select id="form-input-assignee" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
-                <option value="Rina Wijaya">Rina Wijaya</option>
-                <option value="Budi Santoso">Budi Santoso</option>
-                <option value="Citra Lestari">Citra Lestari</option>
-                <option value="Ari Fitriansyah">Ari Fitriansyah</option>
-              </select>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Base Name</label>
+              <input id="base-rename-input" type="text" onchange="renameActiveBase(this.value)"
+                class="w-full px-2.5 py-1.5 text-xs bg-[#181a1f] border border-[#363b47] rounded-lg text-white focus:outline-none focus:border-[#166ee1]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Due Date</label>
-              <input id="form-input-date" type="date" value="2026-12-24"
-                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" />
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">Base Icon Color</label>
+              <div class="flex items-center gap-2">
+                <button onclick="changeActiveBaseColor('#0ea5e9')" class="w-6 h-6 rounded-full bg-[#0ea5e9]"></button>
+                <button onclick="changeActiveBaseColor('#166ee1')" class="w-6 h-6 rounded-full bg-[#166ee1]"></button>
+                <button onclick="changeActiveBaseColor('#10b981')" class="w-6 h-6 rounded-full bg-[#10b981]"></button>
+                <button onclick="changeActiveBaseColor('#8b5cf6')" class="w-6 h-6 rounded-full bg-[#8b5cf6]"></button>
+                <button onclick="changeActiveBaseColor('#f43f5e')" class="w-6 h-6 rounded-full bg-[#f43f5e]"></button>
+              </div>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Estimated Budget (USD)</label>
-            <input id="form-input-budget" type="number" value="7500"
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-mono-code" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
-            <textarea id="form-input-notes" rows="2" placeholder="Additional context..."
-              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"></textarea>
-          </div>
-          <button type="submit"
-            class="w-full py-2.5 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold shadow-sm">
-            Submit Record to Table
-          </button>
-        </form>
-      </div>
-    </div>
+        </div>
 
-    <!-- OMNI AI SLIDE-OVER DRAWER INSIDE BASE -->
-    <div id="base-omni-drawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white border-l border-slate-200 shadow-2xl flex flex-col">
-      <div class="p-4 bg-[#0f172a] text-white flex items-center justify-between">
+        <!-- Center: Data, Automations, Interfaces, Forms with active underline -->
+        <nav class="hidden md:flex items-center gap-5 h-full">
+          <button onclick="switchBaseMode('data')" id="base-mode-data"
+            class="base-mode-btn h-full px-1 text-[13px] font-semibold border-b-2 border-[#3b82f6] text-white flex items-center">
+            Data
+          </button>
+          <button onclick="switchBaseMode('automations')" id="base-mode-automations"
+            class="base-mode-btn h-full px-1 text-[13px] font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center">
+            Automations
+          </button>
+          <button onclick="switchBaseMode('interfaces')" id="base-mode-interfaces"
+            class="base-mode-btn h-full px-1 text-[13px] font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center">
+            Interfaces
+          </button>
+          <button onclick="switchBaseMode('forms')" id="base-mode-forms"
+            class="base-mode-btn h-full px-1 text-[13px] font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center">
+            Forms
+          </button>
+        </nav>
+
+        <!-- Right Controls: History, Upgrade, Launch, Link, Share -->
         <div class="flex items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-[#18bfff]"></i>
-          <span class="text-sm font-bold">Omni AI Base Assistant</span>
+          <button onclick="showToast('Revision history: All changes synced automatically')" title="History"
+            class="p-1.5 rounded-md hover:bg-white/10 text-slate-400 hover:text-white hidden sm:flex">
+            <i data-lucide="history" class="w-3.5 h-3.5"></i>
+          </button>
+          <button onclick="showToast('Enterprise Scale features unlocked in this workspace')"
+            class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/15 text-xs font-medium">
+            <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i>
+            <span>Upgrade</span>
+          </button>
+          <button onclick="switchBaseMode('interfaces')"
+            class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/15 text-xs font-medium">
+            <i data-lucide="play" class="w-3 h-3"></i>
+            <span>Launch</span>
+          </button>
+          <button onclick="showToast('Base URL copied to clipboard!')" title="Copy base link"
+            class="p-1.5 rounded-md bg-white/10 hover:bg-white/15 text-slate-200">
+            <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <button onclick="showToast('Share dialog: Public & team permissions active')"
+            class="px-3 py-1 rounded-md bg-[#2d7ff9] hover:bg-blue-600 text-white text-xs font-semibold shadow-2xs">
+            Share
+          </button>
         </div>
-        <button onclick="toggleOmniDrawer()" class="p-1 rounded hover:bg-white/10">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="omni-chat-history" class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50 text-xs">
-        <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 leading-relaxed">
-          Hi! I&apos;m <strong>Omni</strong>. Ask me to summarize your current table, analyze budget allocation, or automatically generate new project deliverables.
+      </header>
+
+      <!-- 2. TABLE TAB BAR (January ... December v | + and Tools v on right) -->
+      <div id="base-table-bar" class="h-[32px] bg-[#131519] border-b border-[#2b2f38] px-3 flex items-center justify-between shrink-0">
+        <div class="flex items-center h-full overflow-x-auto no-scrollbar">
+          <div id="base-table-tabs" class="flex items-center h-full"></div>
+          <div class="h-3.5 w-[1px] bg-[#2b2f38] mx-1.5"></div>
+          <button onclick="openAddTablePrompt()" title="Add a new table"
+            class="px-2 h-full text-slate-400 hover:text-white flex items-center">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+          <button onclick="showToast('Table Tools: Manage fields, Schema, Extensions')"
+            class="hover:text-white inline-flex items-center gap-1 px-2 py-0.5 rounded">
+            <span>Tools</span>
+            <i data-lucide="chevron-down" class="w-3 h-3"></i>
+          </button>
         </div>
       </div>
-      <div class="p-3 border-t border-slate-200 bg-white space-y-2">
-        <div class="flex flex-wrap gap-1.5">
-          <button onclick="runBaseOmniAction('summarize')" class="px-2.5 py-1 rounded-full bg-blue-50 text-[#166ee1] text-[11px] font-semibold hover:bg-blue-100">Summarize table</button>
-          <button onclick="runBaseOmniAction('generate')" class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 text-[11px] font-semibold hover:bg-purple-100">+ Generate 2 AI tasks</button>
+
+      <!-- 3. DATA MODE CONTAINER -->
+      <div id="base-pane-data" class="flex-1 flex flex-col overflow-hidden">
+        <!-- View Toolbar -->
+        <div id="base-view-toolbar" class="h-[40px] bg-[#1f2229] border-b border-[#2b2f38] px-3 flex items-center justify-between gap-2 shrink-0 overflow-x-auto">
+          <!-- Left: Sidebar Toggle + View Switcher Dropdown -->
+          <div class="flex items-center gap-2">
+            <button onclick="toggleBaseViewsSidebar()" title="Toggle views sidebar"
+              class="p-1.5 rounded hover:bg-white/10 text-slate-300">
+              <i data-lucide="menu" class="w-3.5 h-3.5"></i>
+            </button>
+
+            <div class="relative">
+              <button onclick="toggleViewDropdown()" id="current-view-trigger"
+                class="px-2.5 py-1 rounded hover:bg-white/10 text-xs font-semibold inline-flex items-center gap-1.5">
+                <i data-lucide="table" class="w-3.5 h-3.5 text-[#3b82f6]"></i>
+                <span id="current-view-label">Grid view</span>
+                <i data-lucide="chevron-down" class="w-3 h-3 opacity-75"></i>
+              </button>
+
+              <!-- View Switcher Dropdown -->
+              <div id="view-switcher-dropdown" class="hidden absolute left-0 top-8 w-48 bg-[#232730] border border-[#363b47] text-slate-100 rounded-xl shadow-2xl p-1.5 z-50 space-y-0.5">
+                <button onclick="switchBaseView('grid', 'Grid view')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/10 flex items-center gap-2">
+                  <i data-lucide="table" class="w-3.5 h-3.5 text-blue-400"></i><span>Grid view</span>
+                </button>
+                <button onclick="switchBaseView('kanban', 'Kanban board')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/10 flex items-center gap-2">
+                  <i data-lucide="columns" class="w-3.5 h-3.5 text-emerald-400"></i><span>Kanban board</span>
+                </button>
+                <button onclick="switchBaseView('calendar', 'Calendar view')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/10 flex items-center gap-2">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-rose-400"></i><span>Calendar view</span>
+                </button>
+                <button onclick="switchBaseView('gallery', 'Gallery view')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/10 flex items-center gap-2">
+                  <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-purple-400"></i><span>Gallery view</span>
+                </button>
+                <button onclick="switchBaseView('timeline', 'Timeline / Gantt')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/10 flex items-center gap-2">
+                  <i data-lucide="gantt-chart" class="w-3.5 h-3.5 text-amber-400"></i><span>Timeline / Gantt</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Hide fields, Filter, Group, Sort, Color Team, Row Height, Share and sync, Search -->
+          <div class="flex items-center gap-1.5 text-xs">
+            <button onclick="toggleHideOptionalFields()" id="toolbar-hide-btn"
+              class="px-2 py-1 rounded hover:bg-white/10 text-slate-300 inline-flex items-center gap-1.5">
+              <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+              <span class="hidden md:inline">Hide fields</span>
+            </button>
+
+            <select id="base-filter-status" onchange="renderBaseWorkspace()"
+              class="px-2 py-1 rounded hover:bg-white/10 text-slate-300 bg-transparent focus:outline-none cursor-pointer">
+              <option value="ALL" class="bg-[#232730] text-white">Filter</option>
+              <option value="Upload via Ticket" class="bg-[#232730] text-white">Status: Upload via Ticket</option>
+              <option value="In progress" class="bg-[#232730] text-white">Status: In progress</option>
+              <option value="To do" class="bg-[#232730] text-white">Status: To do</option>
+              <option value="Done" class="bg-[#232730] text-white">Status: Done</option>
+            </select>
+
+            <button onclick="toggleBaseGroupByStatus()" id="base-group-btn"
+              class="px-2 py-1 rounded hover:bg-white/10 text-slate-300 inline-flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+              <span class="hidden md:inline">Group</span>
+            </button>
+
+            <button onclick="toggleBaseSort()" id="base-sort-btn"
+              class="px-2 py-1 rounded hover:bg-white/10 text-slate-300 inline-flex items-center gap-1.5">
+              <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+              <span class="hidden md:inline">Sort</span>
+            </button>
+
+            <!-- Color "Team" Badge matching screenshot -->
+            <button onclick="toggleRowColorAccent()" id="toolbar-color-btn"
+              class="px-2 py-1 rounded hover:bg-white/10 text-slate-300 inline-flex items-center gap-1.5">
+              <i data-lucide="paint-bucket" class="w-3.5 h-3.5"></i>
+              <span class="hidden lg:inline">Color</span>
+              <span class="px-2 py-0.2 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[10px] font-semibold inline-flex items-center gap-1">
+                <i data-lucide="users" class="w-2.5 h-2.5"></i> Team
+              </span>
+            </button>
+
+            <button onclick="toggleRowHeight()" title="Row height"
+              class="p-1.5 rounded hover:bg-white/10 text-slate-300 hidden lg:flex">
+              <i data-lucide="align-justify" class="w-3.5 h-3.5"></i>
+            </button>
+
+            <button onclick="showToast('Share and sync settings: Live sync enabled')"
+              class="px-2 py-1 rounded hover:bg-white/10 text-slate-300 hidden xl:inline-flex items-center gap-1.5">
+              <i data-lucide="share" class="w-3.5 h-3.5"></i>
+              <span>Share and sync</span>
+            </button>
+
+            <div class="relative ml-1">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2 top-1/2 -translate-y-1/2"></i>
+              <input id="base-record-search" type="text" oninput="renderBaseWorkspace()"
+                placeholder="Search..."
+                class="pl-7 pr-2 py-1 text-xs bg-white/5 focus:bg-white/10 border border-transparent focus:border-blue-500 rounded w-24 sm:w-36 focus:outline-none" />
+            </div>
+          </div>
         </div>
-        <form onsubmit="handleBaseOmniPrompt(event)" class="flex gap-2">
-          <input id="base-omni-input" type="text" placeholder="Ask Omni anything about this base..."
-            class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#166ee1]" />
-          <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#166ee1] text-white text-xs font-bold">Send</button>
-        </form>
+
+        <!-- Split Workspace: Optional Left Views Sidebar + Grid/Kanban/Calendar/Gallery/Timeline -->
+        <div class="flex-1 flex overflow-hidden relative">
+          <aside id="base-views-sidebar" class="hidden w-[220px] shrink-0 bg-[#181a1f] border-r border-[#2b2f38] p-2.5 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Views</div>
+              <button onclick="switchBaseView('grid', 'Grid view')" class="w-full text-left px-2.5 py-1.5 rounded text-xs hover:bg-white/10 flex items-center gap-2">
+                <i data-lucide="table" class="w-3.5 h-3.5 text-blue-400"></i><span>Grid view</span>
+              </button>
+              <button onclick="switchBaseView('kanban', 'Kanban board')" class="w-full text-left px-2.5 py-1.5 rounded text-xs hover:bg-white/10 flex items-center gap-2">
+                <i data-lucide="columns" class="w-3.5 h-3.5 text-emerald-400"></i><span>Kanban board</span>
+              </button>
+              <button onclick="switchBaseView('calendar', 'Calendar view')" class="w-full text-left px-2.5 py-1.5 rounded text-xs hover:bg-white/10 flex items-center gap-2">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-rose-400"></i><span>Calendar view</span>
+              </button>
+              <button onclick="switchBaseView('gallery', 'Gallery view')" class="w-full text-left px-2.5 py-1.5 rounded text-xs hover:bg-white/10 flex items-center gap-2">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-purple-400"></i><span>Gallery view</span>
+              </button>
+              <button onclick="switchBaseView('timeline', 'Timeline / Gantt')" class="w-full text-left px-2.5 py-1.5 rounded text-xs hover:bg-white/10 flex items-center gap-2">
+                <i data-lucide="gantt-chart" class="w-3.5 h-3.5 text-amber-400"></i><span>Timeline / Gantt</span>
+              </button>
+            </div>
+            <button onclick="openAddFieldModal()" class="w-full py-1.5 px-2.5 rounded bg-white/5 hover:bg-white/10 text-xs font-semibold text-blue-400 flex items-center justify-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Add custom field</span>
+            </button>
+          </aside>
+
+          <!-- Main View Canvas -->
+          <div id="base-view-canvas" class="flex-1 flex flex-col overflow-hidden relative"></div>
+        </div>
       </div>
+
+      <!-- 4. AUTOMATIONS MODE -->
+      <div id="base-pane-automations" class="hidden flex-1 overflow-y-auto p-6 sm:p-10">
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-extrabold">Automations</h2>
+              <p class="text-xs opacity-70">Configure trigger-and-action workflows for this base.</p>
+            </div>
+            <button onclick="addNewAutomationRule()"
+              class="px-4 py-2 rounded-xl bg-[#2d7ff9] text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>New automation</span>
+            </button>
+          </div>
+          <div id="automations-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- 5. INTERFACES MODE -->
+      <div id="base-pane-interfaces" class="hidden flex-1 overflow-y-auto p-6 sm:p-10">
+        <div id="interfaces-dashboard-content" class="max-w-5xl mx-auto space-y-6"></div>
+      </div>
+
+      <!-- 6. FORMS MODE -->
+      <div id="base-pane-forms" class="hidden flex-1 overflow-y-auto p-6 sm:p-10">
+        <div class="max-w-xl mx-auto bg-[#232730] rounded-2xl border border-[#363b47] shadow-2xl overflow-hidden">
+          <div class="h-2.5 bg-[#2d7ff9]"></div>
+          <form onsubmit="submitPublicIntakeForm(event)" class="p-6 sm:p-8 space-y-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Airtable Campaign Intake Form</span>
+              <h2 class="text-xl font-extrabold text-white mt-1">Submit New Campaign Deliverable</h2>
+              <p class="text-xs text-slate-400">New submissions are added directly to the active table.</p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Campaign / Deliverable Name *</label>
+              <input id="form-input-title" type="text" required placeholder="e.g., Banner Campaign 12.12 - SERTA"
+                class="w-full px-3 py-2 text-xs bg-[#181a1f] border border-[#363b47] rounded-lg text-white focus:outline-none focus:border-blue-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Brand</label>
+                <select id="form-input-brand" class="w-full px-3 py-2 text-xs bg-[#181a1f] border border-[#363b47] rounded-lg text-white">
+                  <option value="SERTA">SERTA</option>
+                  <option value="Tempur">Tempur</option>
+                  <option value="King Koil">King Koil</option>
+                  <option value="Florence">Florence</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Designed By</label>
+                <input id="form-input-designer" type="text" value="Ari Fitriansyah"
+                  class="w-full px-3 py-2 text-xs bg-[#181a1f] border border-[#363b47] rounded-lg text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Brief</label>
+              <input id="form-input-brief" type="text" placeholder="07-December-2026 14:00 Campaign Brief..."
+                class="w-full px-3 py-2 text-xs bg-[#181a1f] border border-[#363b47] rounded-lg text-white" />
+            </div>
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-[#2d7ff9] hover:bg-blue-600 text-white text-xs font-bold">
+              Submit Record
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- OMNI AI SLIDE-OVER DRAWER -->
+      <div id="base-omni-drawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#1f2229] text-slate-100 border-l border-[#363b47] shadow-2xl flex flex-col">
+        <div class="p-4 bg-[#131519] border-b border-[#2b2f38] flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#18bfff]"></i>
+            <span class="text-sm font-bold">Omni AI Assistant</span>
+          </div>
+          <button onclick="toggleOmniDrawer()" class="p-1 rounded hover:bg-white/10">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="omni-chat-history" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[#262a33] border border-[#363b47] text-slate-200 leading-relaxed">
+            Hi! I&apos;m <strong>Omni</strong>. I can summarize your active table, check ticket statuses, or generate new campaign rows automatically.
+          </div>
+        </div>
+        <div class="p-3 border-t border-[#2b2f38] bg-[#181a1f] space-y-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="runBaseOmniAction('summarize')" class="px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[11px] font-semibold">Summarize table</button>
+            <button onclick="runBaseOmniAction('generate')" class="px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[11px] font-semibold">+ Generate 2 AI rows</button>
+          </div>
+          <form onsubmit="handleBaseOmniPrompt(event)" class="flex gap-2">
+            <input id="base-omni-input" type="text" placeholder="Ask Omni anything..."
+              class="flex-1 px-3 py-2 text-xs bg-[#232730] border border-[#363b47] rounded-lg text-white focus:outline-none focus:border-blue-500" />
+            <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#2d7ff9] text-white text-xs font-bold">Send</button>
+          </form>
+        </div>
+      </div>
+
     </div>
   </div>
 
 
   <!-- ===================================================================== -->
-  <!-- MODALS (CREATE WORKSPACE, CREATE BASE, EXPAND RECORD, BOOK DEMO)      -->
+  <!-- MODALS (CREATE WORKSPACE, CREATE BASE, EXPAND RECORD, ADD FIELD)      -->
   <!-- ===================================================================== -->
-
-  <!-- Create Workspace Modal -->
-  <div id="modal-create-workspace" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModal('modal-create-workspace')">
+  <div id="modal-create-workspace" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModal('modal-create-workspace')">
     <div onclick="event.stopPropagation()" class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">Create a new workspace</h3>
@@ -1466,7 +1525,7 @@
       <form onsubmit="submitCreateWorkspace(event)" class="space-y-3.5">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Workspace Name *</label>
-          <input id="new-ws-name" type="text" required placeholder="e.g., Engineering & Product Ops"
+          <input id="new-ws-name" type="text" required placeholder="e.g., Creative & Brand Studio"
             class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#166ee1]" />
         </div>
         <div>
@@ -1475,7 +1534,6 @@
             <option value="Enterprise Scale">Enterprise Scale</option>
             <option value="Business">Business</option>
             <option value="Team">Team</option>
-            <option value="Free">Free</option>
           </select>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -1486,8 +1544,7 @@
     </div>
   </div>
 
-  <!-- Create Base Modal -->
-  <div id="modal-create-base" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModal('modal-create-base')">
+  <div id="modal-create-base" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModal('modal-create-base')">
     <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">Create a new base</h3>
@@ -1496,7 +1553,7 @@
       <form onsubmit="submitCreateBase(event)" class="space-y-3.5">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Base Name *</label>
-          <input id="new-base-name" type="text" required placeholder="e.g., Q1 Roadmap & OKRs"
+          <input id="new-base-name" type="text" required placeholder="e.g., ECOMMERCE-CAMPAIGN-2027"
             class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#166ee1]" />
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -1507,21 +1564,11 @@
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Starting Template</label>
             <select id="new-base-template" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
-              <option value="project">Project Tracker</option>
-              <option value="campaign">Content &amp; Campaign Calendar</option>
-              <option value="omni">AI Product Launch Hub</option>
+              <option value="campaign">Campaign &amp; Creative Tracker</option>
+              <option value="project">Product Launch Hub</option>
+              <option value="omni">Omni AI Starter</option>
               <option value="blank">Start from scratch</option>
             </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Base Color</label>
-          <div class="flex items-center gap-2.5">
-            <label class="cursor-pointer"><input type="radio" name="newBaseColor" value="#166ee1" checked class="mr-1"/>Blue</label>
-            <label class="cursor-pointer"><input type="radio" name="newBaseColor" value="#0d9488" class="mr-1"/>Teal</label>
-            <label class="cursor-pointer"><input type="radio" name="newBaseColor" value="#7c3aed" class="mr-1"/>Purple</label>
-            <label class="cursor-pointer"><input type="radio" name="newBaseColor" value="#e11d48" class="mr-1"/>Rose</label>
-            <label class="cursor-pointer"><input type="radio" name="newBaseColor" value="#d97706" class="mr-1"/>Amber</label>
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -1532,14 +1579,12 @@
     </div>
   </div>
 
-  <!-- Expand Record Modal -->
-  <div id="modal-expand-record" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModal('modal-expand-record')">
-    <div id="expand-record-content" onclick="event.stopPropagation()" class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 max-h-[88vh]"></div>
+  <div id="modal-expand-record" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModal('modal-expand-record')">
+    <div id="expand-record-content" onclick="event.stopPropagation()" class="bg-white text-slate-900 w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 max-h-[88vh]"></div>
   </div>
 
-  <!-- Add Field Modal -->
-  <div id="modal-add-field" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4" onclick="closeModal('modal-add-field')">
-    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-sm rounded-2xl border border-slate-200 shadow-2xl p-5 space-y-3.5">
+  <div id="modal-add-field" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4" onclick="closeModal('modal-add-field')">
+    <div onclick="event.stopPropagation()" class="bg-white text-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 shadow-2xl p-5 space-y-3.5">
       <div class="flex items-center justify-between">
         <h3 class="text-sm font-bold text-slate-900">Add custom field</h3>
         <button onclick="closeModal('modal-add-field')" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -1547,16 +1592,8 @@
       <form onsubmit="submitAddField(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Field Name</label>
-          <input id="new-field-name" type="text" required placeholder="e.g., Department or Sprint"
+          <input id="new-field-name" type="text" required placeholder="e.g., Channel or Reviewer"
             class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#166ee1]" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Field Type</label>
-          <select id="new-field-type" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
-            <option value="text">Single line text</option>
-            <option value="number">Number</option>
-            <option value="checkbox">Checkbox</option>
-          </select>
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" onclick="closeModal('modal-add-field')" class="px-3 py-1.5 text-xs text-slate-600">Cancel</button>
@@ -1566,14 +1603,13 @@
     </div>
   </div>
 
-  <!-- Book Demo Modal -->
-  <div id="modal-book-demo" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModal('modal-book-demo')">
+  <div id="modal-book-demo" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModal('modal-book-demo')">
     <div onclick="event.stopPropagation()" class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between">
         <span class="font-extrabold text-base text-slate-900">Book a personalized Airtable demo</span>
         <button onclick="closeModal('modal-book-demo')" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <form onsubmit="event.preventDefault(); closeModal('modal-book-demo'); showToast('Demo request confirmed! Opening interactive workspace...'); navigateToScreen('dashboard');" class="space-y-3.5">
+      <form onsubmit="event.preventDefault(); closeModal('modal-book-demo'); showToast('Demo confirmed! Opening interactive workspace...'); navigateToScreen('dashboard');" class="space-y-3.5">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email</label>
           <input type="email" required placeholder="you@company.com" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" />
@@ -1591,125 +1627,173 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="global-toast" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-xl items-center gap-2">
+  <div id="global-toast" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 text-white border border-slate-700 text-xs font-medium px-4 py-2.5 rounded-xl shadow-2xl items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
     <span id="global-toast-text">Action completed</span>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC (STATE, PERSISTENCE & ANIMATIONS)        -->
+  <!-- JAVASCRIPT STATE, PERSISTENCE & MULTI-SCREEN CONTROLLERS              -->
   <!-- ===================================================================== -->
   <script>
-    const STORAGE_KEY = 'airtable_complete_platform_v1';
+    const STORAGE_KEY = 'airtable_unified_clone_v2';
 
     const DEFAULT_STATE = {
+      darkMode: true,
       workspaces: [
-        { id: 'ws_prod', name: 'Product & Operations', plan: 'Enterprise Scale' },
-        { id: 'ws_mkt', name: 'Marketing & Creative', plan: 'Business' },
+        { id: 'ws_creative', name: 'Design & Creative Ops', plan: 'Enterprise Scale' },
+        { id: 'ws_product', name: 'Product & Engineering', plan: 'Business' },
       ],
       bases: [
         {
+          id: 'base_ecommerce',
+          workspaceId: 'ws_creative',
+          name: 'ECOMMERCE-TEMPUR-DAP FAIR 2026',
+          color: '#0ea5e9',
+          starred: true,
+          shared: true,
+          updatedAt: 'Updated just now',
+          activeTableId: 'tbl_dec',
+          tables: [
+            { id: 'tbl_jan', name: 'January', extraFields: [], records: [
+              { id: 'j1', title: 'New Year Mattress Promo Banner', brief: '05-January-2026 09:30 GALIH LUHJINGGAN RAHMALI...', brand: 'Tempur', ticket: 'MRCM_260100000011', user: 'Geraldi', marcom: 'Galih', status: 'Done', designer: 'Ari Fitriansyah', lastModified: '6/1/2026 14:10', budget: 4500, notes: 'Completed and live.', comments: [] }
+            ]},
+            { id: 'tbl_feb', name: 'February', extraFields: [], records: [
+              { id: 'f1', title: 'Valentine Sleep Comfort Campaign', brief: '02-February-2026 10:15 GALIH LUHJINGGAN RAHMALI...', brand: 'SERTA', ticket: 'MRCM_260200000014', user: 'Febrian', marcom: 'Galih', status: 'Done', designer: 'Ari Fitriansyah', lastModified: '4/2/2026 16:45', budget: 5200, notes: 'Approved.', comments: [] }
+            ]},
+            { id: 'tbl_mar', name: 'March', extraFields: [], records: [] },
+            { id: 'tbl_apr', name: 'April', extraFields: [], records: [] },
+            { id: 'tbl_may', name: 'May', extraFields: [], records: [] },
+            { id: 'tbl_jun', name: 'June', extraFields: [], records: [] },
+            { id: 'tbl_jul', name: 'July', extraFields: [], records: [] },
+            { id: 'tbl_aug', name: 'August', extraFields: [], records: [] },
+            { id: 'tbl_sep', name: 'September', extraFields: [], records: [] },
+            { id: 'tbl_oct', name: 'October', extraFields: [], records: [] },
+            { id: 'tbl_nov', name: 'November', extraFields: [], records: [] },
+            {
+              id: 'tbl_dec',
+              name: 'December',
+              extraFields: [],
+              records: [
+                {
+                  id: 'dec_1',
+                  title: 'Poster Campaign 12.12 SERTA',
+                  brief: '03-December-2026 11:48 GALIH LUHJINGGAN RAHMALI...',
+                  brand: 'SERTA',
+                  ticket: 'MRCM_261200000020',
+                  user: 'Geraldi',
+                  marcom: 'Galih',
+                  status: 'Upload via Ticket',
+                  designer: 'Ari Fitriansyah',
+                  lastModified: '4/12/2026 15:27',
+                  budget: 6500,
+                  notes: 'Final high-res poster uploaded to ticketing portal.',
+                  comments: [
+                    { author: 'Ari Fitriansyah', text: 'Uploaded print & digital sizes.', time: '2h ago' }
+                  ]
+                },
+                {
+                  id: 'dec_2',
+                  title: 'Poster Campaign 12.12 Tempur',
+                  brief: '03-December-2026 11:59 GALIH LUHJINGGAN RAHMALI...',
+                  brand: 'Tempur',
+                  ticket: 'MRCM_261200000021',
+                  user: 'Geraldi',
+                  marcom: 'Galih',
+                  status: 'Upload via Ticket',
+                  designer: 'Ari Fitriansyah',
+                  lastModified: '7/12/2026 10:19',
+                  budget: 8200,
+                  notes: 'Tempur ergonomic visual key art verified.',
+                  comments: []
+                },
+                {
+                  id: 'dec_3',
+                  title: 'Banner Campaign 12.12 - KINGKOIL',
+                  brief: '04-December-2026 15:30 GALIH LUHJINGGAN RAHMALI...',
+                  brand: 'King Koil',
+                  ticket: 'MRCM_261200000032',
+                  user: 'Febrian',
+                  marcom: 'Galih',
+                  status: 'In progress',
+                  designer: 'Ari Fitriansyah',
+                  lastModified: '7/12/2026 10:20',
+                  budget: 7400,
+                  notes: 'Adapting hero banner for marketplace homepage.',
+                  comments: []
+                },
+                {
+                  id: 'dec_4',
+                  title: 'Banner Campaign 12.12 - FLORENCE',
+                  brief: '04-December-2026 15:32 GALIH LUHJINGGAN RAHMALI...',
+                  brand: 'Florence',
+                  ticket: 'MRCM_261200000033',
+                  user: 'Febrian',
+                  marcom: 'Galih',
+                  status: 'To do',
+                  designer: 'Ari Fitriansyah',
+                  lastModified: '4/12/2026 15:46',
+                  budget: 5900,
+                  notes: 'Queued for layout after King Koil approval.',
+                  comments: []
+                }
+              ]
+            }
+          ],
+          automations: [
+            { id: 'au1', name: 'Notify Marcom when status changes to Upload via Ticket', trigger: 'When Status = Upload via Ticket', action: 'Send alert to Galih & Geraldi', active: true, runs: 34 },
+            { id: 'au2', name: 'Auto-generate MRCM Ticket Number on new row', trigger: 'When record is created', action: 'Format MRCM_26120000XXXX', active: true, runs: 18 }
+          ]
+        },
+        {
           id: 'base_q4',
-          workspaceId: 'ws_prod',
+          workspaceId: 'ws_product',
           name: 'Q4 Product Launch & Ops',
           color: '#166ee1',
           starred: true,
           shared: true,
-          updatedAt: 'Updated 2 mins ago',
-          activeTableId: 'tbl_tasks',
+          updatedAt: 'Updated 5 mins ago',
+          activeTableId: 'tbl_q4',
           tables: [
             {
-              id: 'tbl_tasks',
+              id: 'tbl_q4',
               name: 'Tasks & Deliverables',
               extraFields: [],
               records: [
                 {
-                  id: 'r1',
+                  id: 'q1',
                   title: 'Ari Fitriansyah — Kickoff & Scope Alignment',
+                  brief: 'Aligning Q4 launch milestones across product, design, and engineering.',
+                  brand: 'SERTA',
+                  ticket: 'PROD_261200000001',
+                  user: 'Rina Wijaya',
+                  marcom: 'Galih',
                   status: 'In progress',
-                  assignee: 'Rina Wijaya',
-                  dueDate: '2026-12-12',
+                  designer: 'Ari Fitriansyah',
+                  lastModified: '7/12/2026 09:15',
                   budget: 12000,
-                  approved: true,
-                  notes: 'Aligning Q4 launch milestones across product, design, and engineering.',
-                  comments: [
-                    { author: 'Rina Wijaya', text: 'Scope signed off by leadership.', time: '1h ago' }
-                  ]
+                  notes: 'Scope signed off by leadership.',
+                  comments: []
                 },
                 {
-                  id: 'r2',
+                  id: 'q2',
                   title: 'Active Campaigns — Core Execution & Review',
+                  brief: 'Preparing regional campaign assets and QA checklist.',
+                  brand: 'Tempur',
+                  ticket: 'PROD_261200000002',
+                  user: 'Budi Santoso',
+                  marcom: 'Galih',
                   status: 'To do',
-                  assignee: 'Budi Santoso',
-                  dueDate: '2026-12-19',
+                  designer: 'Ari Fitriansyah',
+                  lastModified: '7/12/2026 11:05',
                   budget: 18500,
-                  approved: false,
-                  notes: 'Preparing regional campaign assets and QA checklist.',
-                  comments: []
-                },
-                {
-                  id: 'r3',
-                  title: 'Enterprise HyperDB Security Audit',
-                  status: 'In review',
-                  assignee: 'Citra Lestari',
-                  dueDate: '2026-12-15',
-                  budget: 9400,
-                  approved: true,
-                  notes: 'SOC 2 and encryption key management verification.',
-                  comments: []
-                },
-                {
-                  id: 'r4',
-                  title: 'Omni AI Workflow Onboarding Guide',
-                  status: 'Done',
-                  assignee: 'Ari Fitriansyah',
-                  dueDate: '2026-12-06',
-                  budget: 6200,
-                  approved: true,
-                  notes: 'Published interactive templates for all workspace members.',
+                  notes: 'Scheduled for sprint execution.',
                   comments: []
                 }
               ]
-            },
-            {
-              id: 'tbl_team',
-              name: 'Team Members',
-              extraFields: [],
-              records: [
-                { id: 'tm1', title: 'Rina Wijaya — Product Manager', status: 'In progress', assignee: 'Rina Wijaya', dueDate: '2026-12-30', budget: 8500, approved: true, notes: 'Lead PM for Q4 Launch.', comments: [] },
-                { id: 'tm2', title: 'Budi Santoso — Lead Engineer', status: 'Done', assignee: 'Budi Santoso', dueDate: '2026-12-30', budget: 9500, approved: true, notes: 'Core backend & integrations.', comments: [] }
-              ]
             }
           ],
-          automations: [
-            { id: 'au1', name: 'Notify #launch-ops when status changes to Done', trigger: 'When record matches Status = Done', action: 'Send Slack alert & log timestamp', active: true, runs: 28 },
-            { id: 'au2', name: 'Auto-approve deliverables under $10,000', trigger: 'When record created via Form', action: 'Set Approved = Checked', active: true, runs: 14 }
-          ]
-        },
-        {
-          id: 'base_mkt',
-          workspaceId: 'ws_mkt',
-          name: 'Marketing Campaigns & AI Plays',
-          color: '#7c3aed',
-          starred: true,
-          shared: false,
-          updatedAt: 'Updated 1 hour ago',
-          activeTableId: 'tbl_camp',
-          tables: [
-            {
-              id: 'tbl_camp',
-              name: 'Marketing Campaigns',
-              extraFields: [],
-              records: [
-                { id: 'mc1', title: 'Summer Product Launch — 10 AI Concepts', status: 'In progress', assignee: 'Citra Lestari', dueDate: '2026-12-18', budget: 24000, approved: true, notes: 'Generated 10 campaign angles from creative brief.', comments: [] },
-                { id: 'mc2', title: 'Global Asset Localization (18 Languages)', status: 'To do', assignee: 'Rina Wijaya', dueDate: '2026-12-22', budget: 15000, approved: false, notes: 'Automated regulatory check enabled.', comments: [] }
-              ]
-            }
-          ],
-          automations: [
-            { id: 'au3', name: 'Weekly CMO Budget Digest', trigger: 'Every Monday at 9:00 AM', action: 'Email rollup summary', active: true, runs: 9 }
-          ]
+          automations: []
         }
       ]
     };
@@ -1717,11 +1801,14 @@
     let appState = loadAppState();
     let currentScreen = 'landing';
     let dashFilter = 'all';
-    let activeBaseId = 'base_q4';
+    let activeBaseId = 'base_ecommerce';
     let activeBaseMode = 'data';
     let activeBaseView = 'grid';
     let baseGroupByStatus = false;
     let baseSortAsc = null;
+    let hideOptionalCols = false;
+    let rowColorAccent = false;
+    let tallRows = false;
     let draggedRecordId = null;
 
     function loadAppState() {
@@ -1736,11 +1823,6 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
-      const ind = document.getElementById('base-save-indicator');
-      if (ind) {
-        ind.textContent = 'Saving...';
-        setTimeout(() => { ind.textContent = 'All changes saved'; }, 400);
-      }
     }
 
     function showToast(msg) {
@@ -1756,7 +1838,7 @@
     }
 
     // =========================================================================
-    // NAVIGATION BETWEEN SCREENS (LANDING <-> DASHBOARD <-> BASE)
+    // NAVIGATION BETWEEN SCREENS
     // =========================================================================
     function navigateToScreen(screen, baseId = null, toastMsg = null, baseMode = 'data') {
       closeMegaMenu();
@@ -1778,16 +1860,14 @@
     }
 
     // =========================================================================
-    // SCREEN 1: HERO PRODUCT CARD AUTO-ANIMATION & MEGA MENU
+    // SCREEN 1: HERO SHOWCASE AUTO-ANIMATION & MEGA MENU
     // =========================================================================
     const HERO_TABS = ['grid', 'kanban', 'interface', 'omni'];
     let heroTabIdx = 0;
     let heroAutoPaused = false;
 
     function selectHeroTab(tabName, isManual = false) {
-      if (isManual) {
-        heroAutoPaused = true;
-      }
+      if (isManual) heroAutoPaused = true;
       heroTabIdx = HERO_TABS.indexOf(tabName);
 
       HERO_TABS.forEach((t) => {
@@ -1805,7 +1885,6 @@
       const pct = ((heroTabIdx + 1) / HERO_TABS.length) * 100;
       document.getElementById('hero-progress-bar').style.width = pct + '%';
 
-      // Move virtual cursor smoothly over the active tab button
       const card = document.getElementById('hero-showcase-card');
       const targetBtn = document.getElementById('hero-tab-' + tabName);
       const cursor = document.getElementById('hero-sim-cursor');
@@ -1845,13 +1924,9 @@
       }
     }
 
-    // Start automatic showcase choreography on landing page
     setInterval(() => {
       if (currentScreen !== 'landing' || heroAutoPaused) return;
-      if (heroTabIdx === 0) {
-        // Animate row status pill on Grid before moving to Kanban
-        cycleHeroRowStatus(2);
-      }
+      if (heroTabIdx === 0) cycleHeroRowStatus(2);
       setTimeout(() => {
         if (currentScreen !== 'landing' || heroAutoPaused) return;
         const nextIdx = (heroTabIdx + 1) % HERO_TABS.length;
@@ -1859,7 +1934,6 @@
       }, 1400);
     }, 3400);
 
-    // Mega Menu Data & Toggle
     const MEGA_MENU_DATA = {
       Platform: [
         { title: 'Airtable Platform', desc: 'Unify data, workflows, and AI in one connected system' },
@@ -1869,7 +1943,7 @@
       ],
       Solutions: [
         { title: 'Product Management', desc: 'Roadmaps, customer feedback, and launch tracking' },
-        { title: 'Marketing Operations', desc: 'Campaign calendars, creative production, and approvals' },
+        { title: 'Marketing & Creative Ops', desc: 'Campaign calendars, creative production, and approvals' },
         { title: 'Project Management', desc: 'Cross-functional initiatives and resource allocation' },
         { title: 'Enterprise Operations', desc: 'Standardize core processes with RBAC governance' },
       ],
@@ -1953,6 +2027,7 @@
     function generateBaseFromLandingOmni() {
       const promptVal = document.getElementById('landing-omni-input').value.trim() || 'Omni AI Custom App';
       const newId = 'base_' + Date.now();
+      const tblId = 'tbl_' + Date.now();
       appState.bases.unshift({
         id: newId,
         workspaceId: appState.workspaces[0].id,
@@ -1961,14 +2036,14 @@
         starred: true,
         shared: true,
         updatedAt: 'Created just now via Omni AI',
-        activeTableId: 'tbl_' + Date.now(),
+        activeTableId: tblId,
         tables: [{
-          id: 'tbl_' + Date.now(),
-          name: 'AI Generated Tracker',
+          id: tblId,
+          name: 'December',
           extraFields: [],
           records: [
-            { id: 'om1', title: promptVal + ' — Phase 1 Kickoff', status: 'In progress', assignee: 'Rina Wijaya', dueDate: '2026-12-16', budget: 15000, approved: true, notes: 'Auto-generated by Omni AI.', comments: [] },
-            { id: 'om2', title: promptVal + ' — Stakeholder Review', status: 'To do', assignee: 'Budi Santoso', dueDate: '2026-12-23', budget: 9000, approved: false, notes: 'Ready for assignment.', comments: [] }
+            { id: 'om1', title: promptVal + ' — Phase 1', brief: 'Auto-generated by Omni AI.', brand: 'Tempur', ticket: 'MRCM_261200000090', user: 'Geraldi', marcom: 'Galih', status: 'In progress', designer: 'Ari Fitriansyah', lastModified: '7/12/2026 12:00', budget: 15000, notes: 'Generated by Omni AI.', comments: [] },
+            { id: 'om2', title: promptVal + ' — Phase 2', brief: 'Stakeholder review & QA.', brand: 'SERTA', ticket: 'MRCM_261200000091', user: 'Febrian', marcom: 'Galih', status: 'To do', designer: 'Ari Fitriansyah', lastModified: '7/12/2026 12:05', budget: 9000, notes: 'Ready for assignment.', comments: [] }
           ]
         }],
         automations: []
@@ -1987,7 +2062,7 @@
     }
 
     // =========================================================================
-    // SCREEN 2: AIRTABLE HOME DASHBOARD (WORKSPACES & BASES MANAGER)
+    // SCREEN 2: AIRTABLE HOME DASHBOARD (WORKSPACES & BASES)
     // =========================================================================
     function toggleDashboardSidebar() {
       document.getElementById('dash-sidebar').classList.toggle('hidden');
@@ -2010,7 +2085,6 @@
     function renderDashboard() {
       const query = (document.getElementById('dash-search-input')?.value || '').toLowerCase();
 
-      // Render Sidebar Workspaces
       const sideWs = document.getElementById('dash-sidebar-workspaces');
       sideWs.innerHTML = appState.workspaces.map(ws => `
         <button onclick="openCreateBaseModal('${ws.id}')"
@@ -2020,7 +2094,6 @@
         </button>
       `).join('');
 
-      // Filter Bases
       const filteredBases = appState.bases.filter(b => {
         const matchQuery = b.name.toLowerCase().includes(query);
         if (!matchQuery) return false;
@@ -2029,7 +2102,6 @@
         return true;
       });
 
-      // Starred Section
       const starredBases = filteredBases.filter(b => b.starred);
       const starredSection = document.getElementById('dash-starred-section');
       const starredGrid = document.getElementById('dash-starred-grid');
@@ -2040,7 +2112,6 @@
         starredSection.classList.add('hidden');
       }
 
-      // Workspaces Sections
       const wsContainer = document.getElementById('dash-workspaces-container');
       wsContainer.innerHTML = appState.workspaces.map(ws => {
         const wsBases = filteredBases.filter(b => b.workspaceId === ws.id);
@@ -2051,13 +2122,11 @@
                 <h2 class="text-base font-extrabold text-slate-900">${ws.name}</h2>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">${ws.plan}</span>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="openCreateBaseModal('${ws.id}')"
-                  class="px-3 py-1.5 rounded-lg bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Create a base</span>
-                </button>
-              </div>
+              <button onclick="openCreateBaseModal('${ws.id}')"
+                class="px-3 py-1.5 rounded-lg bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Create a base</span>
+              </button>
             </div>
             ${wsBases.length > 0 ? `
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -2127,7 +2196,7 @@
       showToast(`Workspace "${name}" created!`);
     }
 
-    function openCreateBaseModal(preselectedWsId = null, presetTemplate = 'project') {
+    function openCreateBaseModal(preselectedWsId = null, presetTemplate = 'campaign') {
       const wsSelect = document.getElementById('new-base-workspace');
       wsSelect.innerHTML = appState.workspaces.map(ws =>
         `<option value="${ws.id}" ${ws.id === preselectedWsId ? 'selected' : ''}>${ws.name}</option>`
@@ -2143,26 +2212,25 @@
       const name = document.getElementById('new-base-name').value.trim();
       const workspaceId = document.getElementById('new-base-workspace').value;
       const template = document.getElementById('new-base-template').value;
-      const color = document.querySelector('input[name="newBaseColor"]:checked')?.value || '#166ee1';
       if (!name) return;
 
       const newBaseId = 'base_' + Date.now();
       const tblId = 'tbl_' + Date.now();
       const sampleRecords = template === 'blank' ? [] : [
-        { id: 'rec_' + Date.now() + '_1', title: 'Kickoff & Architecture Planning', status: 'In progress', assignee: 'Rina Wijaya', dueDate: '2026-12-14', budget: 10000, approved: true, notes: 'Initial milestone setup.', comments: [] },
-        { id: 'rec_' + Date.now() + '_2', title: 'Execution & Stakeholder Review', status: 'To do', assignee: 'Budi Santoso', dueDate: '2026-12-21', budget: 14500, approved: false, notes: 'Scheduled for next sprint.', comments: [] }
+        { id: 'rec_' + Date.now() + '_1', title: 'Campaign Kickoff & Visual Concept', brief: '07-December-2026 09:00 Creative Brief...', brand: 'SERTA', ticket: 'MRCM_261200000040', user: 'Geraldi', marcom: 'Galih', status: 'In progress', designer: 'Ari Fitriansyah', lastModified: '7/12/2026 11:30', budget: 8000, notes: 'Initial milestone.', comments: [] },
+        { id: 'rec_' + Date.now() + '_2', title: 'Marketplace Banner & Social Cutdowns', brief: '07-December-2026 11:15 Production Spec...', brand: 'Tempur', ticket: 'MRCM_261200000041', user: 'Febrian', marcom: 'Galih', status: 'To do', designer: 'Ari Fitriansyah', lastModified: '7/12/2026 11:45', budget: 6500, notes: 'Queued for design.', comments: [] }
       ];
 
       appState.bases.unshift({
         id: newBaseId,
         workspaceId,
         name,
-        color,
+        color: '#0ea5e9',
         starred: false,
         shared: true,
         updatedAt: 'Created just now',
         activeTableId: tblId,
-        tables: [{ id: tblId, name: 'Main Tracker', extraFields: [], records: sampleRecords }],
+        tables: [{ id: tblId, name: 'December', extraFields: [], records: sampleRecords }],
         automations: []
       });
 
@@ -2204,7 +2272,6 @@
       showToast('Base deleted');
     }
 
-    // Cmd+K global shortcut for Dashboard Search
     window.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -2214,7 +2281,7 @@
     });
 
     // =========================================================================
-    // SCREEN 3: INSIDE AN AIRTABLE BASE (GRID, KANBAN, CALENDAR, GALLERY, GANTT)
+    // SCREEN 3: INSIDE AN AIRTABLE BASE (100% MATCHING DARK/LIGHT UI)
     // =========================================================================
     function getActiveBase() {
       return appState.bases.find(b => b.id === activeBaseId) || appState.bases[0];
@@ -2225,39 +2292,81 @@
       return base.tables.find(t => t.id === base.activeTableId) || base.tables[0];
     }
 
+    function toggleBaseDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      saveAppState();
+      renderBaseWorkspace();
+      showToast(appState.darkMode ? 'Switched to Dark Theme' : 'Switched to Light Theme');
+    }
+
+    function applyBaseThemeClasses() {
+      const dark = appState.darkMode;
+      const rail = document.getElementById('base-icon-rail');
+      const shell = document.getElementById('base-main-shell');
+      const header = document.getElementById('base-top-header');
+      const tableBar = document.getElementById('base-table-bar');
+      const viewToolbar = document.getElementById('base-view-toolbar');
+      const viewsSidebar = document.getElementById('base-views-sidebar');
+
+      if (dark) {
+        rail.className = 'w-[44px] shrink-0 bg-[#131519] border-r border-[#2b2f38] flex flex-col items-center justify-between py-2.5 z-30';
+        shell.className = 'flex-1 flex flex-col min-w-0 bg-[#181a1f] text-slate-100';
+        header.className = 'h-[48px] bg-[#181a1f] border-b border-[#2b2f38] px-3.5 flex items-center justify-between shrink-0';
+        tableBar.className = 'h-[32px] bg-[#131519] border-b border-[#2b2f38] px-3 flex items-center justify-between shrink-0';
+        viewToolbar.className = 'h-[40px] bg-[#1f2229] border-b border-[#2b2f38] px-3 flex items-center justify-between gap-2 shrink-0 overflow-x-auto';
+        viewsSidebar.className = viewsSidebar.classList.contains('hidden')
+          ? 'hidden w-[220px] shrink-0 bg-[#181a1f] border-r border-[#2b2f38] p-2.5 flex flex-col justify-between'
+          : 'w-[220px] shrink-0 bg-[#181a1f] border-r border-[#2b2f38] p-2.5 flex flex-col justify-between';
+      } else {
+        rail.className = 'w-[44px] shrink-0 bg-[#f1f5f9] border-r border-slate-200 flex flex-col items-center justify-between py-2.5 z-30';
+        shell.className = 'flex-1 flex flex-col min-w-0 bg-[#f8fafc] text-slate-900';
+        header.className = 'h-[48px] bg-white border-b border-slate-200 px-3.5 flex items-center justify-between shrink-0';
+        tableBar.className = 'h-[32px] bg-[#f1f5f9] border-b border-slate-200 px-3 flex items-center justify-between shrink-0';
+        viewToolbar.className = 'h-[40px] bg-white border-b border-slate-200 px-3 flex items-center justify-between gap-2 shrink-0 overflow-x-auto';
+        viewsSidebar.className = viewsSidebar.classList.contains('hidden')
+          ? 'hidden w-[220px] shrink-0 bg-[#fbfbfc] border-r border-slate-200 p-2.5 flex flex-col justify-between'
+          : 'w-[220px] shrink-0 bg-[#fbfbfc] border-r border-slate-200 p-2.5 flex flex-col justify-between';
+      }
+    }
+
     function renderBaseWorkspace() {
+      applyBaseThemeClasses();
+      const dark = appState.darkMode;
       const base = getActiveBase();
       const table = getActiveTable();
-      const ws = appState.workspaces.find(w => w.id === base.workspaceId);
 
-      // Header color & title
-      document.getElementById('base-top-header').style.backgroundColor = base.color;
-      document.getElementById('base-title-input').value = base.name;
-      document.getElementById('base-workspace-label').textContent = ws ? ws.name : 'Workspace';
+      document.getElementById('base-badge-icon').style.backgroundColor = base.color;
+      document.getElementById('base-header-title').textContent = base.name;
+      document.getElementById('base-rename-input').value = base.name;
 
-      // Render Table Tabs
+      // Table Tabs
       const tabsEl = document.getElementById('base-table-tabs');
       tabsEl.innerHTML = base.tables.map(t => {
         const isCurrent = t.id === table.id;
+        const activeStyle = dark
+          ? 'bg-[#2a2e37] text-white font-semibold rounded-t-md'
+          : 'bg-white text-slate-900 font-semibold rounded-t-md shadow-2xs';
+        const inactiveStyle = dark
+          ? 'text-slate-400 hover:text-slate-200 hover:bg-white/5 font-medium'
+          : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 font-medium';
         return `
           <button onclick="switchBaseTable('${t.id}')"
-            class="h-full px-3.5 text-xs flex items-center gap-1.5 border-r border-slate-200/80 shrink-0 transition-colors ${
-              isCurrent ? 'bg-white text-slate-900 font-bold rounded-t-md' : 'text-slate-600 hover:bg-white/60 font-medium'
-            }">
+            class="h-full px-3 text-[12px] flex items-center gap-1.5 shrink-0 transition-colors ${isCurrent ? activeStyle : inactiveStyle}">
             <span>${t.name}</span>
+            ${isCurrent ? '<i data-lucide="chevron-down" class="w-3 h-3 opacity-75"></i>' : ''}
           </button>
         `;
       }).join('');
 
-      // Mode Panes Visibility
+      // Top Center Mode Tabs
       ['data', 'automations', 'interfaces', 'forms'].forEach(m => {
         const btn = document.getElementById('base-mode-' + m);
         const pane = document.getElementById('base-pane-' + m);
         if (m === activeBaseMode) {
-          btn.className = 'base-mode-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-black/25 text-white';
+          btn.className = `base-mode-btn h-full px-1 text-[13px] font-semibold border-b-2 border-[#3b82f6] ${dark ? 'text-white' : 'text-slate-900'} flex items-center`;
           pane.classList.remove('hidden');
         } else {
-          btn.className = 'base-mode-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-white/85 hover:bg-white/10';
+          btn.className = `base-mode-btn h-full px-1 text-[13px] font-medium border-b-2 border-transparent ${dark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-500 hover:text-slate-800'} flex items-center`;
           pane.classList.add('hidden');
         }
       });
@@ -2285,15 +2394,14 @@
       renderBaseWorkspace();
     }
 
-    function switchBaseView(viewName) {
+    function toggleViewDropdown() {
+      document.getElementById('view-switcher-dropdown').classList.toggle('hidden');
+    }
+
+    function switchBaseView(viewName, label) {
       activeBaseView = viewName;
-      ['grid', 'kanban', 'calendar', 'gallery', 'timeline'].forEach(v => {
-        const btn = document.getElementById('view-btn-' + v);
-        if (!btn) return;
-        btn.className = v === viewName
-          ? 'base-view-btn w-full px-2.5 py-1.5 rounded-md text-xs font-semibold bg-blue-50 text-[#166ee1] flex items-center gap-2'
-          : 'base-view-btn w-full px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2';
-      });
+      if (label) document.getElementById('current-view-label').textContent = label;
+      document.getElementById('view-switcher-dropdown').classList.add('hidden');
       renderActiveDataView();
       lucide.createIcons();
     }
@@ -2302,15 +2410,15 @@
       document.getElementById('base-views-sidebar').classList.toggle('hidden');
     }
 
-    function toggleBaseColorPopover() {
-      document.getElementById('base-color-popover').classList.toggle('hidden');
+    function toggleBaseSettingsPopover() {
+      document.getElementById('base-settings-popover').classList.toggle('hidden');
     }
 
     function changeActiveBaseColor(hex) {
       const base = getActiveBase();
       base.color = hex;
       saveAppState();
-      toggleBaseColorPopover();
+      toggleBaseSettingsPopover();
       renderBaseWorkspace();
     }
 
@@ -2319,6 +2427,7 @@
       const base = getActiveBase();
       base.name = val.trim();
       saveAppState();
+      renderBaseWorkspace();
     }
 
     function openAddTablePrompt() {
@@ -2330,7 +2439,7 @@
         name: `Table ${tblNum}`,
         extraFields: [],
         records: [
-          { id: 'rec_' + Date.now(), title: 'New Initiative Item', status: 'To do', assignee: 'Rina Wijaya', dueDate: '2026-12-25', budget: 5000, approved: false, notes: '', comments: [] }
+          { id: 'rec_' + Date.now(), title: 'New Campaign Deliverable', brief: '07-December-2026 12:30 Campaign Spec...', brand: 'SERTA', ticket: 'MRCM_261200000050', user: 'Geraldi', marcom: 'Galih', status: 'To do', designer: 'Ari Fitriansyah', lastModified: '7/12/2026 12:30', budget: 5000, notes: '', comments: [] }
         ]
       });
       base.activeTableId = newTblId;
@@ -2339,19 +2448,37 @@
       showToast(`Added Table ${tblNum}`);
     }
 
+    function toggleHideOptionalFields() {
+      hideOptionalCols = !hideOptionalCols;
+      document.getElementById('toolbar-hide-btn').classList.toggle('text-blue-400', hideOptionalCols);
+      renderActiveDataView();
+      lucide.createIcons();
+    }
+
     function toggleBaseGroupByStatus() {
       baseGroupByStatus = !baseGroupByStatus;
-      document.getElementById('base-group-btn').classList.toggle('bg-purple-50', baseGroupByStatus);
-      document.getElementById('base-group-btn').classList.toggle('text-purple-700', baseGroupByStatus);
+      document.getElementById('base-group-btn').classList.toggle('text-purple-400', baseGroupByStatus);
       renderActiveDataView();
+      lucide.createIcons();
     }
 
     function toggleBaseSort() {
       baseSortAsc = baseSortAsc === null ? true : baseSortAsc === true ? false : null;
-      const btn = document.getElementById('base-sort-btn');
-      btn.classList.toggle('bg-amber-50', baseSortAsc !== null);
-      btn.classList.toggle('text-amber-800', baseSortAsc !== null);
+      document.getElementById('base-sort-btn').classList.toggle('text-amber-400', baseSortAsc !== null);
       renderActiveDataView();
+      lucide.createIcons();
+    }
+
+    function toggleRowColorAccent() {
+      rowColorAccent = !rowColorAccent;
+      renderActiveDataView();
+      lucide.createIcons();
+    }
+
+    function toggleRowHeight() {
+      tallRows = !tallRows;
+      renderActiveDataView();
+      lucide.createIcons();
     }
 
     function getFilteredRecords() {
@@ -2366,8 +2493,10 @@
       if (query) {
         recs = recs.filter(r =>
           (r.title && r.title.toLowerCase().includes(query)) ||
-          (r.assignee && r.assignee.toLowerCase().includes(query)) ||
-          (r.status && r.status.toLowerCase().includes(query))
+          (r.brief && r.brief.toLowerCase().includes(query)) ||
+          (r.brand && r.brand.toLowerCase().includes(query)) ||
+          (r.ticket && r.ticket.toLowerCase().includes(query)) ||
+          (r.designer && r.designer.toLowerCase().includes(query))
         );
       }
       if (baseSortAsc !== null) {
@@ -2376,12 +2505,38 @@
       return recs;
     }
 
-    function getStatusBadgeStyle(status) {
+    function getBrandPillStyle(brand) {
+      switch (brand) {
+        case 'SERTA': return 'bg-[#1e3a5f] text-[#7dd3fc] border border-[#2b548a]';
+        case 'Tempur': return 'bg-[#3b3f4a] text-slate-200 border border-[#525866]';
+        case 'King Koil': return 'bg-[#4a3718] text-[#fcd34d] border border-[#785926]';
+        case 'Florence': return 'bg-[#5c2614] text-[#fdba74] border border-[#8c3a1f]';
+        default: return 'bg-slate-700 text-slate-200';
+      }
+    }
+
+    function getUserPillStyle(user) {
+      if (user === 'Geraldi') return 'bg-[#1b4332] text-[#86efac] border border-[#2d6a4f]';
+      if (user === 'Febrian') return 'bg-[#1e3a8a] text-[#93c5fd] border border-[#2563eb]/50';
+      return 'bg-[#3b3f4a] text-slate-200';
+    }
+
+    function getMarcomPillStyle() {
+      return 'bg-[#14532d] text-[#86efac] border border-[#166534]';
+    }
+
+    function getStatusPillStyle(status) {
       switch (status) {
-        case 'In progress': return { bg: 'bg-amber-100 text-amber-800', dot: 'bg-amber-500' };
-        case 'In review': return { bg: 'bg-purple-100 text-purple-800', dot: 'bg-purple-500' };
-        case 'Done': return { bg: 'bg-emerald-100 text-emerald-800', dot: 'bg-emerald-500' };
-        default: return { bg: 'bg-slate-200/80 text-slate-700', dot: 'bg-slate-500' };
+        case 'Upload via Ticket':
+          return 'bg-[#2c303a] text-slate-200 border border-[#424754]';
+        case 'In progress':
+          return 'bg-[#eab308] text-slate-950 font-bold';
+        case 'To do':
+          return 'bg-[#2563eb] text-white font-semibold';
+        case 'Done':
+          return 'bg-[#10b981] text-slate-950 font-bold';
+        default:
+          return 'bg-slate-700 text-slate-200';
       }
     }
 
@@ -2389,155 +2544,213 @@
       const canvas = document.getElementById('base-view-canvas');
       const table = getActiveTable();
       const records = getFilteredRecords();
+      const dark = appState.darkMode;
 
-      // 1. GRID VIEW
+      const bgMain = dark ? 'bg-[#0b0c0e]' : 'bg-[#f8fafc]';
+      const bgHead = dark ? 'bg-[#1f2229] text-slate-300 border-[#2b2f38]' : 'bg-[#fbfbfc] text-slate-600 border-slate-200';
+      const bgRow = dark ? 'bg-[#181a1f] hover:bg-[#22252d] border-[#2b2f38] text-slate-200' : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800';
+      const borderCell = dark ? 'border-[#2b2f38]' : 'border-slate-200';
+      const rowHeightCls = tallRows ? 'h-[50px]' : 'h-[34px]';
+
+      // 1. GRID VIEW (100% Matching Screenshot)
       if (activeBaseView === 'grid') {
-        const totalBudget = records.reduce((acc, r) => acc + (Number(r.budget) || 0), 0);
-        const avgBudget = records.length ? Math.round(totalBudget / records.length) : 0;
-
         const groups = baseGroupByStatus
-          ? ['To do', 'In progress', 'In review', 'Done'].map(st => ({ label: st, items: records.filter(r => r.status === st) }))
+          ? ['Upload via Ticket', 'In progress', 'To do', 'Done'].map(st => ({ label: st, items: records.filter(r => r.status === st) }))
           : [{ label: null, items: records }];
 
         canvas.innerHTML = `
-          <div class="flex-1 overflow-auto">
-            <table class="min-w-full border-collapse text-xs bg-white">
-              <thead class="sticky top-0 z-10 bg-[#fbfbfc] border-b border-slate-200 text-slate-600 font-semibold">
+          <div class="flex-1 overflow-auto ${bgMain}">
+            <table class="min-w-full border-collapse text-[12px]">
+              <thead class="sticky top-0 z-10 border-b ${bgHead} font-medium select-none">
                 <tr>
-                  <th class="w-16 py-2.5 px-3 border-r border-slate-200 text-center">#</th>
-                  <th class="min-w-[270px] py-2.5 px-3 border-r border-slate-200 text-left">Deliverable</th>
-                  <th class="w-36 py-2.5 px-3 border-r border-slate-200 text-left">Status</th>
-                  <th class="w-44 py-2.5 px-3 border-r border-slate-200 text-left">Assignee</th>
-                  <th class="w-36 py-2.5 px-3 border-r border-slate-200 text-left">Due Date</th>
-                  <th class="w-36 py-2.5 px-3 border-r border-slate-200 text-right">Budget</th>
-                  <th class="w-24 py-2.5 px-3 border-r border-slate-200 text-center">Approved</th>
-                  ${(table.extraFields || []).map(ef => `<th class="w-36 py-2.5 px-3 border-r border-slate-200 text-left">${ef.name}</th>`).join('')}
+                  <th class="w-14 py-2 px-2.5 border-r ${borderCell} text-center">
+                    <input type="checkbox" class="rounded border-slate-600 bg-transparent cursor-pointer" />
+                  </th>
+                  <th class="min-w-[250px] py-2 px-3 border-r ${borderCell} text-left">
+                    <div class="flex items-center gap-1.5"><span class="font-serif font-bold text-slate-400">A</span><span>Campaign Name</span></div>
+                  </th>
+                  <th class="min-w-[290px] py-2 px-3 border-r ${borderCell} text-left">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-1.5"><i data-lucide="align-left" class="w-3.5 h-3.5 text-slate-400"></i><span>Brief</span></div>
+                      <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i>
+                    </div>
+                  </th>
+                  <th class="w-28 py-2 px-3 border-r ${borderCell} text-left">
+                    <div class="flex items-center gap-1.5"><i data-lucide="list" class="w-3.5 h-3.5 text-slate-400"></i><span>Brand</span></div>
+                  </th>
+                  <th class="w-44 py-2 px-3 border-r ${borderCell} text-left">
+                    <div class="flex items-center gap-1.5"><span class="font-serif font-bold text-slate-400">A</span><span>Ticket Number</span></div>
+                  </th>
+                  ${!hideOptionalCols ? `
+                    <th class="w-28 py-2 px-3 border-r ${borderCell} text-left">
+                      <div class="flex items-center gap-1.5"><i data-lucide="chevron-down-circle" class="w-3.5 h-3.5 text-slate-400"></i><span>User</span></div>
+                    </th>
+                    <th class="w-28 py-2 px-3 border-r ${borderCell} text-left">
+                      <div class="flex items-center gap-1.5"><i data-lucide="chevron-down-circle" class="w-3.5 h-3.5 text-slate-400"></i><span>Marcom</span></div>
+                    </th>
+                  ` : ''}
+                  <th class="w-40 py-2 px-3 border-r ${borderCell} text-left">
+                    <div class="flex items-center gap-1.5"><i data-lucide="chevron-down-circle" class="w-3.5 h-3.5 text-slate-400"></i><span>Status</span></div>
+                  </th>
+                  <th class="w-44 py-2 px-3 border-r ${borderCell} text-left">
+                    <div class="flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i><span>Designed By</span></div>
+                  </th>
+                  <th class="w-36 py-2 px-3 border-r ${borderCell} text-left">
+                    <div class="flex items-center gap-1.5"><i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-slate-400"></i><span>Last Modified</span></div>
+                  </th>
+                  ${(table.extraFields || []).map(ef => `<th class="w-36 py-2 px-3 border-r ${borderCell} text-left">${ef.name}</th>`).join('')}
+                  <th class="w-10 py-2 px-2 text-center">
+                    <button onclick="openAddFieldModal()" title="Add column" class="text-slate-400 hover:text-white"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                  </th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200">
+              <tbody class="divide-y ${borderCell}">
                 ${groups.map(grp => `
                   ${grp.label ? `
-                    <tr class="bg-slate-100/90">
-                      <td colspan="${7 + (table.extraFields || []).length}" class="py-2 px-4 font-bold text-slate-800">
-                        Status: ${grp.label} <span class="ml-1.5 text-[11px] bg-slate-200 px-2 py-0.5 rounded-full">${grp.items.length}</span>
+                    <tr class="${dark ? 'bg-[#232730] text-slate-200' : 'bg-slate-100 text-slate-800'}">
+                      <td colspan="12" class="py-1.5 px-4 font-bold text-xs">
+                        Status: ${grp.label} <span class="ml-1.5 px-2 py-0.2 rounded-full bg-white/10 text-[11px]">${grp.items.length}</span>
                       </td>
                     </tr>
                   ` : ''}
                   ${grp.items.map((rec, i) => {
-                    const st = getStatusBadgeStyle(rec.status);
-                    const initials = (rec.assignee || 'RW').split(' ').map(p => p[0]).join('').slice(0, 2);
+                    const accentLeft = rowColorAccent
+                      ? (rec.status === 'In progress' ? 'border-l-4 border-l-amber-400' : rec.status === 'To do' ? 'border-l-4 border-l-blue-500' : 'border-l-4 border-l-emerald-500')
+                      : '';
                     return `
-                      <tr class="hover:bg-slate-50/90 group h-[38px]">
-                        <td class="border-r border-slate-200 px-2 text-center text-slate-400">
+                      <tr class="border-b ${bgRow} ${rowHeightCls} ${accentLeft} group transition-colors">
+                        <td class="border-r ${borderCell} px-2 text-center text-slate-500">
                           <div class="flex items-center justify-between px-1">
                             <span class="text-[11px]">${i + 1}</span>
                             <button onclick="openExpandRecordModal('${rec.id}')" title="Expand record"
-                              class="p-1 rounded hover:bg-blue-100 text-slate-400 hover:text-[#166ee1]">
-                              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                              class="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-blue-500/20 text-slate-400 hover:text-blue-400 transition-opacity">
+                              <i data-lucide="maximize-2" class="w-3 h-3"></i>
                             </button>
                           </div>
                         </td>
-                        <td class="border-r border-slate-200 p-0">
-                          <input type="text" value="${rec.title.replace(/"/g, '&quot;')}"
+                        <td class="border-r ${borderCell} p-0">
+                          <input type="text" value="${(rec.title || '').replace(/"/g, '&quot;')}"
                             onchange="updateRecordField('${rec.id}', 'title', this.value)"
-                            class="w-full h-full px-3 bg-transparent font-medium text-slate-900 focus:outline-none focus:bg-blue-50/40" />
+                            class="w-full h-full px-3 bg-transparent font-medium focus:outline-none focus:bg-blue-500/10" />
                         </td>
-                        <td class="border-r border-slate-200 px-3">
-                          <select onchange="updateRecordField('${rec.id}', 'status', this.value)"
-                            class="px-2 py-0.5 rounded-full font-semibold text-[11px] cursor-pointer focus:outline-none ${st.bg}">
-                            ${['To do', 'In progress', 'In review', 'Done'].map(opt =>
-                              `<option value="${opt}" ${rec.status === opt ? 'selected' : ''}>${opt}</option>`
+                        <td class="border-r ${borderCell} p-0">
+                          <input type="text" value="${(rec.brief || '').replace(/"/g, '&quot;')}"
+                            onchange="updateRecordField('${rec.id}', 'brief', this.value)"
+                            class="w-full h-full px-3 bg-transparent text-[11px] opacity-85 truncate focus:outline-none focus:bg-blue-500/10" />
+                        </td>
+                        <td class="border-r ${borderCell} px-2.5">
+                          <select onchange="updateRecordField('${rec.id}', 'brand', this.value)"
+                            class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer focus:outline-none ${getBrandPillStyle(rec.brand)}">
+                            ${['SERTA', 'Tempur', 'King Koil', 'Florence'].map(b =>
+                              `<option value="${b}" class="bg-[#232730] text-white" ${rec.brand === b ? 'selected' : ''}>${b}</option>`
                             ).join('')}
                           </select>
                         </td>
-                        <td class="border-r border-slate-200 px-3">
-                          <div class="inline-flex items-center gap-2">
-                            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[9px] font-bold flex items-center justify-center">${initials}</span>
-                            <input type="text" value="${rec.assignee || ''}"
-                              onchange="updateRecordField('${rec.id}', 'assignee', this.value)"
-                              class="w-28 bg-transparent text-slate-700 focus:outline-none" />
+                        <td class="border-r ${borderCell} px-3 font-mono-code text-[11px] opacity-90">
+                          ${rec.ticket || 'MRCM_261200000025'}
+                        </td>
+                        ${!hideOptionalCols ? `
+                          <td class="border-r ${borderCell} px-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${getUserPillStyle(rec.user)}">${rec.user || 'Geraldi'}</span>
+                          </td>
+                          <td class="border-r ${borderCell} px-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${getMarcomPillStyle()}">${rec.marcom || 'Galih'}</span>
+                          </td>
+                        ` : ''}
+                        <td class="border-r ${borderCell} px-2.5">
+                          <select onchange="updateRecordField('${rec.id}', 'status', this.value)"
+                            class="px-2.5 py-0.5 rounded-full text-[11px] cursor-pointer focus:outline-none ${getStatusPillStyle(rec.status)}">
+                            ${['Upload via Ticket', 'In progress', 'To do', 'Done'].map(st =>
+                              `<option value="${st}" class="bg-[#232730] text-white" ${rec.status === st ? 'selected' : ''}>${st}</option>`
+                            ).join('')}
+                          </select>
+                        </td>
+                        <td class="border-r ${borderCell} px-2.5">
+                          <div class="inline-flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-600 to-orange-400 text-white text-[9px] font-bold flex items-center justify-center shrink-0">AF</span>
+                            <span class="text-[11px] truncate">${rec.designer || 'Ari Fitriansyah'}</span>
                           </div>
                         </td>
-                        <td class="border-r border-slate-200 px-2">
-                          <input type="date" value="${rec.dueDate || ''}"
-                            onchange="updateRecordField('${rec.id}', 'dueDate', this.value)"
-                            class="bg-transparent text-slate-600 font-mono-code text-[11px] focus:outline-none" />
-                        </td>
-                        <td class="border-r border-slate-200 px-3 text-right">
-                          <input type="number" value="${rec.budget || 0}"
-                            onchange="updateRecordField('${rec.id}', 'budget', Number(this.value))"
-                            class="w-24 text-right bg-transparent font-mono-code font-semibold text-slate-800 focus:outline-none" />
-                        </td>
-                        <td class="border-r border-slate-200 text-center">
-                          <input type="checkbox" ${rec.approved ? 'checked' : ''}
-                            onchange="updateRecordField('${rec.id}', 'approved', this.checked)"
-                            class="rounded text-emerald-600 cursor-pointer" />
+                        <td class="border-r ${borderCell} px-3 font-mono-code text-[11px] opacity-80">
+                          ${rec.lastModified || '7/12/2026 12:08'}
                         </td>
                         ${(table.extraFields || []).map(ef => `
-                          <td class="border-r border-slate-200 px-2">
-                            <input type="text" value="${rec[ef.id] || ''}"
-                              onchange="updateRecordField('${rec.id}', '${ef.id}', this.value)"
-                              class="w-full bg-transparent text-slate-700 focus:outline-none" placeholder="..." />
+                          <td class="border-r ${borderCell} px-2">
+                            <input type="text" value="${rec[ef.id] || ''}" onchange="updateRecordField('${rec.id}', '${ef.id}', this.value)"
+                              class="w-full bg-transparent focus:outline-none" placeholder="..." />
                           </td>
                         `).join('')}
+                        <td></td>
                       </tr>
                     `;
                   }).join('')}
                 `).join('')}
-                <tr>
-                  <td colspan="${7 + (table.extraFields || []).length}" class="p-0">
-                    <button onclick="addNewRecordRow()"
-                      class="w-full py-2.5 px-4 text-left text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 flex items-center gap-1.5">
+
+                <!-- Bottom Quick '+' Row matching screenshot -->
+                <tr class="${bgRow} h-[32px]">
+                  <td class="border-r ${borderCell} text-center">
+                    <button onclick="addNewRecordRow()" title="Add record" class="w-full h-full flex items-center justify-center text-slate-400 hover:text-white">
                       <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                      <span>Add record</span>
                     </button>
                   </td>
+                  <td colspan="11" onclick="addNewRecordRow()" class="px-3 text-slate-500 hover:text-slate-300 cursor-pointer text-[11px]"></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <!-- Bottom Summary Bar -->
-          <div class="h-8 bg-[#fbfbfc] border-t border-slate-200 px-4 flex items-center justify-between text-[11px] text-slate-500 shrink-0">
-            <span><strong>${records.length}</strong> records</span>
-            <div class="flex items-center gap-6 font-mono-code">
-              <span>Sum: <strong class="text-slate-800">$${totalBudget.toLocaleString()}</strong></span>
-              <span>Avg: <strong class="text-slate-800">$${avgBudget.toLocaleString()}</strong></span>
+          <!-- Floating Bottom-Left Pill Dock (+ | ✨ Add...) & Record Count Status Bar matching screenshot -->
+          <div class="h-9 ${dark ? 'bg-[#0b0c0e] border-[#2b2f38] text-slate-400' : 'bg-[#f8fafc] border-slate-200 text-slate-500'} border-t px-3 flex items-center gap-3 text-[11px] shrink-0 relative">
+            <div class="inline-flex items-center rounded-full ${dark ? 'bg-[#232730] border-[#363b47] text-slate-200' : 'bg-white border-slate-300 text-slate-800'} border shadow-lg overflow-hidden">
+              <button onclick="addNewRecordRow()" title="Add new record"
+                class="px-3 py-1 hover:bg-white/10 flex items-center justify-center border-r ${dark ? 'border-[#363b47]' : 'border-slate-200'}">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="runBaseOmniAction('generate'); toggleOmniDrawer();"
+                class="px-3 py-1 hover:bg-white/10 inline-flex items-center gap-1.5 font-medium">
+                <i data-lucide="sparkles" class="w-3 h-3 text-blue-400"></i>
+                <span>Add...</span>
+              </button>
             </div>
+
+            <span>${records.length} records</span>
           </div>
         `;
       }
 
-      // 2. KANBAN BOARD VIEW (DRAG & DROP)
+      // 2. KANBAN BOARD VIEW
       else if (activeBaseView === 'kanban') {
-        const columns = ['To do', 'In progress', 'In review', 'Done'];
+        const columns = ['To do', 'In progress', 'Upload via Ticket', 'Done'];
         canvas.innerHTML = `
-          <div class="flex-1 overflow-x-auto p-5 flex gap-4 items-start">
+          <div class="flex-1 overflow-x-auto p-5 flex gap-4 items-start ${bgMain}">
             ${columns.map(col => {
               const colItems = records.filter(r => r.status === col);
-              const st = getStatusBadgeStyle(col);
               return `
                 <div ondragover="event.preventDefault()" ondrop="handleKanbanDrop(event, '${col}')"
-                  class="w-72 shrink-0 bg-slate-100/90 rounded-2xl border border-slate-200/80 p-3 flex flex-col gap-2.5 max-h-full">
+                  class="w-72 shrink-0 ${dark ? 'bg-[#181a1f] border-[#2b2f38]' : 'bg-slate-100 border-slate-200'} rounded-2xl border p-3 flex flex-col gap-2.5 max-h-full">
                   <div class="flex items-center justify-between px-1">
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${st.bg}">${col}</span>
-                    <span class="text-xs font-bold text-slate-500">${colItems.length}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] ${getStatusPillStyle(col)}">${col}</span>
+                    <span class="text-xs font-bold opacity-70">${colItems.length}</span>
                   </div>
                   <div class="space-y-2.5 overflow-y-auto">
                     ${colItems.map(rec => `
                       <div draggable="true" ondragstart="draggedRecordId='${rec.id}'"
                         onclick="openExpandRecordModal('${rec.id}')"
-                        class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs hover:shadow-md cursor-grab active:cursor-grabbing space-y-2">
-                        <div class="text-xs font-bold text-slate-900 leading-snug">${rec.title}</div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                          <span>${rec.assignee}</span>
-                          <span class="font-mono-code font-semibold text-slate-700">$${Number(rec.budget || 0).toLocaleString()}</span>
+                        class="${dark ? 'bg-[#232730] border-[#363b47] hover:border-blue-500' : 'bg-white border-slate-200 hover:border-blue-400'} p-3.5 rounded-xl border shadow-2xs cursor-grab active:cursor-grabbing space-y-2">
+                        <div class="flex items-center justify-between">
+                          <span class="px-2 py-0.2 rounded-full text-[10px] font-semibold ${getBrandPillStyle(rec.brand)}">${rec.brand}</span>
+                          <span class="font-mono-code text-[10px] opacity-60">${rec.ticket}</span>
+                        </div>
+                        <div class="text-xs font-bold leading-snug">${rec.title}</div>
+                        <div class="flex items-center justify-between text-[11px] opacity-75 pt-1">
+                          <span>${rec.designer}</span>
+                          <span class="font-mono-code">${rec.lastModified.split(' ')[0]}</span>
                         </div>
                       </div>
                     `).join('')}
                   </div>
                   <button onclick="addNewRecordRow('${col}')"
-                    class="w-full py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-200/70 flex items-center justify-center gap-1">
+                    class="w-full py-1.5 rounded-lg text-xs font-semibold opacity-70 hover:opacity-100 hover:bg-white/5 flex items-center justify-center gap-1">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                     <span>Add card</span>
                   </button>
@@ -2552,25 +2765,27 @@
       else if (activeBaseView === 'calendar') {
         const days = Array.from({ length: 31 }, (_, i) => i + 1);
         canvas.innerHTML = `
-          <div class="flex-1 overflow-y-auto p-5">
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
-              <div class="px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-                <h3 class="text-sm font-extrabold text-slate-900">December 2026 &mdash; Deliverable Schedule</h3>
-                <span class="text-xs text-slate-500">${records.length} scheduled items</span>
+          <div class="flex-1 overflow-y-auto p-5 ${bgMain}">
+            <div class="${dark ? 'bg-[#181a1f] border-[#2b2f38]' : 'bg-white border-slate-200'} rounded-2xl border overflow-hidden">
+              <div class="px-5 py-3 border-b ${borderCell} flex items-center justify-between">
+                <h3 class="text-sm font-extrabold">December 2026 &mdash; Campaign Release Schedule</h3>
+                <span class="text-xs opacity-70">${records.length} scheduled deliverables</span>
               </div>
-              <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-500 text-center py-2">
+              <div class="grid grid-cols-7 border-b ${borderCell} text-[11px] font-bold opacity-60 text-center py-2">
                 <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
               </div>
-              <div class="grid grid-cols-7 auto-rows-[105px] divide-x divide-y divide-slate-200">
+              <div class="grid grid-cols-7 auto-rows-[100px] divide-x divide-y ${borderCell}">
                 ${days.map(d => {
-                  const dateStr = `2026-12-${String(d).padStart(2, '0')}`;
-                  const dayItems = records.filter(r => r.dueDate === dateStr);
+                  const dayItems = records.filter(r => {
+                    const dayPart = parseInt((r.lastModified || '').split('/')[0], 10);
+                    return dayPart === d;
+                  });
                   return `
-                    <div class="p-1.5 overflow-y-auto hover:bg-slate-50">
-                      <div class="text-[11px] font-semibold text-slate-400 mb-1">${d}</div>
+                    <div class="p-1.5 overflow-y-auto hover:bg-white/5">
+                      <div class="text-[11px] font-semibold opacity-50 mb-1">${d}</div>
                       ${dayItems.map(it => `
                         <div onclick="openExpandRecordModal('${it.id}')"
-                          class="px-1.5 py-1 mb-1 rounded bg-blue-50 border border-blue-200 text-[10px] font-semibold text-[#166ee1] truncate cursor-pointer">
+                          class="px-1.5 py-1 mb-1 rounded bg-blue-500/20 border border-blue-500/40 text-[10px] font-semibold text-blue-300 truncate cursor-pointer">
                           ${it.title}
                         </div>
                       `).join('')}
@@ -2586,28 +2801,26 @@
       // 4. GALLERY VIEW
       else if (activeBaseView === 'gallery') {
         canvas.innerHTML = `
-          <div class="flex-1 overflow-y-auto p-6">
+          <div class="flex-1 overflow-y-auto p-6 ${bgMain}">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              ${records.map(rec => {
-                const st = getStatusBadgeStyle(rec.status);
-                return `
-                  <div onclick="openExpandRecordModal('${rec.id}')"
-                    class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between">
-                    <div class="h-24 bg-gradient-to-r from-[#166ee1] to-indigo-600 p-4 flex items-end justify-between text-white">
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-slate-900">${rec.status}</span>
-                      <span class="font-mono-code text-xs font-bold">$${Number(rec.budget || 0).toLocaleString()}</span>
-                    </div>
-                    <div class="p-5 space-y-2">
-                      <h4 class="text-sm font-bold text-slate-900">${rec.title}</h4>
-                      <p class="text-xs text-slate-500 line-clamp-2">${rec.notes || 'No description provided.'}</p>
-                      <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                        <span>${rec.assignee}</span>
-                        <span class="font-mono-code">${rec.dueDate}</span>
-                      </div>
+              ${records.map(rec => `
+                <div onclick="openExpandRecordModal('${rec.id}')"
+                  class="${dark ? 'bg-[#181a1f] border-[#2b2f38] hover:border-blue-500' : 'bg-white border-slate-200 hover:border-blue-400'} rounded-2xl border overflow-hidden shadow-2xs transition-all cursor-pointer flex flex-col justify-between">
+                  <div class="h-24 bg-gradient-to-r from-[#0ea5e9] to-[#166ee1] p-4 flex items-end justify-between text-white">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/35">${rec.status}</span>
+                    <span class="font-mono-code text-xs font-bold">${rec.brand}</span>
+                  </div>
+                  <div class="p-5 space-y-2">
+                    <div class="text-[11px] font-mono-code opacity-60">${rec.ticket}</div>
+                    <h4 class="text-sm font-bold">${rec.title}</h4>
+                    <p class="text-xs opacity-70 line-clamp-2">${rec.brief}</p>
+                    <div class="pt-2 border-t ${borderCell} flex items-center justify-between text-[11px] opacity-75">
+                      <span>${rec.designer}</span>
+                      <span class="font-mono-code">${rec.lastModified}</span>
                     </div>
                   </div>
-                `;
-              }).join('')}
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
@@ -2616,25 +2829,24 @@
       // 5. TIMELINE / GANTT VIEW
       else if (activeBaseView === 'timeline') {
         canvas.innerHTML = `
-          <div class="flex-1 overflow-auto p-6">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-sm font-extrabold text-slate-900">December 2026 Timeline &amp; Gantt Bars</h3>
-                <span class="text-xs text-slate-500">Click any bar to inspect deliverable</span>
+          <div class="flex-1 overflow-auto p-6 ${bgMain}">
+            <div class="${dark ? 'bg-[#181a1f] border-[#2b2f38]' : 'bg-white border-slate-200'} rounded-2xl border p-5 space-y-4">
+              <div class="flex items-center justify-between border-b ${borderCell} pb-3">
+                <h3 class="text-sm font-extrabold">December 2026 Campaign Production Timeline</h3>
+                <span class="text-xs opacity-70">Click any bar to inspect details</span>
               </div>
               <div class="space-y-3">
                 ${records.map((rec, idx) => {
-                  const dayNum = Number((rec.dueDate || '2026-12-15').split('-')[2]) || 15;
-                  const widthPct = Math.min(95, Math.max(22, (dayNum / 31) * 100));
+                  const widthPct = Math.min(95, Math.max(30, 35 + idx * 16));
                   return `
                     <div class="grid grid-cols-12 items-center gap-3">
-                      <div class="col-span-4 text-xs font-semibold text-slate-800 truncate">${rec.title}</div>
-                      <div class="col-span-8 bg-slate-100 h-7 rounded-lg p-1 relative">
+                      <div class="col-span-4 text-xs font-semibold truncate">${rec.title}</div>
+                      <div class="col-span-8 ${dark ? 'bg-[#232730]' : 'bg-slate-100'} h-7 rounded-lg p-1 relative">
                         <div onclick="openExpandRecordModal('${rec.id}')"
                           style="width: ${widthPct}%;"
-                          class="h-full rounded-md bg-[#166ee1] hover:bg-blue-700 text-white text-[10px] font-semibold px-2.5 flex items-center justify-between cursor-pointer transition-all">
-                          <span class="truncate">${rec.assignee}</span>
-                          <span class="font-mono-code">${rec.dueDate}</span>
+                          class="h-full rounded-md bg-[#2d7ff9] hover:bg-blue-600 text-white text-[10px] font-semibold px-2.5 flex items-center justify-between cursor-pointer">
+                          <span class="truncate">${rec.brand} &bull; ${rec.designer}</span>
+                          <span class="font-mono-code">${rec.ticket}</span>
                         </div>
                       </div>
                     </div>
@@ -2652,8 +2864,9 @@
       const rec = table.records.find(r => r.id === recordId);
       if (rec) {
         rec[field] = value;
+        rec.lastModified = '7/12/2026 12:08';
         saveAppState();
-        if (field === 'status' || field === 'budget') {
+        if (field === 'status' || field === 'brand') {
           renderActiveDataView();
           lucide.createIcons();
         }
@@ -2662,14 +2875,19 @@
 
     function addNewRecordRow(defaultStatus = 'To do') {
       const table = getActiveTable();
+      const nextNum = 34 + table.records.length;
       table.records.push({
         id: 'rec_' + Date.now(),
-        title: 'New Deliverable Item',
+        title: 'New Campaign Asset 12.12',
+        brief: '07-December-2026 12:08 GALIH LUHJINGGAN RAHMALI...',
+        brand: 'SERTA',
+        ticket: `MRCM_2612000000${nextNum}`,
+        user: 'Geraldi',
+        marcom: 'Galih',
         status: defaultStatus,
-        assignee: 'Rina Wijaya',
-        dueDate: '2026-12-22',
+        designer: 'Ari Fitriansyah',
+        lastModified: '7/12/2026 12:08',
         budget: 5000,
-        approved: false,
         notes: '',
         comments: []
       });
@@ -2686,7 +2904,7 @@
       draggedRecordId = null;
       renderActiveDataView();
       lucide.createIcons();
-      showToast(`Moved card to "${targetStatus}"`);
+      showToast(`Moved to "${targetStatus}"`);
     }
 
     function openAddFieldModal() {
@@ -2718,47 +2936,39 @@
       content.innerHTML = `
         <div class="md:col-span-7 p-6 space-y-4 overflow-y-auto border-r border-slate-200">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#166ee1]">Record Details</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#166ee1]">${rec.ticket} &bull; Record Details</span>
             <button onclick="deleteRecordItem('${rec.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Delete record</button>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-500 mb-1">Deliverable Name</label>
-            <input type="text" value="${rec.title.replace(/"/g, '&quot;')}"
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Campaign Name</label>
+            <input type="text" value="${(rec.title || '').replace(/"/g, '&quot;')}"
               onchange="updateRecordField('${rec.id}', 'title', this.value); renderActiveDataView(); lucide.createIcons();"
               class="w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-lg" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">Status</label>
-              <select onchange="updateRecordField('${rec.id}', 'status', this.value)"
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Brand</label>
+              <select onchange="updateRecordField('${rec.id}', 'brand', this.value)"
                 class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
-                ${['To do', 'In progress', 'In review', 'Done'].map(s => `<option value="${s}" ${rec.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                ${['SERTA', 'Tempur', 'King Koil', 'Florence'].map(b => `<option value="${b}" ${rec.brand === b ? 'selected' : ''}>${b}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">Assignee</label>
-              <input type="text" value="${rec.assignee || ''}"
-                onchange="updateRecordField('${rec.id}', 'assignee', this.value); renderActiveDataView(); lucide.createIcons();"
-                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">Due Date</label>
-              <input type="date" value="${rec.dueDate || ''}"
-                onchange="updateRecordField('${rec.id}', 'dueDate', this.value); renderActiveDataView(); lucide.createIcons();"
-                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-mono-code" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">Budget (USD)</label>
-              <input type="number" value="${rec.budget || 0}"
-                onchange="updateRecordField('${rec.id}', 'budget', Number(this.value))"
-                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg font-mono-code" />
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Status</label>
+              <select onchange="updateRecordField('${rec.id}', 'status', this.value)"
+                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white">
+                ${['Upload via Ticket', 'In progress', 'To do', 'Done'].map(s => `<option value="${s}" ${rec.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-500 mb-1">Notes</label>
-            <textarea rows="3" onchange="updateRecordField('${rec.id}', 'notes', this.value)"
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Brief</label>
+            <textarea rows="2" onchange="updateRecordField('${rec.id}', 'brief', this.value); renderActiveDataView(); lucide.createIcons();"
+              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg">${rec.brief || ''}</textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">Production Notes</label>
+            <textarea rows="2" onchange="updateRecordField('${rec.id}', 'notes', this.value)"
               class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg">${rec.notes || ''}</textarea>
           </div>
         </div>
@@ -2800,7 +3010,7 @@
       const rec = table.records.find(r => r.id === recordId);
       if (rec) {
         if (!rec.comments) rec.comments = [];
-        rec.comments.push({ author: 'Rina Wijaya', text, time: 'Just now' });
+        rec.comments.push({ author: 'Ari Fitriansyah', text, time: 'Just now' });
         saveAppState();
         openExpandRecordModal(recordId);
       }
@@ -2819,23 +3029,24 @@
     // Automations Pane
     function renderAutomationsPane() {
       const base = getActiveBase();
+      const dark = appState.darkMode;
       const listEl = document.getElementById('automations-list');
       listEl.innerHTML = (base.automations || []).map(au => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+        <div class="${dark ? 'bg-[#232730] border-[#363b47]' : 'bg-white border-slate-200'} rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
-              <span class="text-sm font-bold text-slate-900">${au.name}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${au.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+              <span class="text-sm font-bold">${au.name}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${au.active ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-500/20 text-slate-400'}">
                 ${au.active ? 'ON' : 'OFF'}
               </span>
             </div>
-            <div class="text-xs text-slate-500"><strong>Trigger:</strong> ${au.trigger} &rarr; <strong>Action:</strong> ${au.action}</div>
+            <div class="text-xs opacity-70"><strong>Trigger:</strong> ${au.trigger} &rarr; <strong>Action:</strong> ${au.action}</div>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="showToast('Test run succeeded for: ${au.name}')"
-              class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50">Test run</button>
+              class="px-3 py-1.5 rounded-lg border border-slate-500/40 text-xs font-semibold hover:bg-white/10">Test run</button>
             <button onclick="toggleAutomationActive('${au.id}')"
-              class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">${au.active ? 'Pause' : 'Enable'}</button>
+              class="px-3 py-1.5 rounded-lg bg-[#2d7ff9] text-white text-xs font-semibold">${au.active ? 'Pause' : 'Enable'}</button>
           </div>
         </div>
       `).join('');
@@ -2855,9 +3066,9 @@
       const base = getActiveBase();
       base.automations.push({
         id: 'au_' + Date.now(),
-        name: 'Auto-assign high-budget items to Rina Wijaya',
-        trigger: 'When Budget > $15,000',
-        action: 'Set Assignee = Rina Wijaya',
+        name: 'Auto-notify Ari Fitriansyah on new brief submission',
+        trigger: 'When record created in December',
+        action: 'Send Slack & Ticket notification',
         active: true,
         runs: 1
       });
@@ -2869,30 +3080,28 @@
     // Interfaces Pane
     function renderInterfacesPane() {
       const table = getActiveTable();
+      const dark = appState.darkMode;
       const recs = table.records;
-      const totalBudget = recs.reduce((s, r) => s + (Number(r.budget) || 0), 0);
-      const doneCount = recs.filter(r => r.status === 'Done').length;
+      const uploadedCount = recs.filter(r => r.status === 'Upload via Ticket' || r.status === 'Done').length;
       const progressCount = recs.filter(r => r.status === 'In progress').length;
 
       document.getElementById('interfaces-dashboard-content').innerHTML = `
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-xl font-extrabold text-slate-900">Executive Portfolio Interface</h2>
-            <p class="text-xs text-slate-500">Live KPI summary connected directly to ${table.name}.</p>
-          </div>
+        <div>
+          <h2 class="text-xl font-extrabold">Campaign Production Interface &mdash; ${table.name}</h2>
+          <p class="text-xs opacity-70">Live stakeholder dashboard synced with your campaign grid.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-xs text-slate-500 font-medium">Total Allocated Budget</div>
-            <div class="text-3xl font-extrabold text-slate-900 font-mono-code mt-1">$${totalBudget.toLocaleString()}</div>
+          <div class="${dark ? 'bg-[#232730] border-[#363b47]' : 'bg-white border-slate-200'} p-6 rounded-2xl border">
+            <div class="text-xs opacity-70 font-medium">Total Campaign Tickets</div>
+            <div class="text-3xl font-extrabold font-mono-code mt-1">${recs.length}</div>
           </div>
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-xs text-slate-500 font-medium">Active In Progress</div>
-            <div class="text-3xl font-extrabold text-amber-600 mt-1">${progressCount}</div>
+          <div class="${dark ? 'bg-[#232730] border-[#363b47]' : 'bg-white border-slate-200'} p-6 rounded-2xl border">
+            <div class="text-xs opacity-70 font-medium">In Progress</div>
+            <div class="text-3xl font-extrabold text-amber-400 mt-1">${progressCount}</div>
           </div>
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-xs text-slate-500 font-medium">Completed Deliverables</div>
-            <div class="text-3xl font-extrabold text-emerald-600 mt-1">${doneCount} / ${recs.length}</div>
+          <div class="${dark ? 'bg-[#232730] border-[#363b47]' : 'bg-white border-slate-200'} p-6 rounded-2xl border">
+            <div class="text-xs opacity-70 font-medium">Uploaded via Ticket / Done</div>
+            <div class="text-3xl font-extrabold text-emerald-400 mt-1">${uploadedCount}</div>
           </div>
         </div>
       `;
@@ -2902,31 +3111,35 @@
     function submitPublicIntakeForm(e) {
       e.preventDefault();
       const title = document.getElementById('form-input-title').value.trim();
-      const assignee = document.getElementById('form-input-assignee').value;
-      const dueDate = document.getElementById('form-input-date').value;
-      const budget = Number(document.getElementById('form-input-budget').value) || 0;
-      const notes = document.getElementById('form-input-notes').value.trim();
+      const brand = document.getElementById('form-input-brand').value;
+      const designer = document.getElementById('form-input-designer').value.trim() || 'Ari Fitriansyah';
+      const brief = document.getElementById('form-input-brief').value.trim() || '07-December-2026 12:15 GALIH LUHJINGGAN RAHMALI...';
 
       const table = getActiveTable();
+      const nextNum = 34 + table.records.length;
       table.records.push({
         id: 'frm_' + Date.now(),
         title,
+        brief,
+        brand,
+        ticket: `MRCM_2612000000${nextNum}`,
+        user: 'Geraldi',
+        marcom: 'Galih',
         status: 'To do',
-        assignee,
-        dueDate,
-        budget,
-        approved: false,
-        notes,
+        designer,
+        lastModified: '7/12/2026 12:15',
+        budget: 6000,
+        notes: 'Submitted via Airtable Form.',
         comments: []
       });
       saveAppState();
       document.getElementById('form-input-title').value = '';
-      document.getElementById('form-input-notes').value = '';
+      document.getElementById('form-input-brief').value = '';
       switchBaseMode('data');
-      showToast(`Form submission "${title}" added to table!`);
+      showToast(`Form submission "${title}" added!`);
     }
 
-    // Omni AI Drawer inside Base
+    // Omni AI Drawer
     function toggleOmniDrawer() {
       document.getElementById('base-omni-drawer').classList.toggle('hidden');
       lucide.createIcons();
@@ -2936,23 +3149,23 @@
       const table = getActiveTable();
       const chat = document.getElementById('omni-chat-history');
       if (action === 'summarize') {
-        const total = table.records.reduce((s, r) => s + (Number(r.budget) || 0), 0);
         chat.innerHTML += `
-          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-slate-800">
-            <strong>Omni Summary:</strong> "${table.name}" currently has <strong>${table.records.length}</strong> records totaling <strong>$${total.toLocaleString()}</strong> in budget.
+          <div class="p-3.5 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-200">
+            <strong>Omni Summary:</strong> Table <strong>${table.name}</strong> has <strong>${table.records.length}</strong> campaign records across brands SERTA, Tempur, King Koil, and Florence.
           </div>
         `;
       } else if (action === 'generate') {
+        const nextNum = 34 + table.records.length;
         table.records.push(
-          { id: 'ai_' + Date.now() + '_1', title: 'AI Generated — Post-Launch Analytics Review', status: 'To do', assignee: 'Rina Wijaya', dueDate: '2026-12-27', budget: 4500, approved: false, notes: 'Generated by Omni AI.', comments: [] },
-          { id: 'ai_' + Date.now() + '_2', title: 'AI Generated — Customer Case Study Outreach', status: 'In progress', assignee: 'Citra Lestari', dueDate: '2026-12-29', budget: 6000, approved: true, notes: 'Generated by Omni AI.', comments: [] }
+          { id: 'ai_' + Date.now() + '_1', title: 'Social Story 12.12 - SERTA', brief: '07-December-2026 12:20 AI Generated Brief...', brand: 'SERTA', ticket: `MRCM_2612000000${nextNum}`, user: 'Geraldi', marcom: 'Galih', status: 'To do', designer: 'Ari Fitriansyah', lastModified: '7/12/2026 12:20', budget: 4800, notes: 'Generated by Omni AI.', comments: [] },
+          { id: 'ai_' + Date.now() + '_2', title: 'EDM Newsletter 12.12 - Tempur', brief: '07-December-2026 12:22 AI Generated Brief...', brand: 'Tempur', ticket: `MRCM_2612000000${nextNum + 1}`, user: 'Febrian', marcom: 'Galih', status: 'In progress', designer: 'Ari Fitriansyah', lastModified: '7/12/2026 12:22', budget: 5500, notes: 'Generated by Omni AI.', comments: [] }
         );
         saveAppState();
         renderActiveDataView();
         lucide.createIcons();
         chat.innerHTML += `
-          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
-            Added 2 new AI-recommended deliverables directly to <strong>${table.name}</strong>!
+          <div class="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-200">
+            Added 2 new AI-generated campaign rows to <strong>${table.name}</strong>!
           </div>
         `;
       }
@@ -2965,14 +3178,11 @@
       const q = input.value.trim();
       if (!q) return;
       const chat = document.getElementById('omni-chat-history');
-      chat.innerHTML += `<div class="p-3 rounded-xl bg-slate-900 text-white ml-8">${q}</div>`;
+      chat.innerHTML += `<div class="p-3 rounded-xl bg-[#2d7ff9] text-white ml-8">${q}</div>`;
       input.value = '';
-      setTimeout(() => {
-        runBaseOmniAction('summarize');
-      }, 350);
+      setTimeout(() => runBaseOmniAction('summarize'), 300);
     }
 
-    // Initialize Icons on Load
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
     });
