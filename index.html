@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Firetable: Build Enterprise-ready AI Workflows, Apps &amp; Agents</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 114'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='60' x2='80' y2='55' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23ff8800'/%3E%3Cstop offset='55%25' stop-color='%23f74b0d'/%3E%3Cstop offset='100%25' stop-color='%23ec1c16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' fill-rule='evenodd' d='M25.5 4C37 19 25 36 14 52C3 68 5 94 29 110C15 95 14 75 24 58C31 46 39 34 36 19C45 27 47 41 40 55C37 60 36 65 38 69C44 60 53 54 64 51C79 68 74 95 45 109C62 96 64 76 54 63C45 65 39 72 37 81C32 74 32 63 37 53C45 37 43 17 25.5 4ZM33 67C23 79 23 95 34 108C30 96 31 85 36.5 76C40.5 84 41.5 96 37 108C48 96 47 79 33 67Z'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12' y1='105' x2='98' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23ff7b00'/%3E%3Cstop offset='52%25' stop-color='%23f23805'/%3E%3Cstop offset='100%25' stop-color='%23e31818'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' fill-rule='evenodd' d='M42 10C52 30 33 43 22 57C12 70 15 92 38 105C22 90 21 71 33 58C38 52 44 47 47 41C44 51 44 60 51 67C58 74 63 83 57 96C55 101 51 105 47 108C57 106 66 99 69 90C73 79 68 69 59 61C54 56 52 50 55 42C50 45 45 50 42 56C43 44 52 35 61 29C67 39 67 51 62 60C71 62 79 58 84 49C95 65 93 90 73 102C68 105 63 107 58 108C68 104 77 95 79 83C81 73 77 64 71 58C64 62 57 62 53 57C58 47 58 34 50 22C46 16 44 13 42 10ZM42 10C65 18 76 38 71 57C76 55 81 51 84 44C99 61 98 92 74 105C68 108 61 110 55 110C73 102 82 84 77 67C75 61 72 57 68 54C62 59 55 61 50 58C55 46 53 31 42 10Z'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,17 +73,21 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-7">
         <button type="button" data-action="go-landing" class="flex items-center gap-2.5 text-slate-950 font-bold text-xl tracking-tight cursor-pointer" aria-label="Firetable Home">
-          <!-- Firetable Homepage Logo (Sesuai Lampiran SVG) -->
-          <svg class="h-10 w-auto" viewBox="0 0 360 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Firetable Flame Icon + Geometric Wordmark (Matched to Firetable Logo 1-01_3.svg) -->
+          <svg class="h-9 w-auto" viewBox="0 0 430 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="ft-grad-header" x1="4" y1="60" x2="80" y2="55" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ff8800"/>
-                <stop offset="55%" stop-color="#f74b0d"/>
-                <stop offset="100%" stop-color="#ec1c16"/>
+              <linearGradient id="ft-grad-header" x1="12" y1="106" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff7b00"/>
+                <stop offset="50%" stop-color="#f23805"/>
+                <stop offset="100%" stop-color="#e31818"/>
               </linearGradient>
             </defs>
-            <path fill="url(#ft-grad-header)" fill-rule="evenodd" d="M25.5 4C37 19 25 36 14 52C3 68 5 94 29 110C15 95 14 75 24 58C31 46 39 34 36 19C45 27 47 41 40 55C37 60 36 65 38 69C44 60 53 54 64 51C79 68 74 95 45 109C62 96 64 76 54 63C45 65 39 72 37 81C32 74 32 63 37 53C45 37 43 17 25.5 4ZM33 67C23 79 23 95 34 108C30 96 31 85 36.5 76C40.5 84 41.5 96 37 108C48 96 47 79 33 67Z"/>
-            <text x="95" y="79" fill="#181818" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="58" letter-spacing="-0.03em">Firetable</text>
+            <!-- Outer Left-to-Top Flame Ribbon -->
+            <path fill="url(#ft-grad-header)" d="M40 8C53 27 32 42 20 57C8 72 12 96 42 109C23 93 21 73 34 59C43 49 51 39 48 23C62 34 65 51 57 65C63 62 69 57 73 50C86 67 84 94 58 109C77 104 93 88 94 67C95 53 89 41 81 33C79 41 74 47 68 50C73 34 64 16 40 8Z"/>
+            <!-- Inner S-Curve Flame Ribbon -->
+            <path fill="url(#ft-grad-header)" d="M47 43C32 52 25 68 32 84C36 93 44 101 51 107C43 97 40 84 44 74C46 69 49 65 52 61C58 68 62 76 60 86C58 95 53 102 46 109C59 105 69 94 70 81C71 69 63 60 55 53C50 49 48 46 47 43Z"/>
+            <!-- Geometric Wordmark -->
+            <text x="112" y="84" fill="#181818" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="64" letter-spacing="-0.03em">Firetable</text>
           </svg>
         </button>
 
@@ -229,14 +233,14 @@
   </section>
 
   <!-- INFINITE MARQUEE: TRUSTED BY LEADING TEAMS (NO "500,000") -->
-  <section class="py-10 border-y border-slate-200/80 bg-white overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 mb-6 text-center">
-      <p class="text-xs font-bold tracking-[0.2em] uppercase text-slate-400">TRUSTED BY LEADING TEAMS</p>
-    </div>
-    <div class="relative w-full overflow-hidden">
-      <div class="marquee-track items-center gap-14 px-6 text-slate-400">
-        <div class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-10 4 6 6-8"/></svg><span>veloce</span></div>
-        <div class="flex items-center gap-2.5 font-bold tracking-widest text-sm uppercase"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></svg><span>NORTHSTAR</span></div>
+  <section class="py-10 border-y border-slate-200/80 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-6 text-center">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-slate-400">TRUSTED BY LEADING TEAMS</p>
+      </div>
+      <div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <div class="marquee-track items-center gap-12 text-slate-400">
+          <div class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-10 4 6 6-8"/></svg><span>veloce</span></div>
         <div class="flex items-center gap-2.5 font-extrabold tracking-wider text-base"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M9 8v8m6-8l-6 4 6 4"/></svg><span>KINETIX</span></div>
         <div class="flex items-center gap-2.5 font-semibold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path stroke-linecap="round" d="M8 14c1.5-3 6.5-3 8 0"/></svg><span>Aeris</span></div>
         <div class="flex items-center gap-2.5 font-extrabold tracking-widest text-base"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19V5l14 14V5"/></svg><span>NEXA</span></div>
@@ -363,8 +367,8 @@
             <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-bold">Executive BI</span>
             <h4 class="font-bold text-slate-950 text-base mt-3 mb-2">Universal Cross-Base Analytics</h4>
             <p class="text-xs text-slate-600 leading-relaxed mb-5">Gabungkan indikator dari seluruh Workspace &amp; Base menjadi ringkasan KPI instan.</p>
-          </div>
-          <button type="button" data-action="open-analytics" class="w-full py-2 rounded-xl bg-white border border-slate-300 hover:border-[#166ee1] text-xs font-semibold text-slate-900 cursor-pointer">Buka Analytics →</button>
+          <div class="flex items-center gap-2.5 font-semibold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4l7 15H5L12 4z"/></svg><span>Aetheris</span></div>
+          <div class="flex items-center gap-2.5 font-bold tracking-widest text-sm uppercase"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4"/><circle cx="12" cy="12" r="2"/></svg><span>ORBITAL</span></div>
         </div>
       </div>
     </div>
@@ -443,17 +447,18 @@
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <div class="flex items-center gap-2 font-semibold text-slate-800">
-          <!-- Firetable Homepage Footer Brand Logo (Sesuai Lampiran SVG) -->
-          <svg class="h-8 w-auto" viewBox="0 0 360 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Firetable Flame Icon + Geometric Wordmark -->
+          <svg class="h-8 w-auto" viewBox="0 0 430 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="ft-grad-footer" x1="4" y1="60" x2="80" y2="55" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ff8800"/>
-                <stop offset="55%" stop-color="#f74b0d"/>
-                <stop offset="100%" stop-color="#ec1c16"/>
+              <linearGradient id="ft-grad-footer" x1="12" y1="106" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff7b00"/>
+                <stop offset="50%" stop-color="#f23805"/>
+                <stop offset="100%" stop-color="#e31818"/>
               </linearGradient>
             </defs>
-            <path fill="url(#ft-grad-footer)" fill-rule="evenodd" d="M25.5 4C37 19 25 36 14 52C3 68 5 94 29 110C15 95 14 75 24 58C31 46 39 34 36 19C45 27 47 41 40 55C37 60 36 65 38 69C44 60 53 54 64 51C79 68 74 95 45 109C62 96 64 76 54 63C45 65 39 72 37 81C32 74 32 63 37 53C45 37 43 17 25.5 4ZM33 67C23 79 23 95 34 108C30 96 31 85 36.5 76C40.5 84 41.5 96 37 108C48 96 47 79 33 67Z"/>
-            <text x="95" y="79" fill="#181818" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="58" letter-spacing="-0.03em">Firetable</text>
+            <path fill="url(#ft-grad-footer)" d="M40 8C53 27 32 42 20 57C8 72 12 96 42 109C23 93 21 73 34 59C43 49 51 39 48 23C62 34 65 51 57 65C63 62 69 57 73 50C86 67 84 94 58 109C77 104 93 88 94 67C95 53 89 41 81 33C79 41 74 47 68 50C73 34 64 16 40 8Z"/>
+            <path fill="url(#ft-grad-footer)" d="M47 43C32 52 25 68 32 84C36 93 44 101 51 107C43 97 40 84 44 74C46 69 49 65 52 61C58 68 62 76 60 86C58 95 53 102 46 109C59 105 69 94 70 81C71 69 63 60 55 53C50 49 48 46 47 43Z"/>
+            <text x="112" y="84" fill="#181818" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="64" letter-spacing="-0.03em">Firetable</text>
           </svg>
           <span>Connected Workspace © 2026</span>
         </div>
@@ -513,15 +518,17 @@
   <header id="home-top-header" class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-4 sticky top-0 z-30">
     <div class="flex items-center gap-3">
       <button type="button" data-action="go-landing" class="flex items-center gap-2 font-bold text-slate-950 text-lg cursor-pointer" title="Kembali ke Firetable.app">
-        <svg id="home-brand-logo" class="h-8 w-auto" viewBox="0 0 340 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg id="home-brand-logo" class="h-8 w-auto" viewBox="0 0 430 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="ft-grad-home" x1="4" y1="57" x2="80" y2="57" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ff7a00"/>
-              <stop offset="100%" stop-color="#ef1d13"/>
+            <linearGradient id="ft-grad-home" x1="12" y1="106" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff7b00"/>
+              <stop offset="50%" stop-color="#f23805"/>
+              <stop offset="100%" stop-color="#e31818"/>
             </linearGradient>
           </defs>
-          <path fill="url(#ft-grad-home)" d="M28 4C37 22 25 36 14 51C3 66 5 91 27 109C15 92 14 72 25 56C33 44 43 32 39 16C48 25 50 40 42 54C39 59 38 63 40 67C46 58 55 52 66 50C83 68 78 96 47 110C65 96 67 75 56 62C47 64 41 71 39 79C34 72 34 62 39 52C47 36 45 16 28 4ZM33 65C23 77 23 93 33 107C30 94 31 82 37 73C41 81 42 93 37 107C49 95 48 77 33 65Z"/>
-          <text id="home-brand-wordmark" x="96" y="79" fill="#141414" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="56" letter-spacing="-0.025em">Firetable</text>
+          <path fill="url(#ft-grad-home)" d="M40 8C53 27 32 42 20 57C8 72 12 96 42 109C23 93 21 73 34 59C43 49 51 39 48 23C62 34 65 51 57 65C63 62 69 57 73 50C86 67 84 94 58 109C77 104 93 88 94 67C95 53 89 41 81 33C79 41 74 47 68 50C73 34 64 16 40 8Z"/>
+          <path fill="url(#ft-grad-home)" d="M47 43C32 52 25 68 32 84C36 93 44 101 51 107C43 97 40 84 44 74C46 69 49 65 52 61C58 68 62 76 60 86C58 95 53 102 46 109C59 105 69 94 70 81C71 69 63 60 55 53C50 49 48 46 47 43Z"/>
+          <text id="home-brand-wordmark" x="112" y="84" fill="#181818" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="64" letter-spacing="-0.03em">Firetable</text>
         </svg>
       </button>
     </div>
@@ -690,15 +697,17 @@
   <div id="base-icon-rail" class="w-11 shrink-0 border-r flex flex-col items-center justify-between py-3 z-30">
     <div class="flex flex-col items-center gap-3">
       <button type="button" data-action="enter-workspace" class="p-1.5 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Back to Firetable Home">
-        <!-- Standalone Firetable Flame Icon (Sesuai Lampiran SVG) -->
-        <svg class="w-5 h-6" viewBox="0 0 84 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Standalone Firetable Flame Icon -->
+        <svg class="w-5 h-6" viewBox="0 0 105 118" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="ft-grad-rail" x1="4" y1="57" x2="80" y2="57" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ff7a00"/>
-              <stop offset="100%" stop-color="#ef1d13"/>
+            <linearGradient id="ft-grad-rail" x1="12" y1="106" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff7b00"/>
+              <stop offset="50%" stop-color="#f23805"/>
+              <stop offset="100%" stop-color="#e31818"/>
             </linearGradient>
           </defs>
-          <path fill="url(#ft-grad-rail)" d="M28 4C37 22 25 36 14 51C3 66 5 91 27 109C15 92 14 72 25 56C33 44 43 32 39 16C48 25 50 40 42 54C39 59 38 63 40 67C46 58 55 52 66 50C83 68 78 96 47 110C65 96 67 75 56 62C47 64 41 71 39 79C34 72 34 62 39 52C47 36 45 16 28 4ZM33 65C23 77 23 93 33 107C30 94 31 82 37 73C41 81 42 93 37 107C49 95 48 77 33 65Z"/>
+          <path fill="url(#ft-grad-rail)" d="M40 8C53 27 32 42 20 57C8 72 12 96 42 109C23 93 21 73 34 59C43 49 51 39 48 23C62 34 65 51 57 65C63 62 69 57 73 50C86 67 84 94 58 109C77 104 93 88 94 67C95 53 89 41 81 33C79 41 74 47 68 50C73 34 64 16 40 8Z"/>
+          <path fill="url(#ft-grad-rail)" d="M47 43C32 52 25 68 32 84C36 93 44 101 51 107C43 97 40 84 44 74C46 69 49 65 52 61C58 68 62 76 60 86C58 95 53 102 46 109C59 105 69 94 70 81C71 69 63 60 55 53C50 49 48 46 47 43Z"/>
         </svg>
       </button>
       <button type="button" data-action="toggle-omni-drawer" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Omni AI Assistant">
@@ -2146,28 +2155,81 @@ function openCreateBaseModal(prefillName = '', prefillColor = 'bg-[#166ee1]', pr
     document.getElementById('base-record-summary').textContent = `${records.length} records · ${table.fields.length} fields`;
     document.getElementById('base-currency-summary').textContent = `Sum Anggaran: ${formatRupiah(totalBudget)}`;
 
-    // KANBAN VIEW
+    // KANBAN VIEW (OTOMATIS MENYESUAIKAN KOLOM & DATA TABEL AKTIF)
     if (state.activeViewType === 'kanban') {
-      const cols = ['To do', 'In progress', 'Upload via Ticket', 'Done'];
+      const statusField = table.fields.find(f => f.id === 'f_status' || f.type === 'select') || {
+        id: 'f_status',
+        name: 'Status',
+        options: [
+          { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
+          { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
+          { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
+        ]
+      };
+      const primaryField = table.fields.find(f => ['text', 'longtext'].includes(f.type)) || table.fields[0];
+      const ownerField = table.fields.find(f => ['collaborator', 'select'].includes(f.type) && f.id !== statusField.id);
+      const dateField = table.fields.find(f => f.type === 'date');
+      const numberOrCurrencyField = table.fields.find(f => ['currency', 'number'].includes(f.type));
+
+      const optionObjects = Array.isArray(statusField.options) && statusField.options.length
+        ? statusField.options
+        : ['To do', 'In progress', 'Done'].map(l => ({ label: l, bg: 'bg-slate-200 text-slate-800' }));
+
+      // Pastikan nilai status unik yang ada di data tabel juga ikut dibuatkan kolom otomatis
+      const colMap = new Map();
+      optionObjects.forEach(opt => colMap.set(opt.label, opt));
+      records.forEach(r => {
+        const val = String(r[statusField.id] || '').trim();
+        if (val && !colMap.has(val)) {
+          colMap.set(val, { label: val, bg: 'bg-slate-200 text-slate-800' });
+        }
+      });
+
+      const hasUncategorized = records.some(r => !String(r[statusField.id] || '').trim());
+      if (hasUncategorized && !colMap.has('Uncategorized')) {
+        colMap.set('Uncategorized', { label: 'Uncategorized', bg: 'bg-slate-200 text-slate-800' });
+      }
+
+      const columns = Array.from(colMap.values());
+      const allLabels = columns.map(c => c.label);
+
       canvas.innerHTML = `
-        <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          ${cols.map(st => {
-            const items = records.filter(r => (r.f_status || 'To do') === st);
+        <div class="p-4 flex gap-4 overflow-x-auto min-h-full items-start">
+          ${columns.map(col => {
+            const items = records.filter(r => {
+              const raw = String(r[statusField.id] || '').trim();
+              return col.label === 'Uncategorized' ? !raw : raw === col.label;
+            });
             return `
-              <div class="rounded-2xl border ${state.darkMode ? 'border-[#2b2d30] bg-[#1f2124]' : 'border-slate-200 bg-slate-50'} p-3 space-y-2.5">
+              <div class="w-72 shrink-0 rounded-2xl border ${state.darkMode ? 'border-[#2b2d30] bg-[#1f2124]' : 'border-slate-200 bg-slate-50'} p-3 space-y-2.5">
                 <div class="flex items-center justify-between text-xs font-bold px-1">
-                  <span>${st}</span>
-                  <span class="px-2 py-0.5 rounded-full bg-current/10">${items.length}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] ${col.bg}">${esc(col.label)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-current/10 font-mono">${items.length}</span>
                 </div>
-                ${items.map(r => `
-                  <div class="p-3 rounded-xl border ${state.darkMode ? 'border-[#2b2d30] bg-[#26292e]' : 'border-slate-200 bg-white'} shadow-2xs space-y-1.5 text-xs">
-                    <div class="font-bold">${esc(r.f_title || 'Untitled')}</div>
-                    <div class="text-[11px] opacity-70">${esc(r.f_pic || 'Unassigned')} · ${formatRupiah(r.f_budget)}</div>
-                    <div class="pt-1 flex gap-1 flex-wrap">
-                      ${cols.filter(c => c !== st).map(next => `<button type="button" data-action="quick-status" data-rec-id="${r.id}" data-status="${next}" class="px-2 py-0.5 rounded bg-[#166ee1]/15 text-[#166ee1] text-[10px] font-semibold cursor-pointer">→ ${next}</button>`).join('')}
+                ${items.length ? items.map(r => {
+                  const titleVal = primaryField ? (r[primaryField.id] || 'Untitled') : 'Untitled';
+                  const ownerVal = ownerField ? r[ownerField.id] : '';
+                  const dateVal = dateField ? r[dateField.id] : '';
+                  const numVal = numberOrCurrencyField ? r[numberOrCurrencyField.id] : null;
+                  const formattedNum = numberOrCurrencyField
+                    ? (numberOrCurrencyField.type === 'currency' ? formatRupiah(numVal) : `${numberOrCurrencyField.name}: ${numVal ?? 0}`)
+                    : '';
+                  return `
+                    <div class="p-3 rounded-xl border ${state.darkMode ? 'border-[#2b2d30] bg-[#26292e]' : 'border-slate-200 bg-white'} shadow-2xs space-y-2 text-xs">
+                      <div class="font-bold leading-snug">${esc(titleVal)}</div>
+                      <div class="flex flex-wrap items-center gap-1.5 text-[11px] opacity-75">
+                        ${ownerVal ? `<span class="px-2 py-0.5 rounded bg-current/10 font-medium">${esc(ownerVal)}</span>` : ''}
+                        ${dateVal ? `<span>📅 ${esc(dateVal)}</span>` : ''}
+                        ${formattedNum ? `<span class="font-mono">${esc(formattedNum)}</span>` : ''}
+                      </div>
+                      <div class="pt-1.5 border-t border-current/10 flex gap-1 flex-wrap">
+                        ${allLabels.filter(c => c !== col.label && c !== 'Uncategorized').map(next => `
+                          <button type="button" data-action="quick-status" data-rec-id="${r.id}" data-field-id="${statusField.id}" data-status="${esc(next)}" class="px-2 py-0.5 rounded bg-[#166ee1]/15 text-[#166ee1] hover:bg-[#166ee1] hover:text-white text-[10px] font-semibold transition cursor-pointer">→ ${esc(next)}</button>
+                        `).join('')}
+                      </div>
                     </div>
-                  </div>
-                `).join('')}
+                  `;
+                }).join('') : `<div class="py-6 text-center text-[11px] opacity-50 border border-dashed border-current/20 rounded-xl">Belum ada kartu</div>`}
               </div>
             `;
           }).join('')}
@@ -3064,7 +3126,7 @@ function openCreateBaseModal(prefillName = '', prefillColor = 'bg-[#166ee1]', pr
         showToast('Baris dihapus');
         break;
       case 'quick-status':
-        updateCell(target.dataset.recId, 'f_status', target.dataset.status);
+        updateCell(target.dataset.recId, target.dataset.fieldId || 'f_status', target.dataset.status);
         break;
       case 'set-rating':
         updateCell(target.dataset.recId, target.dataset.fieldId, Number(target.dataset.val));
