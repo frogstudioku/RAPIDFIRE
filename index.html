@@ -567,39 +567,37 @@
 
   <div class="flex flex-1 overflow-hidden">
     <!-- Left Sidebar -->
-    <aside class="w-60 bg-white border-r border-slate-200 p-3 flex flex-col justify-between shrink-0 overflow-y-auto custom-scroll">
-      <div class="space-y-1">
-        <button type="button" data-action="set-home-filter" data-filter="all" class="home-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-[#166ee1] cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
-          <span>Home</span>
+    <aside class="w-60 bg-white border-r border-slate-200 p-3 flex flex-col justify-between shrink-0 overflow-y-auto custom-scroll text-left">
+      <div class="space-y-1 text-left">
+        <button type="button" data-action="set-home-filter" data-filter="all" class="home-nav-btn w-full flex items-center justify-start text-left gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-[#166ee1] cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="truncate">Home</span>
         </button>
-        <button type="button" data-action="set-home-filter" data-filter="starred" class="home-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 3z"/></svg>
-          <span>Starred</span>
+        <button type="button" data-action="set-home-filter" data-filter="starred" class="home-nav-btn w-full flex items-center justify-start text-left gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 3z"/></svg>
+          <span class="truncate">Starred</span>
         </button>
-        <button type="button" data-action="set-home-filter" data-filter="shared" class="home-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 20v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          <span>Shared</span>
+        <button type="button" data-action="set-home-filter" data-filter="shared" class="home-nav-btn w-full flex items-center justify-start text-left gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 20v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <span class="truncate">Shared</span>
         </button>
-        <button type="button" data-action="set-home-filter" data-filter="templates" class="home-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>Templates and apps</span>
+        <button type="button" data-action="set-home-filter" data-filter="templates" class="home-nav-btn w-full flex items-center justify-start text-left gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="truncate">Templates and apps</span>
         </button>
-        <button type="button" data-action="set-home-filter" data-filter="analytics" class="home-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
-            <span>Analytics</span>
-          </span>
-          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-blue-100 text-[#166ee1] font-bold">BI</span>
+        <button type="button" data-action="set-home-filter" data-filter="analytics" class="home-nav-btn w-full flex items-center justify-start text-left gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          <svg class="w-4 h-4 text-[#166ee1] shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+          <span class="flex-1 text-left truncate">Analytics</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-blue-100 text-[#166ee1] font-bold shrink-0">BI</span>
         </button>
 
-        <div class="pt-4 pb-1 px-3 flex items-center justify-between">
+        <div class="pt-4 pb-1 px-3 flex items-center justify-between text-left">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Workspaces</span>
           <button type="button" data-action="open-create-workspace" class="p-1 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer" title="Buat Workspace Baru">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
           </button>
         </div>
-        <div id="home-workspaces-list" class="space-y-1"></div>
+        <div id="home-workspaces-list" class="space-y-1 text-left"></div>
       </div>
 
       <div class="pt-4 border-t border-slate-200 space-y-2">
@@ -2498,43 +2496,44 @@
 
     document.querySelectorAll('.home-nav-btn').forEach(btn => {
       const isAct = btn.dataset.filter === state.homeFilter && state.activeWorkspaceFilter === 'ALL';
-      btn.className = `home-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer ${isAct ? 'bg-blue-50 text-[#166ee1]' : 'text-slate-700 hover:bg-slate-100'}`;
+      btn.className = `home-nav-btn w-full flex items-center justify-start text-left gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer ${isAct ? 'bg-blue-50 text-[#166ee1]' : 'text-slate-700 hover:bg-slate-100'}`;
     });
 
-    const stdPane = document.getElementById('home-standard-pane');
-    const anaPane = document.getElementById('home-analytics-pane');
-    if (state.homeFilter === 'analytics') {
-      stdPane?.classList.add('hidden');
-      anaPane?.classList.remove('hidden');
-      renderAnalyticsDashboard();
+    const isAnalytics = state.homeFilter === 'analytics';
+    document.getElementById('home-standard-pane')?.classList.toggle('hidden', isAnalytics);
+    document.getElementById('home-analytics-pane')?.classList.toggle('hidden', !isAnalytics);
+
+    if (isAnalytics) {
+      renderUniversalAnalytics();
       return;
     }
-    stdPane?.classList.remove('hidden');
-    anaPane?.classList.add('hidden');
 
     const activeWs = state.workspaces.find(w => w.id === state.activeWorkspaceFilter);
-    const heading = document.getElementById('home-heading');
-    if (heading) {
-      heading.textContent = activeWs ? activeWs.name : (state.homeFilter === 'starred' ? 'Starred Bases' : (state.homeFilter === 'shared' ? 'Shared Bases' : 'Home Workspace'));
+    const headingEl = document.getElementById('home-heading');
+    if (headingEl) {
+      if (activeWs) headingEl.textContent = activeWs.name;
+      else if (state.homeFilter === 'starred') headingEl.textContent = 'Starred Bases';
+      else if (state.homeFilter === 'shared') headingEl.textContent = 'Shared With Team';
+      else if (state.homeFilter === 'templates') headingEl.textContent = 'Templates & Apps';
+      else headingEl.textContent = 'Home Workspace';
     }
 
     const membersBar = document.getElementById('home-workspace-members-bar');
     if (membersBar) {
-      const targetWs = activeWs || state.workspaces[0];
-      if (targetWs) {
-        ensureWorkspaceMembers(targetWs);
+      if (activeWs) {
+        ensureWorkspaceMembers(activeWs);
         membersBar.classList.remove('hidden');
         membersBar.innerHTML = `
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-bold text-slate-800">${esc(targetWs.name)}:</span>
-            ${targetWs.members.map(m => `
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
+            <span class="font-bold text-slate-800">Anggota Workspace:</span>
+            ${activeWs.members.map(m => `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-medium">
                 <span>${esc(m.email)}</span>
                 <span class="px-1.5 py-0.2 rounded text-[10px] font-bold ${getRoleBadgeStyle(m.role)}">${esc(m.role)}</span>
               </span>
             `).join('')}
           </div>
-          <button type="button" data-action="open-workspace-share" data-ws-id="${targetWs.id}" class="text-xs font-bold text-[#166ee1] hover:underline cursor-pointer">+ Undang / Atur Role</button>
+          <button type="button" data-action="open-workspace-share" data-ws-id="${activeWs.id}" class="px-3 py-1.5 rounded-lg bg-[#166ee1] text-white text-xs font-semibold cursor-pointer">+ Undang User</button>
         `;
       } else {
         membersBar.classList.add('hidden');
@@ -2555,11 +2554,12 @@
     grid.innerHTML = filteredBases.map(b => {
       const ws = state.workspaces.find(w => w.id === b.workspaceId);
       const role = getUserRoleInWorkspace(ws);
+      const isCreator = canConfigureBase(role);
       const driveMeta = ensureBaseDriveMeta(b);
       const totalRecs = b.tables.reduce((sum, t) => sum + t.records.length, 0);
       return `
         <div class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-[#166ee1] hover:shadow-md transition flex flex-col justify-between gap-4">
-          <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start justify-between gap-2.5">
             <button type="button" data-action="open-base" data-base-id="${b.id}" class="flex items-center gap-3 text-left min-w-0 flex-1 cursor-pointer">
               <div style="background-color:${resolveBaseHex(b.color)}" class="w-11 h-11 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-xs">
                 ${renderBaseIconGraphic(b, 'w-5 h-5')}
@@ -2569,14 +2569,26 @@
                 <div class="text-[11px] text-slate-500 truncate">${esc(ws?.name || 'Workspace')} · ${b.tables.length} tabel, ${totalRecs} baris</div>
               </div>
             </button>
-            <button type="button" data-action="toggle-star-base" data-base-id="${b.id}" class="text-base cursor-pointer ${b.starred ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400'}" title="Star Base">★</button>
+            <div class="flex items-center gap-1 shrink-0">
+              ${isCreator ? `
+                <button type="button" data-action="open-customize-base" data-base-id="${b.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-[#166ee1] hover:bg-blue-50 transition cursor-pointer" title="Ubah Ikon, Warna & Pengaturan Base">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                </button>
+                <button type="button" data-action="confirm-delete-base-prompt" data-base-id="${b.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="Hapus Base (Khusus Creator)">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              ` : ''}
+              <button type="button" data-action="toggle-star-base" data-base-id="${b.id}" class="p-1 text-base leading-none cursor-pointer ${b.starred ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400'}" title="Star Base">★</button>
+            </div>
           </div>
 
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
-            <label class="inline-flex items-center gap-1.5 text-slate-600 font-medium cursor-pointer">
-              <input type="checkbox" data-action="quick-toggle-drive-backup" data-base-id="${b.id}" ${driveMeta.enabled ? 'checked' : ''} class="accent-emerald-600 cursor-pointer">
-              <span>Google Sheet Backup</span>
-            </label>
+            <div class="inline-flex items-center gap-1.5 text-slate-600 font-medium">
+              <input type="checkbox" data-action="quick-toggle-drive-backup" data-base-id="${b.id}" ${driveMeta.enabled ? 'checked' : ''} class="accent-emerald-600 cursor-pointer" title="Aktifkan/Nonaktifkan Backup Otomatis">
+              <button type="button" data-action="open-drive-backup-modal" data-base-id="${b.id}" class="hover:text-[#166ee1] hover:underline font-semibold text-left cursor-pointer" title="Tautkan Email Google Drive & Lihat Pratinjau Sheet">
+                Google Sheet Backup
+              </button>
+            </div>
             <div class="flex items-center gap-1.5">
               <span class="px-2 py-0.5 rounded font-bold ${getRoleBadgeStyle(role)}">${esc(role)}</span>
               <button type="button" data-action="open-base" data-base-id="${b.id}" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer">Buka →</button>
@@ -2587,74 +2599,157 @@
     }).join('') || `<div class="col-span-full p-8 text-center text-xs text-slate-500 bg-white rounded-2xl border border-slate-200">Tidak ada Base yang cocok dengan filter saat ini.</div>`;
   }
 
-  function renderAnalyticsDashboard() {
+  function renderUniversalAnalytics() {
     const wsSel = document.getElementById('analytics-ws-select');
     const baseSel = document.getElementById('analytics-base-select');
     const tblSel = document.getElementById('analytics-table-select');
+    const grpSel = document.getElementById('analytics-pivot-group');
     if (!wsSel || !baseSel || !tblSel) return;
 
-    const prevWs = wsSel.value || 'ALL';
-    wsSel.innerHTML = `<option value="ALL">Semua Workspace (${state.workspaces.length})</option>` +
-      state.workspaces.map(w => `<option value="${w.id}" ${w.id === prevWs ? 'selected' : ''}>${esc(w.name)}</option>`).join('');
+    if (!wsSel.options.length) {
+      wsSel.innerHTML = `<option value="ALL">Semua Workspace (${state.workspaces.length})</option>` +
+        state.workspaces.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+    }
+    const selWs = wsSel.value || 'ALL';
+    const matchingBases = state.bases.filter(b => selWs === 'ALL' || b.workspaceId === selWs);
+    const prevBase = baseSel.value;
+    baseSel.innerHTML = `<option value="ALL">Semua Base (${matchingBases.length})</option>` +
+      matchingBases.map(b => `<option value="${b.id}" ${b.id === prevBase ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
 
-    const availBases = state.bases.filter(b => wsSel.value === 'ALL' || b.workspaceId === wsSel.value);
-    const prevBase = availBases.some(b => b.id === baseSel.value) ? baseSel.value : 'ALL';
-    baseSel.innerHTML = `<option value="ALL">Semua Base (${availBases.length})</option>` +
-      availBases.map(b => `<option value="${b.id}" ${b.id === prevBase ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
+    const selBase = baseSel.value || 'ALL';
+    const activeBases = matchingBases.filter(b => selBase === 'ALL' || b.id === selBase);
+    const allTables = [];
+    activeBases.forEach(b => b.tables.forEach(t => allTables.push({ base: b, table: t })));
 
-    const targetBases = availBases.filter(b => baseSel.value === 'ALL' || b.id === baseSel.value);
-    const allTables = targetBases.flatMap(b => b.tables.map(t => ({ ...t, _baseName: b.name })));
-    const prevTbl = allTables.some(t => t.id === tblSel.value) ? tblSel.value : 'ALL';
+    const prevTbl = tblSel.value;
     tblSel.innerHTML = `<option value="ALL">Semua Tabel (${allTables.length})</option>` +
-      allTables.map(t => `<option value="${t.id}" ${t.id === prevTbl ? 'selected' : ''}>${esc(t._baseName)} · ${esc(t.name)}</option>`).join('');
+      allTables.map(item => `<option value="${item.table.id}" ${item.table.id === prevTbl ? 'selected' : ''}>${esc(item.base.name)} · ${esc(item.table.name)}</option>`).join('');
 
-    const selectedTables = allTables.filter(t => tblSel.value === 'ALL' || t.id === tblSel.value);
-    const allRows = selectedTables.flatMap(t => t.records.map(r => ({ ...r, _tableName: t.name, _baseName: t._baseName })));
+    const selTbl = tblSel.value || 'ALL';
+    const targetPairs = allTables.filter(item => selTbl === 'ALL' || item.table.id === selTbl);
 
-    const totalBudget = allRows.reduce((s, r) => s + (Number(r.f_budget) || 0), 0);
-    const doneCount = allRows.filter(r => r.f_status === 'Done').length;
+    let totalRecords = 0;
+    let totalBudget = 0;
+    let doneCount = 0;
+    const flatRows = [];
 
+    targetPairs.forEach(({ base, table }) => {
+      table.records.forEach(rec => {
+        totalRecords++;
+        const bdg = Number(rec.f_budget) || 0;
+        totalBudget += bdg;
+        if (String(rec.f_status || '').toLowerCase() === 'done') doneCount++;
+        flatRows.push({
+          baseName: base.name,
+          tableName: table.name,
+          title: rec[table.fields[0]?.id] || 'Tanpa Judul',
+          status: rec.f_status || 'Uncategorized',
+          collaborator: rec.f_pic || 'Unassigned',
+          budget: bdg
+        });
+      });
+    });
+
+    const completionPct = totalRecords ? Math.round((doneCount / totalRecords) * 100) : 0;
     const kpiRow = document.getElementById('analytics-kpi-row');
     if (kpiRow) {
       kpiRow.innerHTML = `
-        <div class="p-4 rounded-2xl bg-white border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Total Base</div><div class="text-2xl font-extrabold text-slate-950 mt-1">${targetBases.length}</div></div>
-        <div class="p-4 rounded-2xl bg-white border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Total Record</div><div class="text-2xl font-extrabold text-slate-950 mt-1">${allRows.length}</div></div>
-        <div class="p-4 rounded-2xl bg-white border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Total Anggaran</div><div class="text-xl font-extrabold text-[#166ee1] mt-1">${esc(formatRupiah(totalBudget) || 'Rp 0')}</div></div>
-        <div class="p-4 rounded-2xl bg-white border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Tingkat Selesai</div><div class="text-2xl font-extrabold text-emerald-600 mt-1">${allRows.length ? Math.round((doneCount / allRows.length) * 100) : 0}%</div></div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Total Records</div>
+          <div class="text-2xl font-extrabold text-slate-950 mt-1">${totalRecords}</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Total Anggaran (Rp)</div>
+          <div class="text-xl font-extrabold text-[#166ee1] mt-1">${formatRupiah(totalBudget) || 'Rp 0'}</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Tingkat Penyelesaian</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${completionPct}%</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="text-[11px] font-bold uppercase text-slate-400">Cakupan Tabel</div>
+          <div class="text-2xl font-extrabold text-slate-950 mt-1">${targetPairs.length} Tabel</div>
+        </div>
       `;
     }
 
-    const groupBy = document.getElementById('analytics-pivot-group')?.value || 'status';
+    const groupMode = grpSel?.value || 'status';
     const groups = {};
-    allRows.forEach(r => {
-      const key = groupBy === 'collaborator' ? (r.f_pic || 'Unassigned') : (groupBy === 'table' ? r._tableName : (r.f_status || 'Uncategorized'));
+    flatRows.forEach(r => {
+      const key = groupMode === 'collaborator' ? r.collaborator : (groupMode === 'table' ? r.tableName : r.status);
       if (!groups[key]) groups[key] = { count: 0, budget: 0 };
-      groups[key].count += 1;
-      groups[key].budget += (Number(r.f_budget) || 0);
+      groups[key].count++;
+      groups[key].budget += r.budget;
     });
 
-    const pivotContainer = document.getElementById('analytics-pivot-container');
-    if (pivotContainer) {
-      pivotContainer.innerHTML = `
+    const panels = document.getElementById('analytics-panels');
+    if (panels) {
+      const entries = Object.entries(groups);
+      const maxCount = Math.max(1, ...entries.map(([, v]) => v.count));
+      panels.innerHTML = `
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
+          <h3 class="text-sm font-bold text-slate-950">Distribusi Jumlah Record</h3>
+          ${entries.map(([k, v]) => `
+            <div class="space-y-1 text-xs">
+              <div class="flex justify-between font-semibold"><span>${esc(k)}</span><span>${v.count} item</span></div>
+              <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                <div style="width:${Math.round((v.count / maxCount) * 100)}%" class="h-full bg-[#166ee1] rounded-full"></div>
+              </div>
+            </div>
+          `).join('') || '<div class="text-xs text-slate-400">Belum ada data</div>'}
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
+          <h3 class="text-sm font-bold text-slate-950">Alokasi Anggaran Rupiah</h3>
+          ${entries.map(([k, v]) => `
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100">
+              <span class="font-semibold text-slate-700">${esc(k)}</span>
+              <span class="font-mono font-bold text-slate-950">${formatRupiah(v.budget) || 'Rp 0'}</span>
+            </div>
+          `).join('') || '<div class="text-xs text-slate-400">Belum ada data</div>'}
+        </div>
+      `;
+    }
+
+    const pivotEl = document.getElementById('analytics-pivot-container');
+    if (pivotEl) {
+      pivotEl.innerHTML = `
         <table class="w-full text-left border-collapse text-xs">
-          <thead class="bg-slate-100 text-slate-700 font-bold">
+          <thead class="bg-slate-50 text-slate-700 font-bold">
             <tr>
               <th class="p-2.5 border-b border-slate-200">Kelompok</th>
               <th class="p-2.5 border-b border-slate-200">Jumlah Record</th>
               <th class="p-2.5 border-b border-slate-200">Total Anggaran (Rp)</th>
+              <th class="p-2.5 border-b border-slate-200">Rata-rata per Item</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
             ${Object.entries(groups).map(([k, v]) => `
               <tr>
-                <td class="p-2.5 font-semibold text-slate-900">${esc(k)}</td>
+                <td class="p-2.5 font-bold text-slate-900">${esc(k)}</td>
                 <td class="p-2.5">${v.count}</td>
-                <td class="p-2.5 font-mono">${esc(formatRupiah(v.budget) || 'Rp 0')}</td>
+                <td class="p-2.5 font-mono">${formatRupiah(v.budget) || 'Rp 0'}</td>
+                <td class="p-2.5 font-mono">${formatRupiah(v.count ? v.budget / v.count : 0) || 'Rp 0'}</td>
               </tr>
-            `).join('') || '<tr><td colspan="3" class="p-4 text-center text-slate-400">Belum ada data</td></tr>'}
+            `).join('')}
           </tbody>
         </table>
       `;
+    }
+
+    const schemaBadge = document.getElementById('analytics-schema-badge');
+    if (schemaBadge) schemaBadge.textContent = `${targetPairs.length} Tabel Dianalisis`;
+
+    const detailEl = document.getElementById('analytics-detailed-report');
+    if (detailEl) {
+      detailEl.innerHTML = targetPairs.map(({ base, table }) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-slate-950">${esc(base.name)} — ${esc(table.name)}</div>
+            <span class="px-2 py-0.5 rounded bg-blue-100 text-[#166ee1] font-bold">${table.records.length} baris</span>
+          </div>
+          <div class="text-slate-600">Kolom aktif: ${table.fields.map(f => esc(f.name)).join(', ')}</div>
+        </div>
+      `).join('');
     }
   }
 
@@ -2665,22 +2760,29 @@
     document.getElementById('subpage-title').textContent = page.title;
     document.getElementById('subpage-lead').textContent = page.lead;
     const ctaBtn = document.getElementById('subpage-primary-cta');
-    ctaBtn.textContent = page.cta;
-    ctaBtn.dataset.baseId = page.baseId || '';
-
-    document.getElementById('subpage-cards').innerHTML = page.cards.map(c => `
-      <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70">
-        <h3 class="font-bold text-slate-950 text-base mb-2">${esc(c.t)}</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">${esc(c.d)}</p>
-      </div>
-    `).join('');
-
-    document.getElementById('subpage-quick-pills').innerHTML = Object.entries(FOOTER_PAGES).map(([s, p]) => `
-      <button type="button" data-action="open-footer-page" data-slug="${s}" class="px-3 py-1 rounded-full text-xs font-semibold cursor-pointer ${s === slug ? 'bg-[#166ee1] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${esc(p.title)}</button>
-    `).join('');
-
+    if (ctaBtn) {
+      ctaBtn.textContent = page.cta;
+      ctaBtn.dataset.baseId = page.baseId || '';
+    }
+    const cardsEl = document.getElementById('subpage-cards');
+    if (cardsEl) {
+      cardsEl.innerHTML = page.cards.map(c => `
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <h3 class="font-bold text-slate-950 text-base mb-2">${esc(c.t)}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">${esc(c.d)}</p>
+        </div>
+      `).join('');
+    }
+    const pillsEl = document.getElementById('subpage-quick-pills');
+    if (pillsEl) {
+      pillsEl.innerHTML = Object.entries(FOOTER_PAGES).map(([s, info]) => `
+        <button type="button" data-action="open-footer-page" data-slug="${s}" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${s === slug ? 'bg-[#166ee1] text-white border-[#166ee1]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#166ee1]'}">
+          ${esc(info.title)}
+        </button>
+      `).join('');
+    }
     switchScreen('screen-footer-page');
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openCreateBaseModal(customizeBaseId = null) {
@@ -2688,12 +2790,14 @@
     const initName = existing ? existing.name : '';
     const initColor = existing ? resolveBaseHex(existing.color) : '#166ee1';
     const initIcon = existing ? (existing.icon || 'initials') : 'initials';
+    const ws = existing ? state.workspaces.find(w => w.id === existing.workspaceId) : null;
+    const canDelete = existing && canConfigureBase(getUserRoleInWorkspace(ws));
 
     openModal(`
       <div class="space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#166ee1]">${existing ? 'Kustomisasi Base' : 'Buat Base Baru'}</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#166ee1]">${existing ? 'Kustomisasi & Pengaturan Base' : 'Buat Base Baru'}</span>
             <h3 class="text-base font-extrabold text-slate-950">${existing ? 'Ubah Nama, Warna & Ikon Base' : 'Create New Connected Base'}</h3>
           </div>
           <button type="button" data-action="close-modal" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
@@ -2735,17 +2839,115 @@
           </div>
         </div>
 
-        <button type="button" data-action="save-create-base" data-edit-id="${existing ? existing.id : ''}" class="w-full py-2.5 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
-          ${existing ? 'Simpan Tampilan Base' : 'Buat & Buka Base Sekarang'}
-        </button>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          ${canDelete ? `
+            <button type="button" data-action="confirm-delete-base-prompt" data-base-id="${existing.id}" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer">
+              Hapus Base
+            </button>
+          ` : ''}
+          <button type="button" data-action="save-create-base" data-edit-id="${existing ? existing.id : ''}" class="flex-1 py-2.5 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+            ${existing ? 'Simpan Perubahan Base' : 'Buat & Buka Base Sekarang'}
+          </button>
+        </div>
       </div>
     `);
   }
 
+  function openDeleteBaseConfirmModal(baseId) {
+    const base = state.bases.find(b => b.id === baseId);
+    if (!base) return;
+    const ws = state.workspaces.find(w => w.id === base.workspaceId);
+    const role = getUserRoleInWorkspace(ws);
+    if (!canConfigureBase(role)) {
+      showToast('Hanya role Creator yang dapat menghapus Base ini', 'error');
+      return;
+    }
+
+    openModal(`
+      <div class="space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600">Konfirmasi Penghapusan Base</span>
+              <h3 class="text-base font-extrabold text-slate-950">Apakah Anda ingin hapus base ini?</h3>
+            </div>
+          </div>
+          <button type="button" data-action="close-modal" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Base <strong>"${esc(base.name)}"</strong> beserta seluruh tabel dan baris datanya akan dihapus permanen dari workspace <strong>${esc(ws?.name || 'Workspace')}</strong>.
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+            Batal
+          </button>
+          <button type="button" data-action="execute-delete-base" data-base-id="${base.id}" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+            Ya, Hapus Base Ini
+          </button>
+        </div>
+      </div>
+    `);
+  }
+
+  function createQuickBase(name, wsId = null, color = '#166ee1', icon = 'initials') {
+    const targetWsId = wsId || state.workspaces[0]?.id || 'ws-brand';
+    const newBase = {
+      id: 'base-' + Date.now(),
+      workspaceId: targetWsId,
+      name: name || 'Untitled Base',
+      color,
+      icon,
+      starred: false,
+      shared: true,
+      driveBackup: {
+        enabled: false,
+        sheetFileId: '1FtGShEet_' + Date.now(),
+        sheetFileName: `[Firetable Backup] ${name || 'Untitled Base'}`,
+        lastSyncedAt: '',
+        syncCount: 0,
+        syncLogs: [],
+        sheetSnapshot: null
+      },
+      tables: [
+        {
+          id: 'tbl-' + Date.now(),
+          name: 'Main Table',
+          hidden: false,
+          fields: [
+            { id: 'f_title', name: 'Item Name', type: 'text' },
+            { id: 'f_status', name: 'Status', type: 'select', options: [
+              { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
+              { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
+              { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
+            ]},
+            { id: 'f_pic', name: 'PIC', type: 'collaborator' },
+            { id: 'f_budget', name: 'Anggaran (Rp)', type: 'currency' },
+            { id: 'f_due', name: 'Due Date', type: 'date' }
+          ],
+          records: [
+            { id: 'rec-' + Date.now(), _createdAt: nowTimestamp(), f_title: 'Inisiatif Pertama', f_status: 'To do', f_pic: state.user?.name || 'Ari Fitriansyah', f_budget: 2500000, f_due: '2026-12-20' }
+          ]
+        }
+      ]
+    };
+    state.bases.unshift(newBase);
+    state.activeBaseId = newBase.id;
+    state.activeTableId = newBase.tables[0].id;
+    saveState();
+    switchScreen('screen-base');
+    renderBaseEditor();
+    showToast(`Base "${newBase.name}" berhasil dibuat`, 'success');
+  }
+
   // =======================================================================
-  // 12. EVENT DELEGATION & INTERACTION HANDLERS
+  // 12. EVENT DELEGATION (CLICK, DOUBLE-CLICK, CHANGE, INPUT, KEYDOWN)
   // =======================================================================
-  document.addEventListener('click', e => {
+  document.addEventListener('click', (e) => {
     const target = e.target.closest('[data-action]');
     if (!target) {
       if (!e.target.closest('.dropdown-panel') && !e.target.closest('.mega-menu-panel')) {
@@ -2760,16 +2962,39 @@
       if (e.target.id === 'modal-backdrop') closeModal();
       return;
     }
-    if (action === 'close-modal') { closeModal(); return; }
-    if (action === 'notify') { showToast(target.dataset.msg || 'Aksi berhasil'); return; }
+    if (action === 'close-modal') {
+      closeModal();
+      return;
+    }
+    if (action === 'notify') {
+      showToast(target.dataset.msg || 'Aksi berhasil dijalankan');
+      return;
+    }
 
+    // Navigation & Screens
     if (action === 'go-landing') {
       closeAllDropdowns();
       switchScreen('screen-landing');
+      renderHeroShowcase();
       return;
     }
     if (action === 'enter-workspace') {
       closeAllDropdowns();
+      state.homeFilter = 'all';
+      state.activeWorkspaceFilter = 'ALL';
+      switchScreen('screen-home');
+      renderHomeDashboard();
+      return;
+    }
+    if (action === 'open-analytics') {
+      closeAllDropdowns();
+      state.homeFilter = 'analytics';
+      switchScreen('screen-home');
+      renderHomeDashboard();
+      return;
+    }
+    if (action === 'open-analytics-from-base') {
+      state.homeFilter = 'analytics';
       switchScreen('screen-home');
       renderHomeDashboard();
       return;
@@ -2784,7 +3009,7 @@
       const bId = target.dataset.baseId;
       if (bId && state.bases.some(b => b.id === bId)) {
         state.activeBaseId = bId;
-        state.activeTableId = state.bases.find(b => b.id === bId).tables[0]?.id;
+        state.activeTableId = getActiveBase().tables[0]?.id;
         switchScreen('screen-base');
         renderBaseEditor();
       } else {
@@ -2793,89 +3018,95 @@
       }
       return;
     }
+
+    // Mega Menus & Dropdowns
     if (action === 'toggle-mega') {
-      const menu = document.getElementById(target.dataset.menu);
-      const isHidden = menu?.classList.contains('hidden');
+      const menuId = target.dataset.menu;
+      const el = document.getElementById(menuId);
+      const wasHidden = el?.classList.contains('hidden');
       closeAllDropdowns();
-      if (menu && isHidden) menu.classList.remove('hidden');
+      if (el && wasHidden) el.classList.remove('hidden');
       return;
     }
     if (action === 'toggle-dropdown') {
-      const panel = document.getElementById(target.dataset.target);
-      const isHidden = panel?.classList.contains('hidden');
+      const targetId = target.dataset.target;
+      const el = document.getElementById(targetId);
+      const wasHidden = el?.classList.contains('hidden');
       closeAllDropdowns();
-      if (panel && isHidden) panel.classList.remove('hidden');
+      if (el && wasHidden) el.classList.remove('hidden');
       return;
     }
+
+    // Hero Showcase Tabs & Landing Simulations
     if (action === 'hero-tab') {
-      heroTab = target.dataset.tab;
+      heroTab = target.dataset.tab || 'grid';
       renderHeroShowcase();
       return;
     }
     if (action === 'run-landing-agent') {
-      const box = document.getElementById('landing-agent-status');
-      if (box) box.textContent = 'Status Agen: Selesai menganalisis 2 Base aktif — Total Rp 50.900.000 terverifikasi.';
+      const stEl = document.getElementById('landing-agent-status');
+      if (stEl) {
+        stEl.innerHTML = '<strong>Hasil Analisis Agen:</strong> Ditemukan 6 kampanye aktif lintas 2 Base dengan estimasi total anggaran <strong>Rp 50.100.000</strong>. Semua sinkronisasi siap.';
+      }
       showToast('Simulasi Agen AI selesai dijalankan', 'success');
       return;
     }
     if (action === 'generate-omni-base') {
-      const prompt = (document.getElementById('landing-omni-prompt')?.value || '').trim() || 'Kampanye Produk Baru 2026';
-      const newBase = {
-        id: 'base-' + Date.now(),
-        workspaceId: state.workspaces[0]?.id || 'ws-brand',
-        name: prompt.toUpperCase(),
-        color: '#166ee1',
-        icon: 'sparkles',
-        starred: true,
-        shared: true,
-        tables: [{
-          id: 'tbl-' + Date.now(),
-          name: 'Main Plan',
-          hidden: false,
-          fields: [
-            { id: 'f_title', name: 'Inisiatif', type: 'text' },
-            { id: 'f_status', name: 'Status', type: 'select', options: [
-              { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
-              { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
-              { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
-            ]},
-            { id: 'f_pic', name: 'PIC', type: 'collaborator' },
-            { id: 'f_budget', name: 'Anggaran (Rp)', type: 'currency' }
-          ],
-          records: [
-            { id: 'r-' + Date.now(), _createdAt: nowTimestamp(), f_title: prompt + ' — Fase 1', f_status: 'In progress', f_pic: state.user?.name || 'Ari Fitriansyah', f_budget: 10000000 }
-          ]
-        }]
-      };
-      ensureBaseDriveMeta(newBase);
-      state.bases.unshift(newBase);
-      state.activeBaseId = newBase.id;
-      state.activeTableId = newBase.tables[0].id;
-      saveState();
-      switchScreen('screen-base');
-      renderBaseEditor();
-      showToast(`Base "${newBase.name}" berhasil dibuat oleh Omni AI`, 'success');
+      const promptVal = (document.getElementById('landing-omni-prompt')?.value || '').trim();
+      createQuickBase(promptVal || 'AI Generated Campaign Tracker');
       return;
     }
 
-    // Home & Analytics Navigation
-    if (action === 'set-home-filter') {
-      state.homeFilter = target.dataset.filter;
-      state.activeWorkspaceFilter = 'ALL';
+    // Auth Modal & Logout
+    if (action === 'open-auth-modal') {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-950">Masuk ke Firetable Workspace</h3>
+            <button type="button" data-action="close-modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+            <input id="auth-name-input" type="text" value="${esc(state.user?.name || 'Ari Fitriansyah')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email Akun / Anggota Undangan</label>
+            <input id="auth-email-input" type="email" value="${esc(state.user?.email || 'ari@workspace-pro.id')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs">
+          </div>
+          <button type="button" data-action="submit-auth-modal" class="w-full py-2.5 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">Masuk ke Workspace →</button>
+        </div>
+      `);
+      return;
+    }
+    if (action === 'submit-auth-modal') {
+      const name = (document.getElementById('auth-name-input')?.value || '').trim() || 'Ari Fitriansyah';
+      const email = (document.getElementById('auth-email-input')?.value || '').trim() || 'ari@workspace-pro.id';
+      state.isAuthenticated = true;
+      state.user = { name, email, initials: name.slice(0, 2).toUpperCase() };
+      saveState();
+      closeModal();
       switchScreen('screen-home');
+      renderHomeDashboard();
+      showToast(`Selamat datang, ${name}`, 'success');
+      return;
+    }
+    if (action === 'logout') {
+      closeAllDropdowns();
+      switchScreen('screen-landing');
+      showToast('Anda telah keluar ke halaman utama');
+      return;
+    }
+
+    // Home Dashboard Filters & Workspaces
+    if (action === 'set-home-filter') {
+      state.homeFilter = target.dataset.filter || 'all';
+      state.activeWorkspaceFilter = 'ALL';
       renderHomeDashboard();
       return;
     }
     if (action === 'select-workspace') {
-      state.activeWorkspaceFilter = target.dataset.wsId;
+      state.activeWorkspaceFilter = target.dataset.wsId || 'ALL';
       state.homeFilter = 'all';
-      renderHomeDashboard();
-      return;
-    }
-    if (action === 'open-analytics' || action === 'open-analytics-from-base') {
-      closeAllDropdowns();
-      state.homeFilter = 'analytics';
-      switchScreen('screen-home');
       renderHomeDashboard();
       return;
     }
@@ -2884,56 +3115,63 @@
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-extrabold text-slate-950">Buat Workspace Baru</h3>
-            <button type="button" data-action="close-modal" class="text-slate-400 cursor-pointer">✕</button>
+            <button type="button" data-action="close-modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
           </div>
-          <input id="new-ws-name" type="text" placeholder="Nama Workspace (mis. Divisi Kreatif & Brand)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Workspace</label>
+            <input id="new-ws-name" type="text" placeholder="Contoh: Divisi Digital Marketing" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs">
+          </div>
           <button type="button" data-action="confirm-create-workspace" class="w-full py-2.5 rounded-xl bg-[#166ee1] text-white text-xs font-bold cursor-pointer">Buat Workspace</button>
         </div>
       `);
       return;
     }
     if (action === 'confirm-create-workspace') {
-      const name = (document.getElementById('new-ws-name')?.value || '').trim();
-      if (!name) { showToast('Masukkan nama workspace', 'error'); return; }
-      const ws = {
+      const wsName = (document.getElementById('new-ws-name')?.value || '').trim();
+      if (!wsName) {
+        showToast('Nama workspace tidak boleh kosong', 'error');
+        return;
+      }
+      const ownerEmail = state.user?.email || 'ari@workspace-pro.id';
+      const newWs = {
         id: 'ws-' + Date.now(),
-        name,
-        ownerEmail: state.user?.email || 'ari@workspace-pro.id',
-        members: [{ email: state.user?.email || 'ari@workspace-pro.id', name: state.user?.name || 'Ari Fitriansyah', role: 'Creator', addedAt: nowTimestamp() }]
+        name: wsName,
+        ownerEmail,
+        members: [{ email: ownerEmail, name: state.user?.name || 'Ari Fitriansyah', role: 'Creator', addedAt: nowTimestamp() }]
       };
-      state.workspaces.push(ws);
-      state.activeWorkspaceFilter = ws.id;
+      state.workspaces.push(newWs);
+      state.activeWorkspaceFilter = newWs.id;
       saveState();
       closeModal();
       renderHomeDashboard();
-      showToast(`Workspace "${name}" dibuat`, 'success');
+      showToast(`Workspace "${wsName}" dibuat`, 'success');
       return;
     }
 
-    // Workspace Share & Role Invites
+    // Workspace Share & Role Invitations
     if (action === 'open-workspace-share') {
-      closeAllDropdowns();
-      const base = getActiveBase();
-      const wsId = target.dataset.wsId || (!document.getElementById('screen-base')?.classList.contains('hidden') ? base?.workspaceId : null);
+      const activeB = getActiveBase();
+      const wsId = target.dataset.wsId || (state.activeWorkspaceFilter !== 'ALL' ? state.activeWorkspaceFilter : activeB?.workspaceId);
       openWorkspaceShareModal(wsId);
       return;
     }
     if (action === 'select-invite-role') {
-      selectedInviteRole = target.dataset.role;
+      selectedInviteRole = target.dataset.role || 'Editor';
       const wsId = document.getElementById('ws-share-select')?.value;
       openWorkspaceShareModal(wsId);
       return;
     }
     if (action === 'confirm-invite-ws-member') {
-      const wsId = target.dataset.wsId;
-      const ws = state.workspaces.find(w => w.id === wsId);
-      const email = (document.getElementById('ws-invite-email')?.value || '').trim().toLowerCase();
-      if (!ws || !email || !email.includes('@')) {
-        showToast('Masukkan alamat email user yang valid', 'error');
+      const wsId = target.dataset.wsId || document.getElementById('ws-share-select')?.value;
+      const email = (document.getElementById('ws-invite-email')?.value || '').trim();
+      if (!email || !email.includes('@')) {
+        showToast('Masukkan email user yang valid', 'error');
         return;
       }
+      const ws = state.workspaces.find(w => w.id === wsId);
+      if (!ws) return;
       ensureWorkspaceMembers(ws);
-      const existing = ws.members.find(m => m.email.toLowerCase() === email);
+      const existing = ws.members.find(m => m.email.toLowerCase() === email.toLowerCase());
       if (existing) {
         existing.role = selectedInviteRole;
       } else {
@@ -2945,72 +3183,109 @@
         });
       }
       saveState();
-      openWorkspaceShareModal(wsId);
+      openWorkspaceShareModal(ws.id);
       renderHomeDashboard();
-      showToast(`Akses ${selectedInviteRole} diberikan ke ${email}`, 'success');
-      return;
-    }
-    if (action === 'remove-ws-member') {
-      const ws = state.workspaces.find(w => w.id === target.dataset.wsId);
-      if (ws) {
-        ws.members = ws.members.filter(m => m.email.toLowerCase() !== target.dataset.email.toLowerCase());
-        saveState();
-        openWorkspaceShareModal(ws.id);
-        renderHomeDashboard();
-        showToast('Akses user dihapus');
-      }
+      showToast(`${email} diundang sebagai ${selectedInviteRole}`, 'success');
       return;
     }
     if (action === 'switch-active-member') {
       const email = target.dataset.email;
       const name = target.dataset.name || email.split('@')[0];
-      state.user = {
-        name,
-        email,
-        initials: name.slice(0, 2).toUpperCase()
-      };
+      state.user = { name, email, initials: name.slice(0, 2).toUpperCase() };
       saveState();
       closeModal();
-      renderHomeDashboard();
       if (!document.getElementById('screen-base')?.classList.contains('hidden')) {
         renderBaseEditor();
+      } else {
+        renderHomeDashboard();
       }
-      showToast(`Sesi aktif beralih ke ${name} (${email})`, 'info');
+      showToast(`Beralih sesi ke ${name} (${email})`, 'success');
+      return;
+    }
+    if (action === 'remove-ws-member') {
+      const wsId = target.dataset.wsId;
+      const email = target.dataset.email;
+      const ws = state.workspaces.find(w => w.id === wsId);
+      if (ws) {
+        ws.members = ws.members.filter(m => m.email.toLowerCase() !== email.toLowerCase());
+        saveState();
+        openWorkspaceShareModal(ws.id);
+        renderHomeDashboard();
+        showToast(`Akses ${email} dicabut`);
+      }
       return;
     }
 
-    // Create / Customize Base
+    // Create / Customize / Delete Base
     if (action === 'open-create-base') {
       openCreateBaseModal(null);
       return;
     }
     if (action === 'open-customize-base') {
-      const base = getActiveBase();
-      if (base) openCreateBaseModal(base.id);
+      const targetId = target.dataset.baseId || getActiveBase()?.id;
+      const b = state.bases.find(x => x.id === targetId);
+      if (!b) return;
+      const ws = state.workspaces.find(w => w.id === b.workspaceId);
+      if (!canConfigureBase(getUserRoleInWorkspace(ws))) {
+        showToast('Hanya role Creator yang dapat mengubah ikon dan warna Base', 'error');
+        return;
+      }
+      openCreateBaseModal(b.id);
+      return;
+    }
+    if (action === 'confirm-delete-base-prompt') {
+      const targetId = target.dataset.baseId || getActiveBase()?.id;
+      if (targetId) openDeleteBaseConfirmModal(targetId);
+      return;
+    }
+    if (action === 'execute-delete-base') {
+      const targetId = target.dataset.baseId;
+      const b = state.bases.find(x => x.id === targetId);
+      if (!b) return;
+      const ws = state.workspaces.find(w => w.id === b.workspaceId);
+      if (!canConfigureBase(getUserRoleInWorkspace(ws))) {
+        showToast('Hanya role Creator yang dapat menghapus Base', 'error');
+        return;
+      }
+      const deletedName = b.name;
+      state.bases = state.bases.filter(x => x.id !== targetId);
+      if (state.activeBaseId === targetId) {
+        state.activeBaseId = state.bases[0]?.id || null;
+        state.activeTableId = state.bases[0]?.tables?.[0]?.id || null;
+      }
+      saveState();
+      closeModal();
+      switchScreen('screen-home');
+      renderHomeDashboard();
+      showToast(`Base "${deletedName}" telah dihapus`, 'success');
       return;
     }
     if (action === 'pick-base-color') {
-      document.getElementById('create-base-color').value = target.dataset.hex;
-      document.querySelectorAll('.base-color-swatch').forEach(el => {
-        el.classList.toggle('ring-2', el.dataset.hex === target.dataset.hex);
-        el.classList.toggle('ring-offset-1', el.dataset.hex === target.dataset.hex);
-        el.classList.toggle('ring-slate-950', el.dataset.hex === target.dataset.hex);
+      const hex = target.dataset.hex;
+      const inp = document.getElementById('create-base-color');
+      if (inp) inp.value = hex;
+      document.querySelectorAll('.base-color-swatch').forEach(sw => {
+        sw.classList.toggle('ring-2', sw.dataset.hex === hex);
+        sw.classList.toggle('ring-offset-1', sw.dataset.hex === hex);
+        sw.classList.toggle('ring-slate-950', sw.dataset.hex === hex);
       });
       return;
     }
     if (action === 'pick-base-icon') {
-      document.getElementById('create-base-icon').value = target.dataset.icon;
-      document.querySelectorAll('.base-icon-swatch').forEach(el => {
-        const act = el.dataset.icon === target.dataset.icon;
-        el.className = `base-icon-swatch h-7 rounded-lg border text-xs font-bold flex items-center justify-center cursor-pointer ${act ? 'bg-[#166ee1] text-white border-[#166ee1]' : 'bg-white text-slate-700 border-slate-200'}`;
+      const ic = target.dataset.icon;
+      const inp = document.getElementById('create-base-icon');
+      if (inp) inp.value = ic;
+      document.querySelectorAll('.base-icon-swatch').forEach(sw => {
+        const active = sw.dataset.icon === ic;
+        sw.className = `base-icon-swatch h-7 rounded-lg border text-xs font-bold flex items-center justify-center cursor-pointer ${active ? 'bg-[#166ee1] text-white border-[#166ee1]' : 'bg-white text-slate-700 border-slate-200'}`;
       });
       return;
     }
     if (action === 'save-create-base') {
-      const name = (document.getElementById('create-base-name')?.value || '').trim() || 'Base Baru';
+      const editId = target.dataset.editId;
+      const name = (document.getElementById('create-base-name')?.value || '').trim() || 'Untitled Base';
       const color = document.getElementById('create-base-color')?.value || '#166ee1';
       const icon = document.getElementById('create-base-icon')?.value || 'initials';
-      const editId = target.dataset.editId;
       if (editId) {
         const b = state.bases.find(x => x.id === editId);
         if (b) {
@@ -3019,53 +3294,22 @@
           b.icon = icon;
           saveState(`Perbarui identitas Base "${name}"`);
           closeModal();
-          renderBaseEditor();
-          showToast('Tampilan Base diperbarui', 'success');
+          if (!document.getElementById('screen-base')?.classList.contains('hidden')) {
+            renderBaseEditor();
+          }
+          renderHomeDashboard();
+          showToast('Ikon, warna & nama Base diperbarui', 'success');
         }
         return;
       }
-      const wsId = document.getElementById('create-base-ws')?.value || state.workspaces[0]?.id || 'ws-brand';
-      const newBase = {
-        id: 'base-' + Date.now(),
-        workspaceId: wsId,
-        name,
-        color,
-        icon,
-        starred: false,
-        shared: true,
-        tables: [{
-          id: 'tbl-' + Date.now(),
-          name: 'Tabel Utama',
-          hidden: false,
-          fields: [
-            { id: 'f_title', name: 'Nama Item', type: 'text' },
-            { id: 'f_status', name: 'Status', type: 'select', options: [
-              { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
-              { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
-              { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
-            ]},
-            { id: 'f_pic', name: 'PIC', type: 'collaborator' },
-            { id: 'f_budget', name: 'Anggaran (Rp)', type: 'currency' }
-          ],
-          records: [
-            { id: 'r-' + Date.now(), _createdAt: nowTimestamp(), f_title: 'Item Pertama', f_status: 'To do', f_pic: state.user?.name || 'Ari Fitriansyah', f_budget: 2500000 }
-          ]
-        }]
-      };
-      ensureBaseDriveMeta(newBase);
-      state.bases.unshift(newBase);
-      state.activeBaseId = newBase.id;
-      state.activeTableId = newBase.tables[0].id;
-      saveState();
+      const wsId = document.getElementById('create-base-ws')?.value || state.workspaces[0]?.id;
       closeModal();
-      switchScreen('screen-base');
-      renderBaseEditor();
-      showToast(`Base "${name}" berhasil dibuat`, 'success');
+      createQuickBase(name, wsId, color, icon);
       return;
     }
-
     if (action === 'open-base') {
-      const b = state.bases.find(x => x.id === target.dataset.baseId);
+      const bId = target.dataset.baseId;
+      const b = state.bases.find(x => x.id === bId);
       if (!b) return;
       state.activeBaseId = b.id;
       state.activeTableId = b.tables[0]?.id;
@@ -3089,43 +3333,49 @@
       return;
     }
     if (action === 'link-drive-email') {
+      const bId = target.dataset.baseId || getActiveBase()?.id;
       const email = (document.getElementById('drive-email-input')?.value || '').trim();
       if (!email || !email.includes('@')) {
         showToast('Masukkan alamat email Google Drive yang valid', 'error');
         return;
       }
       state.driveSync = { connected: true, email };
+      const targetBase = state.bases.find(b => b.id === bId);
+      if (targetBase) {
+        const meta = ensureBaseDriveMeta(targetBase);
+        if (meta.enabled) {
+          executeDriveBackupNow(bId, `Tautkan akun Google Drive (${email})`, true);
+        }
+      }
       saveState();
-      openDriveBackupModal(target.dataset.baseId);
+      updateBaseDriveStatusUI();
+      renderHomeDashboard();
+      if (bId) openDriveBackupModal(bId);
       showToast(`Akun Google Drive (${email}) berhasil ditautkan`, 'success');
       return;
     }
     if (action === 'force-sync-drive') {
-      const bId = target.dataset.baseId;
+      const bId = target.dataset.baseId || getActiveBase()?.id;
       const b = state.bases.find(x => x.id === bId);
       if (b) {
         ensureBaseDriveMeta(b).enabled = true;
         executeDriveBackupNow(bId, 'Sinkronisasi manual', false);
+        renderHomeDashboard();
         openDriveBackupModal(bId);
       }
       return;
     }
     if (action === 'download-gsheet-xls') {
-      downloadGoogleSheetWorkbook(target.dataset.baseId);
+      downloadGoogleSheetWorkbook(target.dataset.baseId || getActiveBase()?.id);
       return;
     }
     if (action === 'switch-gsheet-preview-tab') {
       activeSheetPreviewTabIdx = Number(target.dataset.tabIdx) || 0;
-      openDriveBackupModal(target.dataset.baseId);
+      openDriveBackupModal(target.dataset.baseId || getActiveBase()?.id);
       return;
     }
 
     // Base Editor Table & Field Actions
-    if (action === 'set-base-view') {
-      state.activeViewType = target.dataset.view;
-      renderBaseEditor();
-      return;
-    }
     if (action === 'toggle-base-theme') {
       state.darkMode = !state.darkMode;
       saveState();
@@ -3134,6 +3384,12 @@
     }
     if (action === 'toggle-row-color') {
       state.rowColorMode = !state.rowColorMode;
+      saveState();
+      renderBaseEditor();
+      return;
+    }
+    if (action === 'set-base-view') {
+      state.activeViewType = target.dataset.view || 'grid';
       renderBaseEditor();
       return;
     }
@@ -3146,10 +3402,9 @@
       const base = getActiveBase();
       if (!base) return;
       pushUndo();
-      const idx = base.tables.length + 1;
       const newTbl = {
         id: 'tbl-' + Date.now(),
-        name: `Table ${idx}`,
+        name: `Table ${base.tables.length + 1}`,
         hidden: false,
         fields: [
           { id: 'f_title', name: 'Name', type: 'text' },
@@ -3162,12 +3417,12 @@
           { id: 'f_budget', name: 'Anggaran (Rp)', type: 'currency' }
         ],
         records: [
-          { id: 'r-' + Date.now(), _createdAt: nowTimestamp(), f_title: 'Baris Baru 1', f_status: 'To do', f_pic: state.user?.name || 'Ari Fitriansyah', f_budget: 0 }
+          { id: 'rec-' + Date.now(), _createdAt: nowTimestamp(), f_title: 'Baris Baru', f_status: 'To do', f_pic: state.user?.name || 'Ari Fitriansyah', f_budget: 0 }
         ]
       };
       base.tables.push(newTbl);
       state.activeTableId = newTbl.id;
-      saveState(`Tambah tabel baru "${newTbl.name}"`);
+      saveState(`Tambah tabel "${newTbl.name}"`);
       renderBaseEditor();
       showToast(`Tabel "${newTbl.name}" ditambahkan`, 'success');
       return;
@@ -3177,8 +3432,8 @@
       const menu = document.getElementById('table-context-menu');
       if (menu) {
         const rect = target.getBoundingClientRect();
-        menu.style.left = Math.min(rect.left, window.innerWidth - 250) + 'px';
-        menu.style.top = (rect.bottom + 4) + 'px';
+        menu.style.left = `${Math.min(rect.left, window.innerWidth - 250)}px`;
+        menu.style.top = `${rect.bottom + 4}px`;
         menu.classList.remove('hidden');
       }
       return;
@@ -3191,8 +3446,8 @@
       openModal(`
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-950">Ganti Nama Tabel</h3>
-            <button type="button" data-action="close-modal" class="text-slate-400 cursor-pointer">✕</button>
+            <h3 class="text-base font-extrabold text-slate-950">Ubah Nama Tabel</h3>
+            <button type="button" data-action="close-modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
           </div>
           <input id="rename-table-input" type="text" value="${esc(tbl.name)}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
           <button type="button" data-action="confirm-rename-table" data-table-id="${tbl.id}" class="w-full py-2.5 rounded-xl bg-[#166ee1] text-white text-xs font-bold cursor-pointer">Simpan Nama Tabel</button>
@@ -3207,10 +3462,9 @@
       if (tbl && newName) {
         pushUndo();
         tbl.name = newName;
-        saveState(`Rename tabel menjadi "${newName}"`);
+        saveState(`Ubah nama tabel menjadi "${newName}"`);
         closeModal();
         renderBaseEditor();
-        showToast('Nama tabel diperbarui', 'success');
       }
       return;
     }
@@ -3218,12 +3472,12 @@
       closeAllDropdowns();
       const base = getActiveBase();
       const tbl = base?.tables.find(t => t.id === (contextTableId || state.activeTableId));
-      if (!base || !tbl) return;
+      if (!tbl || !base) return;
       pushUndo();
       const copy = JSON.parse(JSON.stringify(tbl));
       copy.id = 'tbl-' + Date.now();
-      copy.name = tbl.name + ' (Copy)';
-      copy.records.forEach((r, i) => { r.id = 'r-' + Date.now() + '-' + i; });
+      copy.name = `${tbl.name} (Copy)`;
+      copy.records.forEach((r, idx) => { r.id = `rec-${Date.now()}-${idx}`; });
       base.tables.push(copy);
       state.activeTableId = copy.id;
       saveState(`Duplikasi tabel "${tbl.name}" menjadi "${copy.name}"`);
@@ -3234,8 +3488,8 @@
     if (action === 'toggle-hide-table') {
       closeAllDropdowns();
       const base = getActiveBase();
-      const tbl = base?.tables.find(t => t.id === (contextTableId || state.activeTableId));
-      if (tbl && base.tables.length > 1) {
+      const tbl = base?.tables.find(t => t.id === contextTableId);
+      if (tbl) {
         tbl.hidden = !tbl.hidden;
         showHiddenTables = true;
         saveState(`Ubah visibilitas tabel "${tbl.name}"`);
@@ -3252,23 +3506,22 @@
         tbl.records = [];
         saveState(`Kosongkan data tabel "${tbl.name}"`);
         renderBaseEditor();
-        showToast(`Data tabel "${tbl.name}" dikosongkan`);
+        showToast('Seluruh baris pada tabel dikosongkan');
       }
       return;
     }
     if (action === 'delete-table') {
       closeAllDropdowns();
       const base = getActiveBase();
-      const targetId = contextTableId || state.activeTableId;
       if (!base || base.tables.length <= 1) {
         showToast('Minimal harus ada 1 tabel di dalam Base', 'error');
         return;
       }
+      const targetTid = contextTableId || state.activeTableId;
       pushUndo();
-      const removed = base.tables.find(t => t.id === targetId);
-      base.tables = base.tables.filter(t => t.id !== targetId);
+      base.tables = base.tables.filter(t => t.id !== targetTid);
       state.activeTableId = base.tables[0].id;
-      saveState(`Hapus tabel "${removed?.name || ''}"`);
+      saveState('Hapus tabel dari Base');
       renderBaseEditor();
       showToast('Tabel berhasil dihapus');
       return;
@@ -3278,43 +3531,39 @@
       openModal(`
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-950">Import Data CSV</h3>
-            <button type="button" data-action="close-modal" class="text-slate-400 cursor-pointer">✕</button>
+            <h3 class="text-base font-extrabold text-slate-950">Import Data CSV ke Tabel Aktif</h3>
+            <button type="button" data-action="close-modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
           </div>
-          <p class="text-xs text-slate-500">Tempelkan baris data CSV (baris pertama sebagai header akan dipetakan otomatis ke kolom tabel).</p>
-          <textarea id="csv-paste-area" rows="5" placeholder="Campaign Name,Status,Anggaran&#10;Promo Akhir Tahun,In progress,8500000" class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs"></textarea>
-          <button type="button" data-action="confirm-csv-import" class="w-full py-2.5 rounded-xl bg-[#166ee1] text-white text-xs font-bold cursor-pointer">Impor ke Tabel Aktif</button>
+          <textarea id="csv-paste-input" rows="5" placeholder="Tempel baris CSV di sini (pisahkan dengan koma)..." class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs"></textarea>
+          <button type="button" data-action="confirm-csv-import" class="w-full py-2.5 rounded-xl bg-[#166ee1] text-white text-xs font-bold cursor-pointer">Impor Baris Sekarang</button>
         </div>
       `);
       return;
     }
     if (action === 'confirm-csv-import') {
-      const raw = (document.getElementById('csv-paste-area')?.value || '').trim();
-      const table = getActiveTable();
-      if (!raw || !table) return;
-      const lines = raw.split(/\r?\n/).filter(Boolean);
-      if (lines.length < 2) { showToast('Minimal butuh 1 baris header dan 1 baris data', 'error'); return; }
+      const tbl = getActiveTable();
+      const raw = (document.getElementById('csv-paste-input')?.value || '').trim();
+      if (!tbl || !raw) return;
       pushUndo();
-      lines.slice(1).forEach((line, idx) => {
+      const lines = raw.split(/\r?\n/).filter(Boolean);
+      lines.forEach((line, idx) => {
         const cols = line.split(',');
-        const rec = { id: 'r-csv-' + Date.now() + '-' + idx, _createdAt: nowTimestamp() };
-        table.fields.forEach((f, fIdx) => {
+        const rec = { id: `rec-csv-${Date.now()}-${idx}`, _createdAt: nowTimestamp() };
+        tbl.fields.forEach((f, fIdx) => {
           if (cols[fIdx] !== undefined) {
-            rec[f.id] = ['number', 'currency', 'percent'].includes(f.type)
-              ? parseCurrencyNumber(cols[fIdx])
-              : cols[fIdx].trim();
+            rec[f.id] = ['number', 'currency', 'percent'].includes(f.type) ? parseCurrencyNumber(cols[fIdx]) : cols[fIdx].trim();
           }
         });
-        table.records.push(rec);
+        tbl.records.push(rec);
       });
-      saveState(`Impor ${lines.length - 1} baris CSV ke tabel "${table.name}"`);
+      saveState(`Impor ${lines.length} baris CSV ke tabel "${tbl.name}"`);
       closeModal();
       renderBaseEditor();
-      showToast(`${lines.length - 1} baris berhasil diimpor`, 'success');
+      showToast(`${lines.length} baris berhasil diimpor`, 'success');
       return;
     }
 
-    // Column / Field Management
+    // Column / Field Add, Edit & Delete
     if (action === 'open-add-field') {
       closeAllDropdowns();
       openFieldEditorModal(null);
@@ -3331,7 +3580,7 @@
       const row = document.createElement('div');
       row.className = 'field-opt-row flex items-center gap-2';
       row.innerHTML = `
-        <input type="text" value="" placeholder="Nama opsi baru..." class="field-opt-label flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+        <input type="text" value="Opsi Baru" class="field-opt-label flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
         <select class="field-opt-bg px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
           ${PILL_COLORS.map((c, idx) => `<option value="${c}">Warna ${idx + 1}</option>`).join('')}
         </select>
@@ -3346,63 +3595,58 @@
     }
     if (action === 'insert-formula-token') {
       const inp = document.getElementById('field-modal-formula');
-      if (inp) {
-        inp.value = (inp.value ? inp.value + ' ' : '') + target.dataset.token;
-        inp.focus();
-      }
+      if (inp) inp.value = (inp.value + ' ' + target.dataset.token).trim();
       return;
     }
     if (action === 'save-field-modal') {
-      const table = getActiveTable();
-      if (!table) return;
+      const tbl = getActiveTable();
+      if (!tbl) return;
+      const editFieldId = target.dataset.fieldId;
       const name = (document.getElementById('field-modal-name')?.value || '').trim();
       const type = document.getElementById('field-modal-type')?.value || 'text';
       if (!name) {
         showToast('Nama kolom wajib diisi', 'error');
         return;
       }
-      const fieldId = target.dataset.fieldId;
+
       const options = [];
-      if (['select', 'multiselect'].includes(type)) {
-        document.querySelectorAll('#field-select-options-list .field-opt-row').forEach(row => {
-          const lbl = (row.querySelector('.field-opt-label')?.value || '').trim();
-          const bg = row.querySelector('.field-opt-bg')?.value || PILL_COLORS[0];
-          if (lbl) options.push({ label: lbl, bg });
-        });
-      }
-      const formula = document.getElementById('field-modal-formula')?.value || '';
-      const buttonLabel = document.getElementById('field-modal-btn-label')?.value || 'Buka';
-      const buttonAction = document.getElementById('field-modal-btn-action')?.value || 'whatsapp';
+      document.querySelectorAll('#field-select-options-list .field-opt-row').forEach(row => {
+        const lbl = (row.querySelector('.field-opt-label')?.value || '').trim();
+        const bg = row.querySelector('.field-opt-bg')?.value || PILL_COLORS[0];
+        if (lbl) options.push({ label: lbl, bg });
+      });
+
+      const formula = (document.getElementById('field-modal-formula')?.value || '').trim();
+      const buttonLabel = (document.getElementById('field-modal-btn-label')?.value || '').trim() || 'Aksi';
+      const buttonAction = document.getElementById('field-modal-btn-action')?.value || 'notify';
 
       pushUndo();
-      if (fieldId) {
-        const existing = table.fields.find(f => f.id === fieldId);
-        if (existing) {
-          existing.name = name;
-          existing.type = type;
-          if (['select', 'multiselect'].includes(type)) existing.options = options;
-          if (type === 'formula') existing.formula = formula;
+      if (editFieldId) {
+        const f = tbl.fields.find(x => x.id === editFieldId);
+        if (f) {
+          f.name = name;
+          f.type = type;
+          if (['select', 'multiselect'].includes(type)) f.options = options;
+          if (type === 'formula') f.formula = formula;
           if (type === 'button') {
-            existing.buttonLabel = buttonLabel;
-            existing.buttonAction = buttonAction;
+            f.buttonLabel = buttonLabel;
+            f.buttonAction = buttonAction;
           }
         }
-        saveState(`Edit struktur kolom "${name}" pada tabel "${table.name}"`);
-        showToast(`Kolom "${name}" berhasil diperbarui`, 'success');
+        saveState(`Edit kolom "${name}" pada tabel "${tbl.name}"`);
+        showToast(`Kolom "${name}" diperbarui`, 'success');
       } else {
         const newField = {
           id: 'f_' + Date.now(),
           name,
-          type
+          type,
+          options: ['select', 'multiselect'].includes(type) ? options : undefined,
+          formula: type === 'formula' ? formula : undefined,
+          buttonLabel: type === 'button' ? buttonLabel : undefined,
+          buttonAction: type === 'button' ? buttonAction : undefined
         };
-        if (['select', 'multiselect'].includes(type)) newField.options = options;
-        if (type === 'formula') newField.formula = formula;
-        if (type === 'button') {
-          newField.buttonLabel = buttonLabel;
-          newField.buttonAction = buttonAction;
-        }
-        table.fields.push(newField);
-        saveState(`Tambah kolom "${name}" pada tabel "${table.name}"`);
+        tbl.fields.push(newField);
+        saveState(`Tambah kolom "${name}" pada tabel "${tbl.name}"`);
         showToast(`Kolom "${name}" ditambahkan`, 'success');
       }
       closeModal();
@@ -3410,43 +3654,40 @@
       return;
     }
     if (action === 'delete-field') {
-      const table = getActiveTable();
-      const fieldId = target.dataset.fieldId;
-      if (!table || table.fields.length <= 1) return;
+      const tbl = getActiveTable();
+      const fId = target.dataset.fieldId;
+      if (!tbl || tbl.fields.length <= 1) return;
       pushUndo();
-      const removed = table.fields.find(f => f.id === fieldId);
-      table.fields = table.fields.filter(f => f.id !== fieldId);
-      saveState(`Hapus kolom "${removed?.name || ''}" pada tabel "${table.name}"`);
+      tbl.fields = tbl.fields.filter(f => f.id !== fId);
+      saveState('Hapus kolom dari tabel');
       closeModal();
       renderBaseEditor();
       showToast('Kolom berhasil dihapus');
       return;
     }
 
-    // Record Actions (Add, Edit Cell, Delete, Checkbox, Rating, Comments, Undo)
+    // Record Actions & Inline Editing
     if (action === 'add-record') {
-      const table = getActiveTable();
-      if (!table) return;
+      const tbl = getActiveTable();
+      if (!tbl) return;
       pushUndo();
-      const rec = {
-        id: 'r-' + Date.now(),
+      const newRec = {
+        id: 'rec-' + Date.now(),
         _createdAt: nowTimestamp(),
         f_status: 'To do',
-        f_pic: state.user?.name || 'Ari Fitriansyah',
-        f_budget: 0
+        f_pic: state.user?.name || 'Ari Fitriansyah'
       };
-      if (table.fields[0]) rec[table.fields[0].id] = 'Item Baru #' + (table.records.length + 1);
-      table.records.push(rec);
-      saveState(`Tambah baris baru pada tabel "${table.name}"`);
+      tbl.records.push(newRec);
+      saveState(`Tambah baris baru pada tabel "${tbl.name}"`);
       renderBaseEditor();
       return;
     }
     if (action === 'delete-record') {
-      const table = getActiveTable();
-      if (!table) return;
+      const tbl = getActiveTable();
+      if (!tbl) return;
       pushUndo();
-      table.records = table.records.filter(r => r.id !== target.dataset.recId);
-      saveState(`Hapus baris pada tabel "${table.name}"`);
+      tbl.records = tbl.records.filter(r => r.id !== target.dataset.recId);
+      saveState(`Hapus baris dari tabel "${tbl.name}"`);
       renderBaseEditor();
       return;
     }
@@ -3455,52 +3696,62 @@
       return;
     }
     if (action === 'set-cell-rating') {
-      const table = getActiveTable();
-      const rec = table?.records.find(r => r.id === target.dataset.recId);
+      const tbl = getActiveTable();
+      const rec = tbl?.records.find(r => r.id === target.dataset.recId);
       if (rec) {
         pushUndo();
         rec[target.dataset.fieldId] = Number(target.dataset.rating) || 0;
         rec._modifiedAt = nowTimestamp();
-        saveState(`Ubah rating pada tabel "${table.name}"`);
+        saveState('Ubah rating baris');
         renderBaseEditor();
       }
       return;
     }
     if (action === 'trigger-field-button') {
-      const table = getActiveTable();
-      const rec = table?.records.find(r => r.id === target.dataset.recId);
-      const field = table?.fields.find(f => f.id === target.dataset.fieldId);
+      const tbl = getActiveTable();
+      const rec = tbl?.records.find(r => r.id === target.dataset.recId);
+      const field = tbl?.fields.find(f => f.id === target.dataset.fieldId);
       if (!rec || !field) return;
       if (field.buttonAction === 'approve') {
         pushUndo();
         rec.f_status = 'Done';
-        saveState(`Tandai Done pada tabel "${table.name}"`);
+        saveState('Approve status lewat tombol');
         renderBaseEditor();
-        showToast('Status diubah menjadi Done', 'success');
+        showToast('Status baris diubah menjadi Done', 'success');
+      } else if (field.buttonAction === 'whatsapp') {
+        const wa = String(rec.f_wa || '').replace(/[^0-9]/g, '');
+        showToast(wa ? `Menghubungi WhatsApp PIC: ${wa}` : 'Nomor WhatsApp PIC belum diisi pada baris ini');
       } else {
-        const phone = String(rec.f_wa || '081234567890').replace(/[^0-9]/g, '');
-        showToast(`Membuka aksi "${field.buttonLabel || 'Aksi'}" untuk ${rec[table.fields[0]?.id] || 'Item'} (${phone})`);
+        showToast(`Aksi dijalankan untuk: ${rec[tbl.fields[0]?.id] || 'Baris'}`);
       }
       return;
     }
+
+    // Row Comments (Commenter, Editor, Creator)
     if (action === 'open-row-comments') {
-      const table = getActiveTable();
-      const rec = table?.records.find(r => r.id === target.dataset.recId);
+      const tbl = getActiveTable();
+      const rec = tbl?.records.find(r => r.id === target.dataset.recId);
       if (!rec) return;
-      if (!Array.isArray(rec._comments)) rec._comments = [];
+      const comments = Array.isArray(rec._comments) ? rec._comments : [];
       openModal(`
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-950">Komentar Baris</h3>
-            <button type="button" data-action="close-modal" class="text-slate-400 cursor-pointer">✕</button>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#166ee1]">Diskusi Baris</span>
+              <h3 class="text-base font-extrabold text-slate-950">${esc(rec[tbl.fields[0]?.id] || 'Record')}</h3>
+            </div>
+            <button type="button" data-action="close-modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
           </div>
           <div class="space-y-2 max-h-48 overflow-y-auto custom-scroll">
-            ${rec._comments.length ? rec._comments.map(c => `
+            ${comments.length ? comments.map(c => `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                <div class="flex justify-between font-bold text-slate-800"><span>${esc(c.author)}</span><span class="font-mono text-[10px] text-slate-400">${esc(c.time)}</span></div>
-                <p class="text-slate-700 mt-1">${esc(c.text)}</p>
+                <div class="flex justify-between font-bold text-slate-800">
+                  <span>${esc(c.author)}</span>
+                  <span class="text-[10px] text-slate-400 font-mono">${esc(c.time)}</span>
+                </div>
+                <p class="text-slate-600 mt-1">${esc(c.text)}</p>
               </div>
-            `).join('') : '<div class="text-xs text-slate-400">Belum ada komentar pada baris ini.</div>'}
+            `).join('') : '<div class="text-xs text-slate-400 text-center py-4">Belum ada komentar pada baris ini.</div>'}
           </div>
           <div class="flex gap-2">
             <input id="row-comment-input" type="text" placeholder="Tulis komentar..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs">
@@ -3511,77 +3762,24 @@
       return;
     }
     if (action === 'submit-row-comment') {
-      const table = getActiveTable();
-      const rec = table?.records.find(r => r.id === target.dataset.recId);
-      const text = (document.getElementById('row-comment-input')?.value || '').trim();
-      if (rec && text) {
-        if (!Array.isArray(rec._comments)) rec._comments = [];
-        rec._comments.push({
-          author: state.user?.name || 'Ari Fitriansyah',
-          text,
-          time: nowTimestamp()
-        });
-        saveState();
-        closeModal();
-        renderBaseEditor();
-        showToast('Komentar ditambahkan', 'success');
-      }
-      return;
-    }
-    if (action === 'undo') {
-      if (!undoStack.length) {
-        showToast('Tidak ada perubahan untuk di-undo');
-        return;
-      }
-      state.bases = JSON.parse(undoStack.pop());
-      saveState('Undo perubahan terakhir');
-      renderBaseEditor();
-      showToast('Perubahan terakhir dibatalkan');
-      return;
-    }
-    if (action === 'open-public-form') {
-      const table = getActiveTable();
-      if (!table) return;
-      openModal(`
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-950">Public Intake Form: ${esc(table.name)}</h3>
-            <button type="button" data-action="close-modal" class="text-slate-400 cursor-pointer">✕</button>
-          </div>
-          <div class="space-y-2.5">
-            ${table.fields.filter(f => ['text', 'currency', 'date', 'phone', 'email'].includes(f.type)).slice(0, 4).map(f => `
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">${esc(f.name)}</label>
-                <input data-form-field="${f.id}" type="${f.type === 'date' ? 'date' : 'text'}" class="pub-form-inp w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
-              </div>
-            `).join('')}
-          </div>
-          <button type="button" data-action="submit-public-form" class="w-full py-2.5 rounded-xl bg-[#166ee1] text-white text-xs font-bold cursor-pointer">Kirim Pengajuan ke Tabel</button>
-        </div>
-      `);
-      return;
-    }
-    if (action === 'submit-public-form') {
-      const table = getActiveTable();
-      if (!table) return;
-      pushUndo();
-      const rec = { id: 'r-form-' + Date.now(), _createdAt: nowTimestamp(), f_status: 'To do', f_pic: state.user?.name || 'Ari Fitriansyah' };
-      document.querySelectorAll('.pub-form-inp').forEach(inp => {
-        const fid = inp.dataset.formField;
-        const field = table.fields.find(f => f.id === fid);
-        rec[fid] = field && ['number', 'currency', 'percent'].includes(field.type)
-          ? parseCurrencyNumber(inp.value)
-          : inp.value;
+      const tbl = getActiveTable();
+      const rec = tbl?.records.find(r => r.id === target.dataset.recId);
+      const txt = (document.getElementById('row-comment-input')?.value || '').trim();
+      if (!rec || !txt) return;
+      if (!Array.isArray(rec._comments)) rec._comments = [];
+      rec._comments.push({
+        author: state.user?.name || 'User',
+        text: txt,
+        time: nowTimestamp()
       });
-      table.records.push(rec);
-      saveState(`Input formulir baru pada tabel "${table.name}"`);
-      closeModal();
+      saveState();
       renderBaseEditor();
-      showToast('Data formulir masuk ke tabel', 'success');
+      closeModal();
+      showToast('Komentar ditambahkan', 'success');
       return;
     }
 
-    // Omni AI Drawer
+    // Omni AI Drawer & Public Form & Undo
     if (action === 'toggle-omni-drawer') {
       document.getElementById('omni-ai-drawer')?.classList.toggle('hidden');
       return;
@@ -3590,112 +3788,163 @@
       document.getElementById('omni-ai-drawer')?.classList.add('hidden');
       return;
     }
-    if (action === 'omni-preset') {
-      const inp = document.getElementById('omni-drawer-input');
-      if (inp) inp.value = target.dataset.prompt || '';
-      return;
-    }
-    if (action === 'submit-omni-drawer') {
-      const inp = document.getElementById('omni-drawer-input');
+    if (action === 'omni-preset' || action === 'submit-omni-drawer') {
+      const tbl = getActiveTable();
       const feed = document.getElementById('omni-chat-feed');
-      const table = getActiveTable();
-      const q = (inp?.value || '').trim();
-      if (!q || !feed || !table) return;
-      feed.innerHTML += `<div class="p-2.5 rounded-xl bg-slate-200/70 text-slate-900 font-medium">${esc(q)}</div>`;
-      if (q.toLowerCase().includes('tambah')) {
+      const prompt = action === 'omni-preset'
+        ? target.dataset.prompt
+        : (document.getElementById('omni-drawer-input')?.value || '').trim();
+      if (!prompt || !feed || !tbl) return;
+      feed.innerHTML += `<div class="p-2.5 rounded-xl bg-slate-800 text-white ml-6">${esc(prompt)}</div>`;
+      if (prompt.toLowerCase().includes('tambah')) {
         pushUndo();
-        table.records.push({
-          id: 'r-ai-' + Date.now(),
+        tbl.records.push({
+          id: 'rec-ai-' + Date.now(),
           _createdAt: nowTimestamp(),
-          f_title: 'Campaign AI Generated #' + (table.records.length + 1),
-          f_status: 'In progress',
+          f_title: 'AI Campaign Draft — Flash Sale',
+          f_status: 'To do',
           f_pic: state.user?.name || 'Ari Fitriansyah',
-          f_budget: 4500000
+          f_budget: 5000000
         });
-        saveState(`Omni AI menambahkan baris pada tabel "${table.name}"`);
+        saveState('Tambah baris dari Omni AI');
         renderBaseEditor();
-        feed.innerHTML += `<div class="p-2.5 rounded-xl bg-[#166ee1]/15 border border-[#166ee1]/30">Berhasil menambahkan 1 baris baru ke tabel <strong>${esc(table.name)}</strong>.</div>`;
+        feed.innerHTML += `<div class="p-2.5 rounded-xl bg-[#166ee1]/15 border border-[#166ee1]/30">Baris kampanye baru berhasil ditambahkan ke tabel <strong>${esc(tbl.name)}</strong>.</div>`;
       } else {
-        const total = table.records.reduce((s, r) => s + (Number(r.f_budget) || 0), 0);
-        feed.innerHTML += `<div class="p-2.5 rounded-xl bg-[#166ee1]/15 border border-[#166ee1]/30">Tabel <strong>${esc(table.name)}</strong> memiliki ${table.records.length} baris dengan total anggaran <strong>${esc(formatRupiah(total) || 'Rp 0')}</strong>.</div>`;
+        const sum = tbl.records.reduce((acc, r) => acc + (Number(r.f_budget) || 0), 0);
+        feed.innerHTML += `<div class="p-2.5 rounded-xl bg-[#166ee1]/15 border border-[#166ee1]/30">Tabel <strong>${esc(tbl.name)}</strong> memiliki <strong>${tbl.records.length} baris</strong> dengan total anggaran <strong>${formatRupiah(sum) || 'Rp 0'}</strong>.</div>`;
       }
-      inp.value = '';
+      const inp = document.getElementById('omni-drawer-input');
+      if (inp) inp.value = '';
       return;
     }
-
-    if (action === 'open-auth-modal') {
+    if (action === 'open-public-form') {
+      const tbl = getActiveTable();
+      if (!tbl) return;
       openModal(`
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-950">Masuk ke Firetable Workspace</h3>
-            <button type="button" data-action="close-modal" class="text-slate-400 cursor-pointer">✕</button>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#166ee1]">Public Intake Form</span>
+              <h3 class="text-base font-extrabold text-slate-950">Form Input: ${esc(tbl.name)}</h3>
+            </div>
+            <button type="button" data-action="close-modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
           </div>
-          <input id="auth-email-inp" type="email" value="${esc(state.user?.email || 'ari@workspace-pro.id')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs">
-          <button type="button" data-action="confirm-auth-login" class="w-full py-2.5 rounded-xl bg-[#166ee1] text-white text-xs font-bold cursor-pointer">Lanjutkan ke Workspace</button>
+          <div class="space-y-3">
+            ${tbl.fields.filter(f => !['formula', 'created_time', 'modified_time', 'button'].includes(f.type)).map(f => `
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">${esc(f.name)}</label>
+                <input data-form-field="${f.id}" type="${f.type === 'date' ? 'date' : (['number', 'currency'].includes(f.type) ? 'number' : 'text')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+              </div>
+            `).join('')}
+          </div>
+          <button type="button" data-action="submit-public-form" class="w-full py-2.5 rounded-xl bg-[#166ee1] text-white text-xs font-bold cursor-pointer">Kirim ke Tabel</button>
         </div>
       `);
       return;
     }
-    if (action === 'confirm-auth-login') {
-      const email = (document.getElementById('auth-email-inp')?.value || '').trim() || 'ari@workspace-pro.id';
-      const name = email === 'ari@workspace-pro.id' ? 'Ari Fitriansyah' : email.split('@')[0];
-      state.isAuthenticated = true;
-      state.user = { name, email, initials: name.slice(0, 2).toUpperCase() };
-      saveState();
+    if (action === 'submit-public-form') {
+      const tbl = getActiveTable();
+      if (!tbl) return;
+      pushUndo();
+      const rec = { id: 'rec-form-' + Date.now(), _createdAt: nowTimestamp() };
+      document.querySelectorAll('[data-form-field]').forEach(inp => {
+        const fId = inp.dataset.formField;
+        const field = tbl.fields.find(f => f.id === fId);
+        rec[fId] = field && ['number', 'currency', 'percent'].includes(field.type)
+          ? parseCurrencyNumber(inp.value)
+          : inp.value;
+      });
+      tbl.records.push(rec);
+      saveState(`Input data baru via Public Form pada "${tbl.name}"`);
       closeModal();
-      switchScreen('screen-home');
-      renderHomeDashboard();
+      renderBaseEditor();
+      showToast('Data formulir berhasil masuk ke tabel', 'success');
       return;
     }
-    if (action === 'logout') {
-      closeAllDropdowns();
-      switchScreen('screen-landing');
-      showToast('Anda kembali ke halaman beranda');
+    if (action === 'undo') {
+      if (!undoStack.length) {
+        showToast('Tidak ada riwayat perubahan untuk di-undo');
+        return;
+      }
+      state.bases = JSON.parse(undoStack.pop());
+      saveState();
+      renderBaseEditor();
+      showToast('Perubahan terakhir dibatalkan (Undo)');
+      return;
     }
   });
 
-  // Change & Input Listeners
-  document.addEventListener('change', e => {
-    const t = e.target;
-    const action = t.dataset.action;
+  // Double-click column header to edit column
+  document.addEventListener('dblclick', (e) => {
+    const th = e.target.closest('[data-col-header]');
+    if (!th) return;
+    const base = getActiveBase();
+    const ws = state.workspaces.find(w => w.id === base?.workspaceId);
+    if (!canConfigureBase(getUserRoleInWorkspace(ws))) return;
+    openFieldEditorModal(th.dataset.colHeader);
+  });
 
-    if (action === 'toggle-drive-backup-checkbox' || action === 'quick-toggle-drive-backup') {
-      const bId = t.dataset.baseId;
-      const base = state.bases.find(b => b.id === bId);
-      if (!base) return;
-      const meta = ensureBaseDriveMeta(base);
-      meta.enabled = t.checked;
-      if (meta.enabled) {
-        executeDriveBackupNow(bId, 'Aktivasi backup Google Drive', false);
-      } else {
-        saveState();
-        updateBaseDriveStatusUI();
-        showToast('Auto-backup Google Drive dinonaktifkan untuk Base ini');
+  // Change events (checkboxes, dropdowns, filters)
+  document.addEventListener('change', (e) => {
+    const target = e.target;
+    const action = target.dataset.action;
+
+    if (action === 'toggle-drive-backup-checkbox') {
+      const bId = target.dataset.baseId || getActiveBase()?.id;
+      const b = state.bases.find(x => x.id === bId);
+      if (b) {
+        const meta = ensureBaseDriveMeta(b);
+        meta.enabled = target.checked;
+        if (meta.enabled) {
+          executeDriveBackupNow(b.id, 'Aktifkan backup otomatis Google Drive', false);
+        } else {
+          saveState();
+          updateBaseDriveStatusUI();
+          showToast('Backup otomatis Google Drive dinonaktifkan');
+        }
+        renderHomeDashboard();
+        openDriveBackupModal(b.id);
       }
-      if (action === 'toggle-drive-backup-checkbox') openDriveBackupModal(bId);
-      else renderHomeDashboard();
+      return;
+    }
+
+    if (action === 'quick-toggle-drive-backup') {
+      const bId = target.dataset.baseId;
+      const b = state.bases.find(x => x.id === bId);
+      if (b) {
+        const meta = ensureBaseDriveMeta(b);
+        meta.enabled = target.checked;
+        if (meta.enabled) {
+          executeDriveBackupNow(b.id, 'Aktifkan backup dari Dashboard', false);
+        } else {
+          saveState();
+          showToast('Backup otomatis dinonaktifkan');
+        }
+        renderHomeDashboard();
+      }
       return;
     }
 
     if (action === 'switch-share-workspace') {
-      openWorkspaceShareModal(t.value);
+      openWorkspaceShareModal(target.value);
       return;
     }
 
     if (action === 'change-ws-member-role') {
-      const ws = state.workspaces.find(w => w.id === t.dataset.wsId);
-      const member = ws?.members.find(m => m.email.toLowerCase() === t.dataset.email.toLowerCase());
+      const ws = state.workspaces.find(w => w.id === target.dataset.wsId);
+      const email = target.dataset.email;
+      const member = ws?.members.find(m => m.email.toLowerCase() === email.toLowerCase());
       if (member) {
-        member.role = t.value;
+        member.role = target.value;
         saveState();
         renderHomeDashboard();
-        showToast(`Role ${member.email} diubah menjadi ${t.value}`, 'success');
+        showToast(`Role ${email} diubah menjadi ${target.value}`, 'success');
       }
       return;
     }
 
     if (action === 'toggle-field-type-config') {
-      const val = t.value;
+      const val = target.value;
       document.getElementById('field-config-select')?.classList.toggle('hidden', !['select', 'multiselect'].includes(val));
       document.getElementById('field-config-formula')?.classList.toggle('hidden', val !== 'formula');
       document.getElementById('field-config-button')?.classList.toggle('hidden', val !== 'button');
@@ -3703,46 +3952,37 @@
     }
 
     if (action === 'toggle-cell-checkbox') {
-      const table = getActiveTable();
-      const rec = table?.records.find(r => r.id === t.dataset.recId);
+      const tbl = getActiveTable();
+      const rec = tbl?.records.find(r => r.id === target.dataset.recId);
       if (rec) {
         pushUndo();
-        rec[t.dataset.fieldId] = t.checked;
+        rec[target.dataset.fieldId] = target.checked;
         rec._modifiedAt = nowTimestamp();
-        saveState(`Ubah checkbox pada tabel "${table.name}"`);
+        saveState('Ubah checkbox baris');
         renderBaseEditor();
       }
       return;
     }
 
-    if (['base-status-filter', 'base-group-select'].includes(t.id)) {
+    if (['base-status-filter', 'base-group-select'].includes(target.id)) {
       renderBaseEditor();
       return;
     }
 
-    if (['analytics-ws-select', 'analytics-base-select', 'analytics-table-select', 'analytics-pivot-group'].includes(t.id)) {
-      renderAnalyticsDashboard();
+    if (['analytics-ws-select', 'analytics-base-select', 'analytics-table-select', 'analytics-pivot-group'].includes(target.id)) {
+      renderUniversalAnalytics();
+      return;
     }
   });
 
-  document.addEventListener('input', e => {
+  // Live search inputs
+  document.addEventListener('input', (e) => {
     if (e.target.id === 'home-search-input') renderHomeDashboard();
     if (e.target.id === 'base-search-input') renderBaseEditor();
   });
 
-  // Double-click column header to edit column
-  document.addEventListener('dblclick', e => {
-    const th = e.target.closest('[data-col-header]');
-    if (!th) return;
-    const base = getActiveBase();
-    const ws = state.workspaces.find(w => w.id === base?.workspaceId);
-    if (canConfigureBase(getUserRoleInWorkspace(ws))) {
-      openFieldEditorModal(th.dataset.colHeader);
-    }
-  });
-
-  // Column Resize Handlers
-  document.addEventListener('mousedown', e => {
+  // Column width resizing
+  document.addEventListener('mousedown', (e) => {
     const handle = e.target.closest('[data-col-resize]');
     if (!handle) return;
     e.preventDefault();
@@ -3751,43 +3991,43 @@
     resizingState = {
       fieldId,
       startX: e.clientX,
-      startWidth: th ? th.offsetWidth : 165
+      startW: th ? th.offsetWidth : 165
     };
     handle.classList.add('active');
   });
 
-  document.addEventListener('mousemove', e => {
+  document.addEventListener('mousemove', (e) => {
     if (!resizingState) return;
-    const newWidth = Math.max(90, resizingState.startWidth + (e.clientX - resizingState.startX));
-    colWidths[resizingState.fieldId] = newWidth;
-    const th = document.querySelector(`[data-col-header="${resizingState.fieldId}"]`);
-    if (th) {
-      th.style.width = newWidth + 'px';
-      th.style.minWidth = newWidth + 'px';
-      th.style.maxWidth = newWidth + 'px';
-    }
-  });
-
-  document.addEventListener('mouseup', () => {
-    if (!resizingState) return;
-    resizingState = null;
-    document.querySelectorAll('.col-resize-handle.active').forEach(el => el.classList.remove('active'));
+    const newW = Math.max(90, resizingState.startW + (e.clientX - resizingState.startX));
+    colWidths[resizingState.fieldId] = newW;
     renderBaseEditor();
   });
 
-  // Boot Application
+  document.addEventListener('mouseup', () => {
+    if (resizingState) {
+      resizingState = null;
+      document.querySelectorAll('.col-resize-handle.active').forEach(el => el.classList.remove('active'));
+    }
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      closeAllDropdowns();
+    }
+  });
+
+  // =======================================================================
+  // 13. BOOTSTRAP APPLICATION
+  // =======================================================================
   function bootApp() {
     renderHeroShowcase();
     startHeroAnimation();
-    renderHomeDashboard();
     switchScreen('screen-landing');
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootApp);
-  } else {
-    bootApp();
-  }
+  bootApp();
 })();
 </script>
 </body>
