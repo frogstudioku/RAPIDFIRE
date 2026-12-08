@@ -40,6 +40,20 @@
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       pointer-events: none;
     }
+    .row-drag-handle {
+      cursor: grab;
+      touch-action: none;
+    }
+    .row-drag-handle:active,
+    .row-dragging-active {
+      cursor: grabbing !important;
+    }
+    .row-drop-target-top {
+      box-shadow: inset 0 2px 0 0 #166ee1;
+    }
+    .row-drop-target-bottom {
+      box-shadow: inset 0 -2px 0 0 #166ee1;
+    }
   </style>
 </head>
 <body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
@@ -1251,6 +1265,7 @@
   let resizingCol = null;
   let activeGdriveSheetPreviewTab = 0;
   let pendingDeleteBaseId = null;
+  let rowDragState = null;
 
   const FOOTER_PAGES = {
     'firetable-platform': { cat: 'PLATFORM', eyebrow: 'PLATFORM · FIRETABLE CORE', title: 'Satukan seluruh database, aplikasi & agen AI', lead: 'Bangun sistem kerja terpadu dengan relasi antar-tabel, formula real-time, dan tampilan multi-view.', ctaText: 'Buka Live Base Sekarang', action: 'base-ecommerce', highlights: [{ title: 'Relasi Antar-Tabel', desc: 'Hubungkan kampanye, jadwal, dan anggaran dalam satu sumber kebenaran.' }, { title: 'Multi-View Instan', desc: 'Beralih antara Grid, Kanban, Calendar, dan Gallery dalam satu klik.' }, { title: '21 Tipe Kolom', desc: 'Mendukung Rupiah, rumus formula, lampiran, barcode, dan tombol aksi.' }] },
@@ -2934,20 +2949,14 @@ ${worksheetXml}
     const borderCls = state.darkMode ? 'border-white/10' : 'border-slate-200';
     const headCls = state.darkMode ? 'bg-[#222630] text-slate-200' : 'bg-slate-100 text-slate-700';
     const rowHoverCls = state.darkMode ? 'hover:bg-white/[0.03]' : 'hover:bg-blue-50/40';
-    const showCommentCol = canAddComment(role);
 
     const renderRowsHtml = (rowsArr) => rowsArr.map((rec, idx) => {
-      const commentCount = (rec._comments || []).length;
       return `
-        <tr class="border-b ${borderCls} ${rowHoverCls} ${getStatusRowTint(rec)} group">
-          <td class="w-14 px-2 py-2 text-center text-[11px] opacity-60 border-r ${borderCls} font-mono">
+        <tr data-row-id="${rec.id}" class="border-b ${borderCls} ${rowHoverCls} ${getStatusRowTint(rec)} group transition-colors">
+          <td data-action="drag-row" data-rec-id="${rec.id}" title="${canEdit ? 'Tahan & geser ke baris nomor berapa pun' : 'Nomor baris'}" class="w-16 px-1.5 py-2 text-center text-[11px] opacity-75 border-r ${borderCls} font-mono ${canEdit ? 'row-drag-handle hover:bg-[#166ee1]/10 hover:text-[#166ee1]' : ''}">
             <div class="flex items-center justify-center gap-1">
+              ${canEdit ? `<svg class="w-3.5 h-3.5 shrink-0 opacity-65 group-hover:opacity-100 select-none" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="3.5" r="1.6"/><circle cx="8.5" cy="3.5" r="1.6"/><circle cx="3.5" cy="9" r="1.6"/><circle cx="8.5" cy="9" r="1.6"/><circle cx="3.5" cy="14.5" r="1.6"/><circle cx="8.5" cy="14.5" r="1.6"/></svg>` : ''}
               <span>${idx + 1}</span>
-              ${showCommentCol ? `
-                <button type="button" data-action="open-row-comments" data-rec-id="${rec.id}" title="Komentar baris (${commentCount})" class="px-1 rounded hover:bg-[#166ee1]/20 text-[10px] cursor-pointer ${commentCount ? 'text-[#166ee1] font-bold' : 'opacity-50 hover:opacity-100'}">
-                  💬${commentCount ? commentCount : ''}
-                </button>
-              ` : ''}
               ${canEdit ? `
                 <button type="button" data-action="delete-record" data-rec-id="${rec.id}" title="Hapus baris" class="opacity-0 group-hover:opacity-100 text-rose-400 hover:text-rose-500 text-xs cursor-pointer">×</button>
               ` : ''}
@@ -4889,6 +4898,48 @@ ${worksheetXml}
 
   // Column Resize Handlers
   document.addEventListener('mousedown', (e) => {
+    const rowHandle = e.target.closest('[data-action="drag-row"]');
+    if (rowHandle && !e.target.closest('[data-action="delete-record"]')) {
+      const base = getActiveBase();
+      const tbl = getActiveTable();
+      if (!canEditRecords(getCurrentUserRole(getWorkspaceForBase(base)))) {
+        return showToast('Role Anda tidak memiliki izin memindahkan urutan baris');
+      }
+      const recId = rowHandle.dataset.recId;
+      const sourceIndex = tbl.records.findIndex(r => r.id === recId);
+      if (sourceIndex === -1) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const sourceTr = rowHandle.closest('tr');
+      const startY = e.clientY;
+
+      const ghost = document.createElement('div');
+      ghost.id = 'row-drag-floating-badge';
+      ghost.className = 'fixed z-[150] pointer-events-none px-3 py-1.5 rounded-xl bg-[#166ee1] text-white text-xs font-bold shadow-xl flex items-center gap-2';
+      ghost.innerHTML = `<span>✋</span><span>Pindah ke Baris #${sourceIndex + 1}</span>`;
+      ghost.style.left = `${e.clientX + 14}px`;
+      ghost.style.top = `${e.clientY - 14}px`;
+      document.body.appendChild(ghost);
+
+      if (sourceTr) {
+        sourceTr.classList.add('opacity-45', 'bg-blue-500/10');
+      }
+      document.body.classList.add('row-dragging-active');
+
+      rowDragState = {
+        recId,
+        sourceIndex,
+        targetIndex: sourceIndex,
+        placeAfter: false,
+        startY,
+        activeDrag: false,
+        ghost
+      };
+      return;
+    }
+
     const handle = e.target.closest('[data-action="resize-col"]');
     if (!handle) return;
     e.preventDefault();
@@ -4904,6 +4955,68 @@ ${worksheetXml}
   });
 
   document.addEventListener('mousemove', (e) => {
+    if (rowDragState) {
+      if (Math.abs(e.clientY - rowDragState.startY) > 4) {
+        rowDragState.activeDrag = true;
+      }
+      if (rowDragState.ghost) {
+        rowDragState.ghost.style.left = `${e.clientX + 14}px`;
+        rowDragState.ghost.style.top = `${e.clientY - 14}px`;
+      }
+
+      const canvas = document.getElementById('base-data-canvas');
+      if (canvas) {
+        const cRect = canvas.getBoundingClientRect();
+        if (e.clientY < cRect.top + 36) canvas.scrollTop -= 14;
+        else if (e.clientY > cRect.bottom - 36) canvas.scrollTop += 14;
+      }
+
+      document.querySelectorAll('#base-data-canvas tbody tr').forEach(tr => {
+        tr.classList.remove('row-drop-target-top', 'row-drop-target-bottom');
+      });
+
+      const tbl = getActiveTable();
+      const rowsEls = [...document.querySelectorAll('#base-data-canvas tbody tr[data-row-id]')];
+      let chosenTr = null;
+      let placeAfter = false;
+
+      for (const tr of rowsEls) {
+        const rect = tr.getBoundingClientRect();
+        if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          chosenTr = tr;
+          placeAfter = e.clientY > rect.top + rect.height / 2;
+          break;
+        }
+      }
+
+      if (!chosenTr && rowsEls.length) {
+        const firstRect = rowsEls[0].getBoundingClientRect();
+        const lastRect = rowsEls[rowsEls.length - 1].getBoundingClientRect();
+        if (e.clientY < firstRect.top) {
+          chosenTr = rowsEls[0];
+          placeAfter = false;
+        } else if (e.clientY > lastRect.bottom) {
+          chosenTr = rowsEls[rowsEls.length - 1];
+          placeAfter = true;
+        }
+      }
+
+      if (chosenTr) {
+        chosenTr.classList.add(placeAfter ? 'row-drop-target-bottom' : 'row-drop-target-top');
+        const hoveredId = chosenTr.dataset.rowId;
+        const hoveredIdx = tbl.records.findIndex(r => r.id === hoveredId);
+        if (hoveredIdx !== -1) {
+          let insertIdx = placeAfter ? hoveredIdx + 1 : hoveredIdx;
+          if (rowDragState.sourceIndex < insertIdx) insertIdx = Math.max(0, insertIdx - 1);
+          rowDragState.targetIndex = Math.max(0, Math.min(tbl.records.length - 1, insertIdx));
+          if (rowDragState.ghost) {
+            rowDragState.ghost.innerHTML = `<span>✋</span><span>Pindah ke Baris #${rowDragState.targetIndex + 1}</span>`;
+          }
+        }
+      }
+      return;
+    }
+
     if (!resizingCol) return;
     const delta = e.clientX - resizingCol.startX;
     const nextW = Math.max(85, Math.min(520, resizingCol.startWidth + delta));
@@ -4916,6 +5029,32 @@ ${worksheetXml}
   });
 
   document.addEventListener('mouseup', () => {
+    if (rowDragState) {
+      const dragInfo = rowDragState;
+      rowDragState = null;
+      if (dragInfo.ghost) dragInfo.ghost.remove();
+      document.body.classList.remove('row-dragging-active');
+      document.querySelectorAll('#base-data-canvas tbody tr').forEach(tr => {
+        tr.classList.remove('opacity-45', 'bg-blue-500/10', 'row-drop-target-top', 'row-drop-target-bottom');
+      });
+
+      if (dragInfo.activeDrag && dragInfo.targetIndex !== dragInfo.sourceIndex) {
+        const base = getActiveBase();
+        const tbl = getActiveTable();
+        const [movedItem] = tbl.records.splice(dragInfo.sourceIndex, 1);
+        if (movedItem) {
+          pushUndo();
+          tbl.records.splice(dragInfo.targetIndex, 0, movedItem);
+          movedItem._modifiedAt = nowTimestamp();
+          saveState();
+          syncBaseToGoogleDrive(base.id, `Pindahkan baris ke posisi #${dragInfo.targetIndex + 1} pada "${tbl.name}"`);
+          renderBaseEditor();
+          showToast(`Baris dipindahkan ke posisi #${dragInfo.targetIndex + 1}`);
+        }
+      }
+      return;
+    }
+
     if (resizingCol) {
       resizingCol = null;
       saveState();
