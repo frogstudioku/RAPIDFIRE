@@ -1344,10 +1344,81 @@
     return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
   }
 
+  function parseFlexibleDate(val) {
+    if (!val) return null;
+    const s = String(val).trim();
+    if (!s || s === 'dd/mm/yyyy') return null;
+    // ISO YYYY-MM-DD
+    const isoMatch = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
+    if (isoMatch) {
+      const y = Number(isoMatch[1]);
+      const m = Number(isoMatch[2]);
+      const d = Number(isoMatch[3]);
+      if (y < 1970) return null;
+      return new Date(y, m - 1, d);
+    }
+    // DD/MM/YYYY
+    const dmyMatch = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+    if (dmyMatch) {
+      const d = Number(dmyMatch[1]);
+      const m = Number(dmyMatch[2]);
+      const y = Number(dmyMatch[3]);
+      if (y < 1970) return null;
+      return new Date(y, m - 1, d);
+    }
+    return null;
+  }
+
+  function formatDateDisplayID(val) {
+    const d = parseFlexibleDate(val);
+    if (!d || Number.isNaN(d.getTime())) return String(val ?? '');
+    const pad = n => String(n).padStart(2, '0');
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  }
+
+  function calculateWorkingDays(startVal, endVal) {
+    const start = parseFlexibleDate(startVal);
+    const end = parseFlexibleDate(endVal);
+    if (!start || !end || Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+      return '';
+    }
+    const sDate = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const eDate = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+    if (eDate < sDate) return '';
+    if (eDate.getTime() === sDate.getTime()) return 0;
+
+    let count = 0;
+    const cur = new Date(sDate);
+    while (cur < eDate) {
+      cur.setDate(cur.getDate() + 1);
+      const day = cur.getDay(); // 0 = Minggu, 6 = Sabtu
+      if (day !== 0 && day !== 6) {
+        count++;
+      }
+    }
+    return count;
+  }
+
   function evaluateFormula(formulaStr, rec, table) {
     if (!formulaStr || !table) return '';
     try {
-      let expr = String(formulaStr);
+      const rawFormula = String(formulaStr).trim();
+
+      // Mode khusus selisih hari kerja antar 2 kolom tanggal (contoh: WORKDAYS({Ticket FA}, {Ticket Accepted}) atau {Ticket FA} - {Ticket Accepted})
+      const workdaysFnMatch = /^WORKDAYS\(\s*\{([^}]+)\}\s*,\s*\{([^}]+)\}\s*\)$/i.exec(rawFormula);
+      const dateDiffMatch = /^\{\s*([^}]+)\s*\}\s*-\s*\{\s*([^}]+)\s*\}$/.exec(rawFormula);
+      if (workdaysFnMatch || dateDiffMatch) {
+        const endColName = (workdaysFnMatch ? workdaysFnMatch[1] : dateDiffMatch[1]).trim();
+        const startColName = (workdaysFnMatch ? workdaysFnMatch[2] : dateDiffMatch[2]).trim();
+        const endField = table.fields.find(f => f.name === endColName);
+        const startField = table.fields.find(f => f.name === startColName);
+        if (endField && startField && (endField.type === 'date' || startField.type === 'date')) {
+          const days = calculateWorkingDays(rec[startField.id], rec[endField.id]);
+          return days === '' ? '' : String(days);
+        }
+      }
+
+      let expr = rawFormula;
       table.fields.forEach(f => {
         const token = `{${f.name}}`;
         if (expr.includes(token)) {
@@ -1856,7 +1927,13 @@
   function renderCellDisplay(rec, field, table) {
     const val = rec[field.id];
     if (field.type === 'formula') {
-      return `<span class="font-mono font-semibold text-emerald-500">${esc(evaluateFormula(field.formula, rec, table) || '-')}</span>`;
+      const evaluated = evaluateFormula(field.formula, rec, table);
+      if (evaluated === '' || evaluated === null || evaluated === undefined) return '';
+      return `<span class="font-mono font-semibold text-emerald-500">${esc(evaluated)}</span>`;
+    }
+    if (field.type === 'date') {
+      if (!val) return '<span class="opacity-35 text-[11px]">dd/mm/yyyy</span>';
+      return `<span class="font-mono">${esc(formatDateDisplayID(val))}</span>`;
     }
     if (field.type === 'currency') {
       return `<span class="font-mono">${esc(formatRupiah(val) || '')}</span>`;
@@ -1903,6 +1980,15 @@
     }
     if (field.type === 'modified_time') {
       return `<span class="font-mono text-[11px] opacity-70">${esc(rec._modifiedAt || rec._createdAt || '-')}</span>`;
+    }
+    if (field.type === 'longtext') {
+      const textStr = String(val ?? '');
+      return `
+        <div class="flex items-center justify-between gap-1.5 min-w-0 group/lt">
+          <span class="truncate flex-1 ${textStr ? '' : 'opacity-35 text-[11px]'}">${textStr ? esc(textStr.replace(/\r?\n/g, ' ')) : 'Klik untuk isi teks panjang...'}</span>
+          <button type="button" data-action="open-longtext-popup" data-rec-id="${rec.id}" data-field-id="${field.id}" title="Perluas & baca seluruh ${esc(field.name)}" class="px-1.5 py-0.5 rounded bg-[#166ee1]/15 hover:bg-[#166ee1] text-[#166ee1] hover:text-white text-[10px] font-bold shrink-0 opacity-80 group-hover/lt:opacity-100 transition cursor-pointer">⤢</button>
+        </div>
+      `;
     }
     return `<span>${esc(val ?? '')}</span>`;
   }
@@ -2106,9 +2192,14 @@
                   </td>
                   ${table.fields.map(f => {
                     const w = getColWidth(f);
+                    const isLongText = f.type === 'longtext';
                     const isReadonlyField = !allowEdit || f.type === 'formula' || f.type === 'created_time' || f.type === 'modified_time' || f.type === 'checkbox' || f.type === 'rating' || f.type === 'button';
+                    const cellActionAttr = isLongText
+                      ? `data-action="open-longtext-popup" data-rec-id="${rec.id}" data-field-id="${f.id}"`
+                      : (!isReadonlyField ? `data-action="edit-cell" data-rec-id="${rec.id}" data-field-id="${f.id}"` : '');
+                    const cellCursorCls = (isLongText || !isReadonlyField) ? 'cursor-pointer' : '';
                     return `
-                      <td style="width:${w}px;min-width:${w}px;max-width:${w}px;" ${!isReadonlyField ? `data-action="edit-cell" data-rec-id="${rec.id}" data-field-id="${f.id}"` : ''} class="border-b border-r ${borderCls} px-2.5 py-1.5 truncate ${!isReadonlyField ? 'cursor-text' : ''}">
+                      <td style="width:${w}px;min-width:${w}px;max-width:${w}px;" ${cellActionAttr} class="border-b border-r ${borderCls} px-2.5 py-1.5 truncate ${cellCursorCls}">
                         ${renderCellDisplay(rec, f, table)}
                       </td>
                     `;
@@ -2143,6 +2234,10 @@
     const rec = table?.records.find(r => r.id === recId);
     const field = table?.fields.find(f => f.id === fieldId);
     if (!rec || !field || td.querySelector('input, select')) return;
+    if (field.type === 'longtext') {
+      openLongTextModal(recId, fieldId);
+      return;
+    }
 
     const currentVal = rec[field.id] ?? '';
 
@@ -2230,185 +2325,251 @@
     });
   }
 
-  // =======================================================================
-  // 10. COLUMN / FIELD EDITOR MODAL (ADD & EDIT ALL 21 FIELD TYPES)
-  // =======================================================================
-  function openFieldEditorModal(fieldId = null) {
+  function openLongTextModal(recId, fieldId) {
+    const base = getActiveBase();
     const table = getActiveTable();
-    if (!table) return;
-    const isEdit = Boolean(fieldId);
-    const field = isEdit ? table.fields.find(f => f.id === fieldId) : null;
-    if (isEdit && !field) return;
+    const rec = table?.records.find(r => r.id === recId);
+    const field = table?.fields.find(f => f.id === fieldId);
+    if (!rec || !field) return;
 
-    const currentName = field ? field.name : '';
-    const currentType = field ? field.type : 'text';
-    const currentFormula = field?.formula || '{Anggaran (Rp)} * 1.11';
-    const currentBtnLabel = field?.buttonLabel || 'Chat Pelanggan';
-    const currentBtnAction = field?.buttonAction || 'whatsapp';
-    const currentOptions = (field?.options && field.options.length)
-      ? field.options
+    const ws = state.workspaces.find(w => w.id === base?.workspaceId);
+    const role = getUserRoleInWorkspace(ws) || 'Creator';
+    const allowEdit = canEditRecords(role);
+    const textVal = String(rec[field.id] ?? '');
+    const rowTitle = String(rec[table.fields[0]?.id] ?? 'Record');
+
+    openModal(`
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded-md bg-blue-50 text-[#166ee1] text-[11px] font-bold shrink-0">≡ ${esc(field.name)}</span>
+            <span class="text-xs text-slate-500 truncate">· ${esc(rowTitle)}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="copy-longtext-content" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer" title="Salin seluruh teks">Salin Teks</button>
+            <button type="button" data-action="close-modal" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#262a33] border border-slate-700 p-3.5 shadow-inner">
+          <textarea id="longtext-modal-textarea" rows="13" ${allowEdit ? '' : 'readonly'} placeholder="Tulis catatan lengkap, brief kampanye, atau detail multi-baris di sini..." class="w-full bg-transparent text-slate-100 placeholder-slate-400 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap focus:outline-none resize-y custom-scroll">${esc(textVal)}</textarea>
+          <div class="flex items-center justify-between pt-2 mt-2 border-t border-slate-700/80 text-[11px] text-slate-400">
+            <span id="longtext-char-count">${textVal.length} karakter · ${textVal ? textVal.split(/\r?\n/).length : 0} baris</span>
+            <span>@</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+            ${allowEdit ? 'Batal' : 'Tutup'}
+          </button>
+          ${allowEdit ? `
+            <button type="button" data-action="save-longtext-modal" data-rec-id="${rec.id}" data-field-id="${field.id}" class="px-4 py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+              Simpan Teks
+            </button>
+          ` : ''}
+        </div>
+      </div>
+    `);
+
+    const ta = document.getElementById('longtext-modal-textarea');
+    if (ta && allowEdit) {
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+    }
+  }
+
+  function openFieldEditorModal(fieldId = null) {
+    const tbl = getActiveTable();
+    if (!tbl) return;
+    const existing = fieldId ? tbl.fields.find(f => f.id === fieldId) : null;
+    const fName = existing ? existing.name : '';
+    const fType = existing ? existing.type : 'text';
+    const fOptions = existing?.options?.length
+      ? existing.options
       : [
           { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
           { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
           { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
         ];
+    const fFormula = existing?.formula || '';
+    const fBtnLabel = existing?.buttonLabel || 'Aksi Cepat';
+    const fBtnAction = existing?.buttonAction || 'notify';
 
-    const groupedTypes = {};
+    const groupedOptions = {};
     FIELD_TYPES.forEach(ft => {
-      if (!groupedTypes[ft.group]) groupedTypes[ft.group] = [];
-      groupedTypes[ft.group].push(ft);
+      if (!groupedOptions[ft.group]) groupedOptions[ft.group] = [];
+      groupedOptions[ft.group].push(ft);
     });
-
-    const numericFields = table.fields.filter(f => ['number', 'currency', 'percent'].includes(f.type) && f.id !== fieldId);
 
     openModal(`
       <div class="space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#166ee1]">Konfigurasi Kolom Tabel</span>
-            <h3 class="text-base font-extrabold text-slate-950">${isEdit ? `Edit Kolom: ${esc(field.name)}` : 'Tambah Kolom Baru (21 Tipe Field)'}</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#166ee1]">${existing ? 'Konfigurasi Kolom Tabel' : 'Tambah Kolom Baru (21 Tipe Field)'}</span>
+            <h3 class="text-base font-extrabold text-slate-950">${existing ? `Edit Kolom: ${esc(existing.name)}` : 'Create New Field'}</h3>
           </div>
           <button type="button" data-action="close-modal" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
         </div>
 
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kolom</label>
-            <input id="field-modal-name" type="text" value="${esc(currentName)}" placeholder="Contoh: Anggaran Promo, Status Desain, PIC..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-[#166ee1]">
-          </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kolom</label>
+          <input id="field-modal-name" type="text" value="${esc(fName)}" placeholder="Contoh: Campaign Name, Anggaran (Rp), Due Date..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+        </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Tipe Kolom (21 Pilihan)</label>
-            <select id="field-modal-type" data-action="toggle-field-type-config" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold focus:outline-none focus:border-[#166ee1]">
-              ${Object.entries(groupedTypes).map(([grp, list]) => `
-                <optgroup label="${esc(grp)}">
-                  ${list.map(ft => `<option value="${ft.value}" ${ft.value === currentType ? 'selected' : ''}>${esc(ft.label)}</option>`).join('')}
-                </optgroup>
-              `).join('')}
-            </select>
-          </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tipe Field (21 Pilihan)</label>
+          <select id="field-modal-type" data-action="toggle-field-type-config" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold">
+            ${Object.entries(groupedOptions).map(([grp, items]) => `
+              <optgroup label="${esc(grp)}">
+                ${items.map(it => `<option value="${it.value}" ${it.value === fType ? 'selected' : ''}>${esc(it.label)}</option>`).join('')}
+              </optgroup>
+            `).join('')}
+          </select>
+        </div>
 
-          <!-- Select / Multiselect Options Editor -->
-          <div id="field-config-select" class="${['select', 'multiselect'].includes(currentType) ? '' : 'hidden'} p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800">Opsi Pilihan &amp; Warna Pill</span>
-              <button type="button" data-action="add-select-option-row" class="px-2.5 py-1 rounded-lg bg-[#166ee1] text-white text-[11px] font-semibold cursor-pointer">+ Tambah Opsi</button>
-            </div>
-            <div id="field-select-options-list" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll">
-              ${currentOptions.map(opt => `
-                <div class="field-opt-row flex items-center gap-2">
-                  <input type="text" value="${esc(opt.label)}" placeholder="Nama opsi..." class="field-opt-label flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
-                  <select class="field-opt-bg px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
-                    ${PILL_COLORS.map((c, idx) => `<option value="${c}" ${opt.bg === c ? 'selected' : ''}>Warna ${idx + 1}</option>`).join('')}
-                  </select>
-                  <button type="button" data-action="remove-select-option-row" class="px-2 py-1 rounded text-rose-600 hover:bg-rose-50 text-xs font-bold cursor-pointer">✕</button>
-                </div>
-              `).join('')}
-            </div>
+        <!-- Config for Select / Multi-Select -->
+        <div id="field-config-select" class="${['select', 'multiselect'].includes(fType) ? '' : 'hidden'} p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800">Daftar Pilihan &amp; Warna Pill</span>
+            <button type="button" data-action="add-select-option-row" class="px-2.5 py-1 rounded-lg bg-[#166ee1] text-white text-[11px] font-semibold cursor-pointer">+ Tambah Opsi</button>
           </div>
-
-          <!-- Formula Config -->
-          <div id="field-config-formula" class="${currentType === 'formula' ? '' : 'hidden'} p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <label class="block text-xs font-bold text-slate-800">Rumus Perhitungan Otomatis</label>
-            <input id="field-modal-formula" type="text" value="${esc(currentFormula)}" placeholder="{Anggaran (Rp)} * 1.11" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs">
-            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-              <span class="text-[11px] text-slate-500">Sisipkan kolom:</span>
-              ${numericFields.length ? numericFields.map(nf => `
-                <button type="button" data-action="insert-formula-token" data-token="{${esc(nf.name)}}" class="px-2 py-0.5 rounded bg-blue-100 text-[#166ee1] font-mono text-[11px] font-semibold cursor-pointer">{${esc(nf.name)}}</button>
-              `).join('') : '<span class="text-[11px] text-slate-400">Belum ada kolom angka</span>'}
-            </div>
-          </div>
-
-          <!-- Button Config -->
-          <div id="field-config-button" class="${currentType === 'button' ? '' : 'hidden'} p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div>
-              <label class="block text-xs font-bold text-slate-800 mb-1">Label Tombol</label>
-              <input id="field-modal-btn-label" type="text" value="${esc(currentBtnLabel)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-800 mb-1">Aksi Saat Diklik</label>
-              <select id="field-modal-btn-action" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
-                <option value="whatsapp" ${currentBtnAction === 'whatsapp' ? 'selected' : ''}>Buka WhatsApp PIC</option>
-                <option value="approve" ${currentBtnAction === 'approve' ? 'selected' : ''}>Tandai Status Done</option>
-                <option value="notify" ${currentBtnAction === 'notify' ? 'selected' : ''}>Kirim Notifikasi Ringkasan</option>
-              </select>
-            </div>
+          <div id="field-select-options-list" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll">
+            ${fOptions.map(opt => `
+              <div class="field-opt-row flex items-center gap-2">
+                <input type="text" value="${esc(opt.label)}" class="field-opt-label flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                <select class="field-opt-bg px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px]">
+                  ${PILL_COLORS.map((c, idx) => `<option value="${c}" ${opt.bg === c ? 'selected' : ''}>Warna ${idx + 1}</option>`).join('')}
+                </select>
+                <button type="button" data-action="remove-select-option-row" class="px-2 py-1 rounded text-rose-600 hover:bg-rose-50 text-xs font-bold cursor-pointer">✕</button>
+              </div>
+            `).join('')}
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200">
-          ${isEdit && table.fields.length > 1 ? `
-            <button type="button" data-action="delete-field" data-field-id="${field.id}" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer">
+        <!-- Config for Formula -->
+        <div id="field-config-formula" class="${fType === 'formula' ? '' : 'hidden'} p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="block text-xs font-bold text-slate-800">Rumus Formula</label>
+          <input id="field-modal-formula" type="text" value="${esc(fFormula)}" placeholder="Contoh: {Anggaran (Rp)} * 1.11 atau {Ticket FA} - {Ticket Accepted}" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs">
+          <div class="flex flex-wrap gap-1 pt-1">
+            ${tbl.fields.filter(f => f.id !== existing?.id).map(f => `
+              <button type="button" data-action="insert-formula-token" data-token="{${esc(f.name)}}" class="px-2 py-0.5 rounded bg-blue-100 text-[#166ee1] text-[10px] font-mono font-semibold cursor-pointer">+{${esc(f.name)}}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Config for Button -->
+        <div id="field-config-button" class="${fType === 'button' ? '' : 'hidden'} p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Label Tombol</label>
+            <input id="field-modal-btn-label" type="text" value="${esc(fBtnLabel)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Aksi Saat Diklik</label>
+            <select id="field-modal-btn-action" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+              <option value="notify" ${fBtnAction === 'notify' ? 'selected' : ''}>Tampilkan Notifikasi Aksi</option>
+              <option value="approve" ${fBtnAction === 'approve' ? 'selected' : ''}>Approve Status Menjadi Done</option>
+              <option value="whatsapp" ${fBtnAction === 'whatsapp' ? 'selected' : ''}>Buka WhatsApp PIC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          ${existing && tbl.fields.length > 1 ? `
+            <button type="button" data-action="delete-field" data-field-id="${existing.id}" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer">
               Hapus Kolom
             </button>
-          ` : '<div></div>'}
-          <div class="flex items-center gap-2">
-            <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">Batal</button>
-            <button type="button" data-action="save-field-modal" data-field-id="${fieldId || ''}" class="px-4 py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
-              ${isEdit ? 'Simpan Perubahan' : 'Buat Kolom'}
-            </button>
-          </div>
+          ` : ''}
+          <button type="button" data-action="save-field-modal" data-field-id="${existing ? existing.id : ''}" class="flex-1 py-2.5 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+            ${existing ? 'Simpan Perubahan Kolom' : 'Tambahkan Kolom'}
+          </button>
         </div>
       </div>
     `);
   }
 
-  // =======================================================================
-  // 11. HOME DASHBOARD, HERO SHOWCASE & UNIVERSAL ANALYTICS RENDERERS
-  // =======================================================================
   function renderHeroShowcase() {
-    const body = document.getElementById('hero-showcase-body');
-    if (!body) return;
     document.querySelectorAll('.hero-tab-btn').forEach(btn => {
       const active = btn.dataset.tab === heroTab;
-      btn.className = `hero-tab-btn px-3 py-1.5 rounded-lg transition cursor-pointer ${active ? 'bg-white text-[#166ee1] shadow-sm' : 'text-white/90 hover:text-white'}`;
+      btn.className = active
+        ? 'hero-tab-btn px-3 py-1.5 rounded-lg bg-white text-[#166ee1] shadow-sm transition cursor-pointer'
+        : 'hero-tab-btn px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition cursor-pointer';
     });
+
+    const body = document.getElementById('hero-showcase-body');
+    if (!body) return;
+
+    const sampleItems = [
+      { title: 'Poster Campaign 12.12 SERTA', status: 'Upload via Ticket', statusCls: 'bg-blue-100 text-blue-800', pic: 'Ari Fitriansyah', budget: 'Rp 4.500.000', due: '10 Des 2026' },
+      { title: 'Poster Campaign 12.12 Tempur', status: 'In progress', statusCls: 'bg-amber-100 text-amber-800', pic: 'Nadia Kusuma', budget: 'Rp 6.200.000', due: '06 Des 2026' },
+      { title: 'Banner Campaign 12.12 - KINGKOIL', status: 'To do', statusCls: 'bg-slate-200 text-slate-800', pic: 'Raka Pratama', budget: 'Rp 3.800.000', due: '14 Des 2026' },
+      { title: 'Banner Campaign 12.12 - FLORENCE', status: 'Done', statusCls: 'bg-emerald-100 text-emerald-800', pic: 'Ari Fitriansyah', budget: 'Rp 5.100.000', due: '03 Des 2026' }
+    ];
 
     if (heroTab === 'kanban') {
       body.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
-            <div class="font-bold text-slate-700">To do (2)</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold">Banner Campaign 12.12 - KINGKOIL</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold">Integrasi MCP &amp; Google Drive Sheets</div>
-          </div>
-          <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
-            <div class="font-bold text-amber-700">In progress (2)</div>
-            <div class="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 font-semibold">Poster Campaign 12.12 Tempur</div>
-            <div class="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 font-semibold">Kickoff &amp; Scope Alignment</div>
-          </div>
-          <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
-            <div class="font-bold text-emerald-700">Done (2)</div>
-            <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 font-semibold">Banner Campaign 12.12 - FLORENCE</div>
-            <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 font-semibold">Promo 11.11 Singles Day Sale</div>
-          </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+          ${['To do', 'In progress', 'Done'].map(col => {
+            const list = sampleItems.filter(i => (col === 'Done' ? i.status === 'Done' : (col === 'In progress' ? i.status !== 'To do' && i.status !== 'Done' : i.status === 'To do')));
+            return `
+              <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between font-bold text-slate-800">
+                  <span>${esc(col)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px]">${list.length}</span>
+                </div>
+                ${list.map(it => `
+                  <div class="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-1">
+                    <div class="font-bold text-slate-900">${esc(it.title)}</div>
+                    <div class="text-[11px] text-slate-500">${esc(it.pic)} · ${esc(it.budget)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }).join('')}
         </div>
       `;
     } else if (heroTab === 'interface') {
       body.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div class="p-4 rounded-xl bg-white border border-slate-200">
-            <div class="text-slate-400 font-semibold">Total Anggaran Kampanye</div>
-            <div class="text-2xl font-extrabold text-slate-950 mt-1">Rp 31.300.000</div>
-            <div class="text-emerald-600 font-semibold mt-1">+18% dari bulan lalu</div>
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] text-slate-400 font-semibold">Total Kampanye</div>
+              <div class="text-xl font-extrabold text-slate-950 mt-0.5">24 Item</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] text-slate-400 font-semibold">Total Anggaran</div>
+              <div class="text-xl font-extrabold text-[#166ee1] mt-0.5">Rp 19,6 Jt</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] text-slate-400 font-semibold">Google Sheet Sync</div>
+              <div class="text-xl font-extrabold text-emerald-600 mt-0.5">Aktif 1:1</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="text-[11px] text-slate-400 font-semibold">Kolaborator</div>
+              <div class="text-xl font-extrabold text-slate-950 mt-0.5">4 Roles</div>
+            </div>
           </div>
-          <div class="p-4 rounded-xl bg-white border border-slate-200">
-            <div class="text-slate-400 font-semibold">Google Drive Sheet Backup</div>
-            <div class="text-lg font-extrabold text-emerald-600 mt-1">Auto-Sync Aktif</div>
-            <div class="text-slate-500 mt-1">Tab sheet otomatis terbarui</div>
-          </div>
-          <div class="p-4 rounded-xl bg-white border border-slate-200">
-            <div class="text-slate-400 font-semibold">Kolaborasi Workspace</div>
-            <div class="text-lg font-extrabold text-[#166ee1] mt-1">4 Level Role</div>
-            <div class="text-slate-500 mt-1">Creator · Editor · Commenter · Read only</div>
+          <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
+            <div>
+              <div class="font-bold text-slate-900">Executive Campaign Summary Interface</div>
+              <div class="text-slate-500">Tersinkronisasi otomatis dengan seluruh tabel &amp; Google Drive Sheets.</div>
+            </div>
+            <button type="button" data-action="open-base" data-base-id="base-ecommerce" class="px-3 py-1.5 rounded-lg bg-[#166ee1] text-white font-semibold cursor-pointer">Buka Editor →</button>
           </div>
         </div>
       `;
     } else if (heroTab === 'omni') {
       body.innerHTML = `
-        <div class="p-4 rounded-xl bg-white border border-blue-200 space-y-2.5 text-xs">
-          <div class="font-bold text-[#166ee1]">Omni AI Live Digest</div>
-          <p class="text-slate-700 leading-relaxed">Seluruh 4 materi kampanye Ecommerce Fair 2026 tercatat dengan estimasi total anggaran <strong>Rp 19.600.000</strong> (Rp 21.756.000 termasuk PPN 11%). Cadangan Google Sheet siap disinkronkan otomatis.</p>
+        <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3 text-xs">
+          <div class="flex items-center gap-2 font-bold text-[#166ee1]">
+            <span>✦ Omni AI Workspace Copilot</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 text-slate-800 font-medium">
+            “Ringkas progres kampanye 12.12 dan cek kesiapan backup Google Sheet.”
+          </div>
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-100 text-slate-800 leading-relaxed">
+            <strong>Omni AI:</strong> Terdapat 4 kampanye aktif dengan total anggaran <strong>Rp 19.600.000</strong>. Materi <em>FLORENCE</em> telah berstatus <strong>Done</strong>, sementara <em>SERTA</em> sudah masuk tahap <strong>Upload via Ticket</strong>.
+          </div>
         </div>
       `;
     } else {
@@ -2417,31 +2578,23 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead class="bg-slate-100 text-slate-700 font-bold">
               <tr>
-                <th class="p-2.5 border-b border-r border-slate-200">Campaign Name</th>
-                <th class="p-2.5 border-b border-r border-slate-200">Status</th>
-                <th class="p-2.5 border-b border-r border-slate-200">Designed By</th>
+                <th class="p-2.5 border-b border-slate-200">Campaign Name</th>
+                <th class="p-2.5 border-b border-slate-200">Status</th>
+                <th class="p-2.5 border-b border-slate-200">Designed By</th>
                 <th class="p-2.5 border-b border-slate-200">Anggaran (Rp)</th>
+                <th class="p-2.5 border-b border-slate-200">Due Date</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              <tr>
-                <td class="p-2.5 border-r border-slate-100 font-semibold">Poster Campaign 12.12 SERTA</td>
-                <td class="p-2.5 border-r border-slate-100"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold text-[11px]">Upload via Ticket</span></td>
-                <td class="p-2.5 border-r border-slate-100">Ari Fitriansyah</td>
-                <td class="p-2.5 font-mono">Rp 4.500.000</td>
-              </tr>
-              <tr>
-                <td class="p-2.5 border-r border-slate-100 font-semibold">Poster Campaign 12.12 Tempur</td>
-                <td class="p-2.5 border-r border-slate-100"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold text-[11px]">In progress</span></td>
-                <td class="p-2.5 border-r border-slate-100">Nadia Kusuma</td>
-                <td class="p-2.5 font-mono">Rp 6.200.000</td>
-              </tr>
-              <tr>
-                <td class="p-2.5 border-r border-slate-100 font-semibold">Banner Campaign 12.12 - FLORENCE</td>
-                <td class="p-2.5 border-r border-slate-100"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-[11px]">Done</span></td>
-                <td class="p-2.5 border-r border-slate-100">Ari Fitriansyah</td>
-                <td class="p-2.5 font-mono">Rp 5.100.000</td>
-              </tr>
+              ${sampleItems.map(it => `
+                <tr class="hover:bg-blue-50/40">
+                  <td class="p-2.5 font-semibold text-slate-900">${esc(it.title)}</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${it.statusCls}">${esc(it.status)}</span></td>
+                  <td class="p-2.5 text-slate-600">${esc(it.pic)}</td>
+                  <td class="p-2.5 font-mono text-slate-800">${esc(it.budget)}</td>
+                  <td class="p-2.5 font-mono text-slate-500">${esc(it.due)}</td>
+                </tr>
+              `).join('')}
             </tbody>
           </table>
         </div>
@@ -2541,16 +2694,188 @@
     }
 
     const q = (document.getElementById('home-search-input')?.value || '').trim().toLowerCase();
+    const grid = document.getElementById('home-bases-grid');
+    if (!grid) return;
+
+    // Dedicated Templates & Apps Gallery when sidebar "Templates and apps" is clicked
+    if (state.homeFilter === 'templates' && state.activeWorkspaceFilter === 'ALL') {
+      const STARTER_TEMPLATES = [
+        {
+          id: 'tpl-creative-ticket',
+          badge: 'Creative & Marcom Ticket',
+          badgeCls: 'bg-orange-100 text-orange-800',
+          title: 'Campaign & Marcom Ticket Tracker (12 Kolom)',
+          desc: 'Template lengkap sesuai alur tiket FA: Campaign Name, Brand, Brief, Marcom, Status, Ticket Number, Turunan, Ticket Accepted, Kolom Date, Ticket FA, Comment, dan Work Duration (hari kerja otomatis tanpa Sabtu & Minggu).',
+          color: '#ea580c',
+          icon: 'ticket',
+          fields: [
+            { id: 'f_title', name: 'Campaign Name', type: 'text' },
+            { id: 'f_brand', name: 'Brand', type: 'select', options: [
+              { label: 'Florence', bg: 'bg-orange-500 text-white' },
+              { label: 'DAP', bg: 'bg-rose-100 text-rose-800' },
+              { label: 'DAP FAIR', bg: 'bg-emerald-600 text-white' },
+              { label: 'SERTA', bg: 'bg-blue-600 text-white' },
+              { label: 'Kingkoil', bg: 'bg-purple-600 text-white' }
+            ]},
+            { id: 'f_brief', name: 'Brief', type: 'longtext' },
+            { id: 'f_marcom', name: 'Marcom', type: 'select', options: [
+              { label: 'Dwi', bg: 'bg-[#166ee1] text-white' },
+              { label: 'Nadila', bg: 'bg-emerald-600 text-white' },
+              { label: 'Ari', bg: 'bg-purple-600 text-white' }
+            ]},
+            { id: 'f_status', name: 'Status', type: 'select', options: [
+              { label: 'To Do', bg: 'bg-slate-200 text-slate-800' },
+              { label: 'On Progress', bg: 'bg-orange-500 text-white' },
+              { label: 'FA', bg: 'bg-emerald-600 text-white' }
+            ]},
+            { id: 'f_ticket_no', name: 'Ticket Number', type: 'text' },
+            { id: 'f_turunan', name: 'Turunan', type: 'number' },
+            { id: 'f_ticket_accepted', name: 'Ticket Accepted', type: 'date' },
+            { id: 'f_date_cal', name: 'Date', type: 'date' },
+            { id: 'f_ticket_fa', name: 'Ticket FA', type: 'date' },
+            { id: 'f_comment', name: 'Comment', type: 'longtext' },
+            { id: 'f_work_duration', name: 'Work Duration', type: 'formula', formula: '{Ticket FA} - {Ticket Accepted}' }
+          ],
+          sampleRows: [
+            { f_title: 'Design Poster brand florence', f_brand: 'Florence', f_brief: 'Brief', f_marcom: 'Dwi', f_status: 'FA', f_ticket_no: '260900000295', f_turunan: 6, f_ticket_accepted: '2026-10-01', f_date_cal: '2026-10-01', f_ticket_fa: '2026-10-26', f_comment: 'Comment' },
+            { f_title: 'POS DAP Fair Senayan City', f_brand: 'DAP', f_brief: 'Brief', f_marcom: 'Nadila', f_status: 'FA', f_ticket_no: '261000000003', f_turunan: 5, f_ticket_accepted: '2026-10-02', f_date_cal: '2026-10-02', f_ticket_fa: '2026-10-10', f_comment: 'Comment' },
+            { f_title: 'lighbox sogo samarinda', f_brand: 'Florence', f_brief: 'Brief', f_marcom: 'Dwi', f_status: 'FA', f_ticket_no: '260900000287', f_turunan: 1, f_ticket_accepted: '2026-10-02', f_date_cal: '2026-10-02', f_ticket_fa: '2026-10-12', f_comment: 'Comment' },
+            { f_title: 'image Florence Sleep&Co. TV Interaktif & W', f_brand: 'Florence', f_brief: 'Brief', f_marcom: 'Nadila', f_status: 'On Progress', f_ticket_no: '261000000006', f_turunan: 1, f_ticket_accepted: '2026-10-06', f_date_cal: '2026-10-06', f_ticket_fa: '', f_comment: 'Comment' },
+            { f_title: 'POS Clearance Sale Palembang', f_brand: 'DAP FAIR', f_brief: 'Brief', f_marcom: 'Nadila', f_status: 'FA', f_ticket_no: '261000000049', f_turunan: 6, f_ticket_accepted: '2026-10-07', f_date_cal: '2026-10-07', f_ticket_fa: '2026-10-16', f_comment: 'Comment' },
+            { f_title: 'design poster dekor DAP Fair Pakuwon Jog', f_brand: 'Florence', f_brief: 'Brief', f_marcom: 'Dwi', f_status: 'FA', f_ticket_no: '261000000058', f_turunan: 2, f_ticket_accepted: '2026-10-07', f_date_cal: '2026-10-07', f_ticket_fa: '2026-10-12', f_comment: 'Comment' }
+          ]
+        },
+        {
+          id: 'tpl-ecom',
+          badge: 'Ecommerce & Retail',
+          badgeCls: 'bg-emerald-100 text-emerald-800',
+          title: 'Ecommerce Fair & Promo Tracker',
+          desc: 'Kelola poster kampanye, banner 12.12, status desain, PIC, dan kalkulasi anggaran Rupiah + PPN 11%.',
+          color: '#059669',
+          icon: 'bag',
+          fields: [
+            { id: 'f_title', name: 'Campaign Name', type: 'text' },
+            { id: 'f_status', name: 'Status', type: 'select', options: [
+              { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
+              { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
+              { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
+            ]},
+            { id: 'f_pic', name: 'PIC', type: 'collaborator' },
+            { id: 'f_budget', name: 'Anggaran (Rp)', type: 'currency' },
+            { id: 'f_due', name: 'Due Date', type: 'date' }
+          ],
+          sampleRows: [
+            { f_title: 'Promo Flash Sale Weekend', f_status: 'In progress', f_pic: 'Ari Fitriansyah', f_budget: 4500000, f_due: '2026-12-15' },
+            { f_title: 'Banner Utama Homepage', f_status: 'To do', f_pic: 'Nadia Kusuma', f_budget: 3200000, f_due: '2026-12-18' }
+          ]
+        },
+        {
+          id: 'tpl-product',
+          badge: 'Product & Engineering',
+          badgeCls: 'bg-blue-100 text-[#166ee1]',
+          title: 'Product Launch & Sprint Roadmap',
+          desc: 'Lacak deliverable rilis fitur, prioritas bintang, pemilik tugas, dan target tanggal peluncuran.',
+          color: '#166ee1',
+          icon: 'rocket',
+          fields: [
+            { id: 'f_title', name: 'Deliverable', type: 'text' },
+            { id: 'f_status', name: 'Status', type: 'select', options: [
+              { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
+              { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
+              { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
+            ]},
+            { id: 'f_pic', name: 'Assignee', type: 'collaborator' },
+            { id: 'f_rating', name: 'Priority', type: 'rating' },
+            { id: 'f_due', name: 'Target Rilis', type: 'date' }
+          ],
+          sampleRows: [
+            { f_title: 'Integrasi Google Drive Auto-Sync', f_status: 'Done', f_pic: 'Ari Fitriansyah', f_rating: 5, f_due: '2026-12-08' },
+            { f_title: 'Dashboard Analitik Lintas Workspace', f_status: 'In progress', f_pic: 'Raka Pratama', f_rating: 4, f_due: '2026-12-20' }
+          ]
+        },
+        {
+          id: 'tpl-crm',
+          badge: 'Sales & CRM',
+          badgeCls: 'bg-purple-100 text-purple-800',
+          title: 'Enterprise Client & Deal Pipeline',
+          desc: 'Pantau prospek klien B2B, nilai kontrak Rupiah, kontak WhatsApp PIC, dan tindak lanjut.',
+          color: '#7c3aed',
+          icon: 'briefcase',
+          fields: [
+            { id: 'f_title', name: 'Nama Perusahaan', type: 'text' },
+            { id: 'f_status', name: 'Stage', type: 'select', options: [
+              { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
+              { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
+              { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
+            ]},
+            { id: 'f_pic', name: 'Account Owner', type: 'collaborator' },
+            { id: 'f_budget', name: 'Nilai Kontrak (Rp)', type: 'currency' },
+            { id: 'f_wa', name: 'WhatsApp Kontak', type: 'phone' }
+          ],
+          sampleRows: [
+            { f_title: 'PT Nusantara Retail Tbk', f_status: 'In progress', f_pic: 'Nadia Kusuma', f_budget: 45000000, f_wa: '081234567890' },
+            { f_title: 'CV Sentosa Logistik', f_status: 'To do', f_pic: 'Dimas Saputra', f_budget: 28000000, f_wa: '081398765432' }
+          ]
+        },
+        {
+          id: 'tpl-ops',
+          badge: 'Operations & Inventory',
+          badgeCls: 'bg-amber-100 text-amber-800',
+          title: 'Vendor Procurement & Asset Tracker',
+          desc: 'Catat pengadaan vendor, persetujuan pembayaran, dan status pengiriman operasional.',
+          color: '#d97706',
+          icon: 'box',
+          fields: [
+            { id: 'f_title', name: 'Nama Pengadaan', type: 'text' },
+            { id: 'f_status', name: 'Status', type: 'select', options: [
+              { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
+              { label: 'In progress', bg: 'bg-amber-200 text-amber-900' },
+              { label: 'Done', bg: 'bg-emerald-200 text-emerald-900' }
+            ]},
+            { id: 'f_pic', name: 'PIC Operasional', type: 'collaborator' },
+            { id: 'f_budget', name: 'Biaya (Rp)', type: 'currency' },
+            { id: 'f_done', name: 'Lunas', type: 'checkbox' }
+          ],
+          sampleRows: [
+            { f_title: 'Cetak Booth & Display Pameran', f_status: 'Done', f_pic: 'Sinta Maharani', f_budget: 14500000, f_done: true },
+            { f_title: 'Sewa Peralatan Audio Visual', f_status: 'In progress', f_pic: 'Raka Pratama', f_budget: 8500000, f_done: false }
+          ]
+        }
+      ].filter(t => !q || t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
+
+      window.__FT_TEMPLATES = STARTER_TEMPLATES;
+      grid.innerHTML = STARTER_TEMPLATES.map(tpl => `
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#166ee1] hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${tpl.badgeCls}">${esc(tpl.badge)}</span>
+              <div style="background-color:${tpl.color}" class="w-8 h-8 rounded-lg text-white flex items-center justify-center">
+                ${renderBaseIconGraphic({ icon: tpl.icon, name: tpl.title }, 'w-4 h-4')}
+              </div>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-950 text-sm">${esc(tpl.title)}</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">${esc(tpl.desc)}</p>
+            </div>
+          </div>
+          <button type="button" data-action="use-starter-template" data-tpl-id="${tpl.id}" class="w-full py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+            Gunakan Template Ini →
+          </button>
+        </div>
+      `).join('') || `<div class="col-span-full p-8 text-center text-xs text-slate-500 bg-white rounded-2xl border border-slate-200">Tidak ada template yang cocok dengan pencarian Anda.</div>`;
+      return;
+    }
+
     const filteredBases = state.bases.filter(b => {
+      const ws = state.workspaces.find(w => w.id === b.workspaceId);
+      const isSharedWs = ws && Array.isArray(ws.members) && ws.members.length > 1;
       if (state.activeWorkspaceFilter !== 'ALL' && b.workspaceId !== state.activeWorkspaceFilter) return false;
       if (state.homeFilter === 'starred' && !b.starred) return false;
-      if (state.homeFilter === 'shared' && !b.shared) return false;
+      if (state.homeFilter === 'shared' && !(b.shared || isSharedWs)) return false;
       if (q && !b.name.toLowerCase().includes(q)) return false;
       return true;
     });
 
-    const grid = document.getElementById('home-bases-grid');
-    if (!grid) return;
     grid.innerHTML = filteredBases.map(b => {
       const ws = state.workspaces.find(w => w.id === b.workspaceId);
       const role = getUserRoleInWorkspace(ws);
@@ -2606,10 +2931,9 @@
     const grpSel = document.getElementById('analytics-pivot-group');
     if (!wsSel || !baseSel || !tblSel) return;
 
-    if (!wsSel.options.length) {
-      wsSel.innerHTML = `<option value="ALL">Semua Workspace (${state.workspaces.length})</option>` +
-        state.workspaces.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
-    }
+    const prevWs = wsSel.value || 'ALL';
+    wsSel.innerHTML = `<option value="ALL">Semua Workspace (${state.workspaces.length})</option>` +
+      state.workspaces.map(w => `<option value="${w.id}" ${w.id === prevWs ? 'selected' : ''}>${esc(w.name)}</option>`).join('');
     const selWs = wsSel.value || 'ALL';
     const matchingBases = state.bases.filter(b => selWs === 'ALL' || b.workspaceId === selWs);
     const prevBase = baseSel.value;
@@ -3102,6 +3426,50 @@
       state.homeFilter = target.dataset.filter || 'all';
       state.activeWorkspaceFilter = 'ALL';
       renderHomeDashboard();
+      return;
+    }
+    if (action === 'use-starter-template') {
+      const tpl = (window.__FT_TEMPLATES || []).find(t => t.id === target.dataset.tplId);
+      if (!tpl) return;
+      const targetWsId = state.workspaces[0]?.id || 'ws-brand';
+      const newBase = {
+        id: 'base-' + Date.now(),
+        workspaceId: targetWsId,
+        name: tpl.title,
+        color: tpl.color,
+        icon: tpl.icon,
+        starred: false,
+        shared: true,
+        driveBackup: {
+          enabled: false,
+          sheetFileId: '1FtGShEet_' + Date.now(),
+          sheetFileName: `[Firetable Backup] ${tpl.title}`,
+          lastSyncedAt: '',
+          syncCount: 0,
+          syncLogs: [],
+          sheetSnapshot: null
+        },
+        tables: [
+          {
+            id: 'tbl-' + Date.now(),
+            name: 'Main Table',
+            hidden: false,
+            fields: JSON.parse(JSON.stringify(tpl.fields)),
+            records: tpl.sampleRows.map((r, idx) => ({
+              id: `rec-${Date.now()}-${idx}`,
+              _createdAt: nowTimestamp(),
+              ...r
+            }))
+          }
+        ]
+      };
+      state.bases.unshift(newBase);
+      state.activeBaseId = newBase.id;
+      state.activeTableId = newBase.tables[0].id;
+      saveState();
+      switchScreen('screen-base');
+      renderBaseEditor();
+      showToast(`Base dari template "${tpl.title}" berhasil dibuat`, 'success');
       return;
     }
     if (action === 'select-workspace') {
@@ -3695,12 +4063,43 @@
       startInlineCellEdit(target, target.dataset.recId, target.dataset.fieldId);
       return;
     }
+    if (action === 'open-longtext-popup') {
+      openLongTextModal(target.dataset.recId, target.dataset.fieldId);
+      return;
+    }
+    if (action === 'save-longtext-modal') {
+      const tbl = getActiveTable();
+      const rec = tbl?.records.find(r => r.id === target.dataset.recId);
+      const field = tbl?.fields.find(f => f.id === target.dataset.fieldId);
+      const ta = document.getElementById('longtext-modal-textarea');
+      if (rec && field && ta) {
+        pushUndo();
+        rec[field.id] = ta.value;
+        rec._modifiedAt = nowTimestamp();
+        saveState(`Edit kolom "${field.name}" pada tabel "${tbl.name}"`);
+        closeModal();
+        renderBaseEditor();
+        showToast(`Isi "${field.name}" berhasil disimpan`, 'success');
+      }
+      return;
+    }
+    if (action === 'copy-longtext-content') {
+      const ta = document.getElementById('longtext-modal-textarea');
+      if (ta) {
+        ta.select();
+        document.execCommand('copy');
+        showToast('Seluruh isi teks berhasil disalin', 'success');
+      }
+      return;
+    }
     if (action === 'set-cell-rating') {
       const tbl = getActiveTable();
       const rec = tbl?.records.find(r => r.id === target.dataset.recId);
-      if (rec) {
+      const fieldId = target.dataset.fieldId;
+      const rating = Number(target.dataset.rating) || 0;
+      if (rec && fieldId) {
         pushUndo();
-        rec[target.dataset.fieldId] = Number(target.dataset.rating) || 0;
+        rec[fieldId] = rec[fieldId] === rating ? 0 : rating;
         rec._modifiedAt = nowTimestamp();
         saveState('Ubah rating baris');
         renderBaseEditor();
@@ -3979,34 +4378,12 @@
   document.addEventListener('input', (e) => {
     if (e.target.id === 'home-search-input') renderHomeDashboard();
     if (e.target.id === 'base-search-input') renderBaseEditor();
-  });
-
-  // Column width resizing
-  document.addEventListener('mousedown', (e) => {
-    const handle = e.target.closest('[data-col-resize]');
-    if (!handle) return;
-    e.preventDefault();
-    const fieldId = handle.dataset.colResize;
-    const th = handle.closest('th');
-    resizingState = {
-      fieldId,
-      startX: e.clientX,
-      startW: th ? th.offsetWidth : 165
-    };
-    handle.classList.add('active');
-  });
-
-  document.addEventListener('mousemove', (e) => {
-    if (!resizingState) return;
-    const newW = Math.max(90, resizingState.startW + (e.clientX - resizingState.startX));
-    colWidths[resizingState.fieldId] = newW;
-    renderBaseEditor();
-  });
-
-  document.addEventListener('mouseup', () => {
-    if (resizingState) {
-      resizingState = null;
-      document.querySelectorAll('.col-resize-handle.active').forEach(el => el.classList.remove('active'));
+    if (e.target.id === 'longtext-modal-textarea') {
+      const val = e.target.value || '';
+      const counter = document.getElementById('longtext-char-count');
+      if (counter) {
+        counter.textContent = `${val.length} karakter · ${val ? val.split(/\r?\n/).length : 0} baris`;
+      }
     }
   });
 
@@ -4018,16 +4395,56 @@
     }
   });
 
+  // Column Resize Handlers
+  document.addEventListener('mousedown', (e) => {
+    const handle = e.target.closest('[data-col-resize]');
+    if (!handle) return;
+    e.preventDefault();
+    const fieldId = handle.dataset.colResize;
+    const th = handle.closest('th');
+    resizingState = {
+      fieldId,
+      startX: e.clientX,
+      startWidth: th ? th.offsetWidth : 165
+    };
+    handle.classList.add('active');
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!resizingState) return;
+    const delta = e.clientX - resizingState.startX;
+    const nextWidth = Math.max(90, Math.min(600, resizingState.startWidth + delta));
+    colWidths[resizingState.fieldId] = nextWidth;
+    const th = document.querySelector(`[data-col-header="${resizingState.fieldId}"]`);
+    if (th) {
+      th.style.width = `${nextWidth}px`;
+      th.style.minWidth = `${nextWidth}px`;
+      th.style.maxWidth = `${nextWidth}px`;
+    }
+  });
+
+  document.addEventListener('mouseup', () => {
+    if (!resizingState) return;
+    resizingState = null;
+    document.querySelectorAll('.col-resize-handle.active').forEach(el => el.classList.remove('active'));
+    renderBaseEditor();
+  });
+
   // =======================================================================
   // 13. BOOTSTRAP APPLICATION
   // =======================================================================
   function bootApp() {
+    switchScreen('screen-landing');
     renderHeroShowcase();
     startHeroAnimation();
-    switchScreen('screen-landing');
+    renderHomeDashboard();
   }
 
-  bootApp();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootApp);
+  } else {
+    bootApp();
+  }
 })();
 </script>
 </body>
