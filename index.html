@@ -883,289 +883,23 @@
   'use strict';
 
   // =======================================================================
-  // 1. 25 FOOTER PAGES DATA (INDONESIAN COPYWRITING & PROTOTYPE ROUTING)
+  // 2. COMPLETE 21 FIELD TYPES CATALOG & INDONESIAN NATIONAL HOLIDAYS
   // =======================================================================
-  const FOOTER_PAGES = {
-    'firetable-platform': {
-      cat: 'PLATFORM', eyebrow: 'Firetable Platform',
-      title: 'Satu Ruang Kerja Terpadu untuk Data, Alur Kerja, dan AI.',
-      lead: 'Gabungkan kekuatan database relasional dengan kemudahan spreadsheet. Kelola kampanye, inventaris, dan operasional tim dalam satu sumber kebenaran dengan tampilan Grid, Kanban, Calendar, dan Gallery.',
-      ctaText: 'Buka Live Base Sekarang', action: 'base-ecommerce',
-      highlights: [
-        { title: 'Multi-View Real-Time', desc: 'Satu dataset dapat dilihat sebagai tabel Grid, papan Kanban, Kalender bulanan, maupun Galeri aset visual.' },
-        { title: '21 Tipe Kolom Cerdas', desc: 'Mendukung Formula otomatis, Lampiran file, Link antar-tabel, Mata uang Rupiah (Rp), Tombol aksi, hingga Barcode.' },
-        { title: 'Kolaborasi Tanpa Batas', desc: 'Setiap perubahan sel, filter, dan pengelompokan tersimpan otomatis dengan riwayat Undo lengkap.' }
-      ]
-    },
-    'ai-app-building': {
-      cat: 'PLATFORM', eyebrow: 'AI App Building',
-      title: 'Bangun Aplikasi Internal Kustom dalam Hitungan Menit Tanpa Coding.',
-      lead: 'Ubah tabel mentah menjadi antarmuka eksekutif dan formulir input publik. Cukup jelaskan kebutuhan alur kerja Anda, dan sistem menyusun struktur tabel serta relasi kolom secara instan.',
-      ctaText: 'Buat Base Baru Sekarang', action: 'create-base',
-      highlights: [
-        { title: 'Struktur Tabel Instan', desc: 'Buat workspace dan base baru lengkap dengan kolom status, penanggung jawab, dan tenggat waktu dalam sekali klik.' },
-        { title: 'Formulir Publik Terhubung', desc: 'Bagikan form pengajuan brief atau pesanan yang datanya langsung masuk rapi ke baris tabel.' },
-        { title: 'Antarmuka Eksekutif', desc: 'Sajikan ringkasan KPI anggaran dan progres kampanye tanpa risiko data mentah terubah.' }
-      ]
-    },
-    'ai-agents': {
-      cat: 'PLATFORM', eyebrow: 'AI Agents',
-      title: 'Delegasikan Tugas Berulang ke Agen AI yang Bekerja 24/7.',
-      lead: 'Otomatiskan penyusunan brief kampanye, klasifikasi tiket masuk, ringkasan laporan bulanan, hingga deteksi risiko keterlambatan langsung di dalam Base Anda.',
-      ctaText: 'Jalankan Omni AI di Live Base', action: 'base-omni',
-      highlights: [
-        { title: 'Ringkasan Otomatis', desc: 'Omni AI membaca seluruh baris dan kolom aktif untuk menyusun ringkasan status proyek secara instan.' },
-        { title: 'Klasifikasi & Ekstraksi', desc: 'Kelompokkan tiket berdasarkan merek, prioritas, dan desainer secara konsisten.' },
-        { title: 'Asisten Kontekstual', desc: 'Tanyakan status anggaran atau daftar tugas yang belum selesai langsung dari panel samping Base.' }
-      ]
-    },
-    'mcp-integrations': {
-      cat: 'PLATFORM', eyebrow: 'MCP Integrations',
-      title: 'Hubungkan Data Base Anda Langsung ke Claude dan Ekosistem AI.',
-      lead: 'Melalui Model Context Protocol (MCP), asisten AI dapat membaca struktur tabel, menganalisis indikator lintas-workspace, dan membantu pengambilan keputusan berbasis data aktual.',
-      ctaText: 'Buka Menu Analisis Universal', action: 'analytics',
-      highlights: [
-        { title: 'Akses Data Terstruktur', desc: 'Skema kolom, tipe data, dan relasi antar-tabel terbaca akurat oleh agen AI.' },
-        { title: 'Sinkronisasi Dua Arah', desc: 'Perbarui status tugas atau buat record baru tanpa berpindah-pindah jendela aplikasi.' },
-        { title: 'Kontrol Izin Terpusat', desc: 'Tentukan base dan tabel mana saja yang dapat diakses oleh integrasi eksternal.' }
-      ]
-    },
-    'hyperdb': {
-      cat: 'PLATFORM', eyebrow: 'HyperDB',
-      title: 'Skala Jutaan Baris Data dengan Kecepatan Kueri Instan.',
-      lead: 'Dirancang untuk dataset operasional berskala besar—mulai dari katalog ribuan SKU produk, riwayat kampanye tahunan Januari–Desember, hingga log transaksi lintas-merek.',
-      ctaText: 'Inspeksi Dataset di Base', action: 'base-ecommerce',
-      highlights: [
-        { title: 'Penyaringan Multi-Kondisi Cepat', desc: 'Filter, urutkan, dan kelompokkan ribuan record berdasarkan status, merek, atau kolaborator tanpa jeda.' },
-        { title: 'Agregasi Otomatis', desc: 'Hitung total anggaran (Sum), rata-rata (Average), dan distribusi kategori secara real-time.' },
-        { title: 'Arsitektur Multi-Tabel', desc: 'Pisahkan data per bulan atau per divisi sambil tetap terhubung dalam satu Base.' }
-      ]
-    },
-    'product': {
-      cat: 'SOLUTIONS', eyebrow: 'Solutions · Product',
-      title: 'Akselerasi Roadmap Produk dari Ide hingga Peluncuran Kuartalan.',
-      lead: 'Selaraskan tim riset, desain, dan pengembangan dalam satu peta jalan terhubung. Pantau progres fitur, prioritas rilis, dan anggaran dalam satu tampilan.',
-      ctaText: 'Buka Q4 Product Launch & Ops', action: 'base-q4',
-      highlights: [
-        { title: 'Pelacakan Milestone Q4', desc: 'Pantau setiap deliverable mulai dari Kickoff & Scope Alignment hingga peluncuran penuh.' },
-        { title: 'Prioritas & Penanggung Jawab', desc: 'Tetapkan pemilik tugas dengan avatar kolaborator dan pantau beban kerja tiap anggota.' },
-        { title: 'Visibilitas Anggaran', desc: 'Kontrol alokasi biaya setiap inisiatif produk secara transparan.' }
-      ]
-    },
-    'marketing': {
-      cat: 'SOLUTIONS', eyebrow: 'Solutions · Marketing',
-      title: 'Kelola Kalender Kampanye Multi-Brand Tanpa Drama Revisi.',
-      lead: 'Pantau produksi poster, banner promosi 12.12, nomor tiket marcom, dan status persetujuan desain dalam satu alur kerja terpusat dari Januari hingga Desember.',
-      ctaText: 'Buka ECOMMERCE-TEMPUR-DAP FAIR 2026', action: 'base-ecommerce',
-      highlights: [
-        { title: 'Tab Kampanye Bulanan', desc: 'Navigasi cepat antar-bulan (January hingga December) lengkap dengan duplikasi struktur tabel.' },
-        { title: 'Pelacakan Tiket & Brief', desc: 'Simpan nomor tiket MRCM, timestamp brief, dan file lampiran desain dalam satu baris.' },
-        { title: 'Status Produksi Jelas', desc: 'Label warna untuk To do, In progress, dan Upload via Ticket memudahkan koordinasi tim kreatif.' }
-      ]
-    },
-    'project-management': {
-      cat: 'SOLUTIONS', eyebrow: 'Solutions · Project Management',
-      title: 'Kendali Penuh atas Tenggat Waktu, Anggaran, dan Beban Kerja Tim.',
-      lead: 'Ubah daftar tugas menjadi papan Kanban, pantau anggaran dalam format Rupiah, dan deteksi otomatis tugas yang mendekati tenggat.',
-      ctaText: 'Masuk ke Workspace Proyek', action: 'workspace',
-      highlights: [
-        { title: 'Papan Kanban Interaktif', desc: 'Kelompokkan kartu tugas berdasarkan kolom status untuk memantau progres secara instan.' },
-        { title: 'Tampilan Kalender & Galeri', desc: 'Visualisasikan jadwal kerja bulanan dan pratinjau aset kreatif dalam satu klik.' },
-        { title: 'Analisis Lintas-Proyek', desc: 'Bandingkan performa seluruh proyek dalam satu workspace lewat Menu Analisis.' }
-      ]
-    },
-    'operations': {
-      cat: 'SOLUTIONS', eyebrow: 'Solutions · Operations',
-      title: 'Standarisasi SOP dan Otomatiskan Proses Operasional Harian.',
-      lead: 'Hubungkan data pelanggan, vendor, dan persetujuan internal menggunakan kolom relasi antar-tabel, tombol aksi WhatsApp/Gmail, dan pemindai kode batang.',
-      ctaText: 'Jelajahi Workspace Operasional', action: 'workspace',
-      highlights: [
-        { title: 'Relasi Antar-Tabel', desc: 'Tarik data dari tabel referensi tanpa mengetik ulang informasi yang sama.' },
-        { title: 'Tombol Aksi Satu Klik', desc: 'Kirim pesan WhatsApp, buka draf email Gmail, atau jalankan otomatisasi langsung dari baris tabel.' },
-        { title: 'Jejak Audit Otomatis', desc: 'Kolom Dibuat Pada dan Diubah Pada mencatat waktu perubahan secara akurat.' }
-      ]
-    },
-    'ecommerce': {
-      cat: 'SOLUTIONS', eyebrow: 'Solutions · Ecommerce',
-      title: 'Pusat Kendali Katalog Produk, Promo Fair, dan Aset Visual Ecommerce.',
-      lead: 'Kelola aset foto produk, bukti transfer, kode batang SKU, serta kalkulasi harga otomatis menggunakan kolom Formula dan Mata Uang Rupiah (Rp).',
-      ctaText: 'Buka Base Ecommerce Fair 2026', action: 'base-ecommerce',
-      highlights: [
-        { title: 'Format Rupiah Otomatis', desc: 'Ketik angka nominal dan sistem langsung memformat menjadi Rp 15.000 dengan rapi.' },
-        { title: 'Lampiran Foto & Dokumen', desc: 'Unggah pratinjau poster, foto produk, atau dokumen PDF langsung di dalam sel.' },
-        { title: 'Pemindai Barcode SKU', desc: 'Input atau pindai kode batang produk langsung ke kolom inventaris.' }
-      ]
-    },
-    'ai-plays': {
-      cat: 'RESOURCES', eyebrow: 'Resources · AI Plays',
-      title: 'Kumpulan Blueprint Alur Kerja Siap Pakai Berbasis AI.',
-      lead: 'Pilih skenario siap jalan—mulai dari pelacak kampanye kreatif, ringkasan KPI otomatis, hingga audit kualitas aset visual—dan terapkan ke workspace Anda.',
-      ctaText: 'Terapkan di Workspace', action: 'workspace',
-      highlights: [
-        { title: 'Creative Campaign Tracker', desc: 'Alur siap pakai untuk tim desain dan marcom mengelola permintaan banner dan poster.' },
-        { title: 'Executive KPI Rollup', desc: 'Ringkasan otomatis anggaran dan tingkat penyelesaian lintas-tabel.' },
-        { title: 'Smart Deadline Guard', desc: 'Deteksi dini tugas berisiko terlambat di seluruh base aktif.' }
-      ]
-    },
-    'templates': {
-      cat: 'RESOURCES', eyebrow: 'Resources · Templates',
-      title: 'Mulai Lebih Cepat dengan Ratusan Template Terstruktur.',
-      lead: 'Gunakan struktur tabel yang telah teruji untuk Manajemen Proyek, Kalender Konten, Inventaris Produk, dan Pelacak Anggaran Tim.',
-      ctaText: 'Buka Galeri Template', action: 'templates',
-      highlights: [
-        { title: 'Siap Kustomisasi 100%', desc: 'Tambah, ubah tipe, duplikasi, atau hapus kolom mana pun sesuai kebutuhan tim Anda.' },
-        { title: 'Duplikasi Struktur Tabel', desc: 'Salin skema tabel tanpa atau beserta datanya untuk periode bulan berikutnya.' },
-        { title: 'Impor CSV Instan', desc: 'Pindahkan data spreadsheet lama Anda ke dalam template dalam hitungan detik.' }
-      ]
-    },
-    'builders-breakthroughs': {
-      cat: 'RESOURCES', eyebrow: 'Resources · Builders & Breakthroughs',
-      title: 'Kisah Nyata Para Inovator yang Membangun Sistem Kerja Modern.',
-      lead: 'Pelajari bagaimana tim kreatif dan operasional menggantikan puluhan file terpisah menjadi satu aplikasi database kolaboratif.',
-      ctaText: 'Mulai Bangun Base Anda', action: 'create-base',
-      highlights: [
-        { title: 'Dari Spreadsheet Statis ke Aplikasi', desc: 'Transformasi tabel biasa menjadi pusat kendali interaktif dengan tampilan multi-view.' },
-        { title: 'Kolaborasi Lintas-Divisi', desc: 'Desainer, manajer pemasaran, dan pimpinan bekerja di atas data yang selalu sinkron.' },
-        { title: 'Keputusan Berbasis Data', desc: 'Gunakan Menu Analisis Universal untuk membaca tren dari setiap kolom.' }
-      ]
-    },
-    'customer-stories': {
-      cat: 'RESOURCES', eyebrow: 'Resources · Customer Stories',
-      title: 'Bagaimana Tim Terkemuka Menghemat 15+ Jam Kerja Setiap Minggu.',
-      lead: 'Simak bagaimana sentralisasi brief kampanye, persetujuan desain, dan pelaporan anggaran mempercepat waktu peluncuran produk.',
-      ctaText: 'Lihat Analisis Performa Data', action: 'analytics',
-      highlights: [
-        { title: 'Visibilitas 100% Real-Time', desc: 'Tidak perlu lagi rapat status berulang hanya untuk menanyakan progres desain.' },
-        { title: 'Pengurangan Kesalahan Input', desc: 'Validasi opsi Single Select, Formula otomatis, dan Relasi Tabel menjaga konsistensi data.' },
-        { title: 'Skalabilitas Multi-Brand', desc: 'Kelola berbagai merek dan lini produk dalam satu ekosistem workspace.' }
-      ]
-    },
-    'blog': {
-      cat: 'RESOURCES', eyebrow: 'Resources · Blog',
-      title: 'Wawasan Terbaru Seputar Produktivitas, Desain Sistem, dan AI.',
-      lead: 'Panduan praktis merancang arsitektur database relasional, rumus formula otomatis, dan alur kerja kreatif berkecepatan tinggi.',
-      ctaText: 'Jelajahi Fitur di Live Base', action: 'base-ecommerce',
-      highlights: [
-        { title: 'Arsitektur Tabel Bulanan', desc: 'Strategi mengelola kampanye tahunan dengan tab bulanan yang bersih dan terukur.' },
-        { title: 'Panduan Formula & Mata Uang', desc: 'Cara mengotomatiskan perhitungan pajak, diskon, dan total anggaran Rupiah.' },
-        { title: 'Analitik Lintas-Workspace', desc: 'Memanfaatkan pivot dinamis untuk membaca korelasi antar-kolom.' }
-      ]
-    },
-    'firetable-academy': {
-      cat: 'LEARN', eyebrow: 'Learn · Firetable Academy',
-      title: 'Kuasai Fondasi Database Relasional hingga Otomatiskan Alur Kerja.',
-      lead: 'Pelajari cara memanfaatkan seluruh 21 tipe kolom, filter berlapis, pengelompokan grup, dan tampilan Kanban/Kalender secara maksimal.',
-      ctaText: 'Praktikkan Langsung di Base', action: 'base-ecommerce',
-      highlights: [
-        { title: 'Modul 1: Struktur Base & Tabel', desc: 'Memahami hierarki Workspace → Base → Tabel → View → Record & Field.' },
-        { title: 'Modul 2: Formula & Relasi', desc: 'Menghubungkan antar-tabel dan menulis rumus perhitungan otomatis.' },
-        { title: 'Modul 3: Visualisasi & Analisis', desc: 'Menggunakan Kanban, Calendar, dan Menu Analisis untuk pelaporan.' }
-      ]
-    },
-    'certification': {
-      cat: 'LEARN', eyebrow: 'Learn · Certification',
-      title: 'Validasi Keahlian Anda sebagai Certified App Builder.',
-      lead: 'Tunjukkan kemampuan Anda dalam merancang skema data yang rapi, mengelola izin akses tabel, dan membangun sistem kerja tim.',
-      ctaText: 'Buka Workspace Latihan', action: 'workspace',
-      highlights: [
-        { title: 'Arsitektur Data Profesional', desc: 'Standar penamaan field, pemilihan tipe data tepat guna, dan normalisasi tabel.' },
-        { title: 'Tata Kelola & Keamanan', desc: 'Pengaturan izin edit tabel dan perlindungan struktur kolom penting.' },
-        { title: 'Pelaporan Eksekutif', desc: 'Menyusun ringkasan indikator kinerja utama dari dataset operasional.' }
-      ]
-    },
-    'help-center': {
-      cat: 'LEARN', eyebrow: 'Learn · Help Center',
-      title: 'Pusat Bantuan, Panduan Fitur, dan Solusi Cepat.',
-      lead: 'Temukan langkah-langkah penggunaan fitur impor CSV, duplikasi tabel, pengubahan tema Gelap/Terang, hingga ekspor analisis data.',
-      ctaText: 'Kembali ke Editor Base', action: 'base-ecommerce',
-      highlights: [
-        { title: 'Mengedit & Menghapus Kolom', desc: 'Klik ikon pensil (✎) atau hapus (✕) pada header kolom untuk mengubah tipe field atau menghapusnya.' },
-        { title: 'Duplikasi Tabel dengan Opsi Record', desc: 'Klik dropdown tab tabel → Duplicate table dan atur toggle Duplicate records sesuai kebutuhan.' },
-        { title: 'Pencarian Cepat (⌘K)', desc: 'Temukan workspace, base, atau record tertentu dalam sekejap dari bilah pencarian atas.' }
-      ]
-    },
-    'api-docs': {
-      cat: 'LEARN', eyebrow: 'Learn · API Docs',
-      title: 'Dokumentasi REST API & Webhook untuk Integrasi Tanpa Batas.',
-      lead: 'Hubungkan base Anda dengan aplikasi eksternal, layanan notifikasi WhatsApp, maupun sistem ERP internal melalui endpoint terstruktur.',
-      ctaText: 'Inspeksi Skema Tabel', action: 'base-ecommerce',
-      highlights: [
-        { title: 'Endpoint Berbasis Base & Table ID', desc: 'Setiap base dan tabel memiliki identitas unik untuk operasi CRUD record.' },
-        { title: 'Tipe Data JSON Terstandar', desc: 'Respons terstruktur untuk teks, angka, mata uang, lampiran, dan tautan record.' },
-        { title: 'Pemicu Tombol & Webhook', desc: 'Jalankan aksi eksternal langsung saat tombol di dalam baris tabel diklik.' }
-      ]
-    },
-    'community': {
-      cat: 'LEARN', eyebrow: 'Learn · Community',
-      title: 'Bergabung dengan Ribuan Kreator, Desainer, dan Pembangun Sistem.',
-      lead: 'Bertukar inspirasi alur kerja, bagikan struktur base terbaik, dan temukan solusi kreatif dari komunitas pengguna global.',
-      ctaText: 'Masuk ke Workspace Anda', action: 'workspace',
-      highlights: [
-        { title: 'Showcase Alur Kerja', desc: 'Lihat bagaimana studio kreatif dan tim ecommerce menyusun base mereka.' },
-        { title: 'Diskusi Formula & Otomatisasi', desc: 'Dapatkan contoh rumus siap salin untuk berbagai kebutuhan bisnis.' },
-        { title: 'Saran Fitur Produk', desc: 'Ikut membentuk perkembangan fitur kolaborasi masa depan.' }
-      ]
-    },
-    'about': {
-      cat: 'COMPANY', eyebrow: 'Company · About',
-      title: 'Mendemokratisasi Pembuatan Perangkat Lunak untuk Semua Tim.',
-      lead: 'Kami membangun platform kolaborasi fleksibel yang memadukan kekuatan database relasional dengan antarmuka visual yang intuitif bagi siapa saja.',
-      ctaText: 'Mulai Gunakan Sekarang', action: 'workspace',
-      highlights: [
-        { title: 'Fleksibilitas Tanpa Kompromi', desc: 'Satu platform yang beradaptasi dengan alur kerja unik setiap tim.' },
-        { title: 'Desain Berfokus pada Kecepatan', desc: 'Antarmuka bersih dengan mode Gelap & Terang untuk kenyamanan kerja sepanjang hari.' },
-        { title: 'Kecerdasan Buatan Terintegrasi', desc: 'AI hadir langsung di tempat data Anda berada.' }
-      ]
-    },
-    'careers': {
-      cat: 'COMPANY', eyebrow: 'Company · Careers',
-      title: 'Bangun Masa Depan Kolaborasi Kerja Bersama Kami.',
-      lead: 'Bergabunglah dengan tim lintas disiplin yang merancang generasi berikutnya dari perangkat lunak produktivitas dan aplikasi berbasis data.',
-      ctaText: 'Lihat Demo Produk', action: 'home',
-      highlights: [
-        { title: 'Budaya Eksplorasi & Presisi', desc: 'Kami menghargai detail antarmuka, keandalan sistem, dan empati terhadap pengguna.' },
-        { title: 'Dampak Skala Global', desc: 'Karya Anda membantu ribuan tim menyelesaikan proyek penting setiap hari.' },
-        { title: 'Kolaborasi Fleksibel', desc: 'Lingkungan kerja modern yang mendukung kreativitas dan pertumbuhan karier.' }
-      ]
-    },
-    'enterprise': {
-      cat: 'COMPANY', eyebrow: 'Company · Enterprise',
-      title: 'Tata Kelola, Keamanan, dan Skala untuk Organisasi Besar.',
-      lead: 'Kelola banyak workspace, standarisasi izin tabel, dan pantau indikator performa seluruh divisi dalam satu pusat analitik terpadu.',
-      ctaText: 'Buka Analitik Lintas-Workspace', action: 'analytics',
-      highlights: [
-        { title: 'Manajemen Multi-Workspace', desc: 'Pisahkan ruang kerja antar-departemen sambil tetap memiliki visibilitas menyeluruh.' },
-        { title: 'Kontrol Izin Tingkat Tabel', desc: 'Batasi pengeditan skema maupun data sensitif sesuai peran anggota tim.' },
-        { title: 'Analitik Universal Terpusat', desc: 'Evaluasi seluruh base dan tabel dalam satu dasbor kecerdasan data.' }
-      ]
-    },
-    'pricing': {
-      cat: 'COMPANY', eyebrow: 'Company · Pricing',
-      title: 'Paket Fleksibel yang Tumbuh Bersama Skala Tim Anda.',
-      lead: 'Mulai gratis untuk mengelola proyek harian Anda, atau tingkatkan ke paket Team untuk fitur Manage fields, Date dependencies, dan Table permissions.',
-      ctaText: 'Mulai Gratis di Workspace', action: 'workspace',
-      highlights: [
-        { title: 'Free Plan — Rp 0', desc: 'Workspace tanpa batas, tampilan Grid/Kanban/Calendar/Gallery, dan editor sel lengkap.' },
-        { title: 'Team Plan — Fitur Kolaborasi Penuh', desc: 'Termasuk Manage fields, 21 tipe kolom lanjutan, dan pewarnaan baris.' },
-        { title: 'Enterprise Scale', desc: 'Kapasitas HyperDB, tata kelola terpusat, dan analitik lintas-workspace.' }
-      ]
-    },
-    'security': {
-      cat: 'COMPANY', eyebrow: 'Company · Security',
-      title: 'Perlindungan Data Tingkat Perusahaan di Setiap Lapisan.',
-      lead: 'Keamanan dan keutuhan data operasional Anda adalah prioritas utama kami—mulai dari kontrol sesi login/logout hingga penyimpanan lokal yang terisolasi.',
-      ctaText: 'Buka Pengaturan Workspace', action: 'workspace',
-      highlights: [
-        { title: 'Kontrol Sesi & Autentikasi', desc: 'Fitur Login dan Logout instan menjaga akses workspace tetap aman di perangkat bersama.' },
-        { title: 'Perlindungan Penghapusan Data', desc: 'Konfirmasi eksplisit dan riwayat Undo mencegah kehilangan kolom atau tabel secara tidak sengaja.' },
-        { title: 'Privasi Data Terjaga', desc: 'Data tabel dan lampiran Anda hanya dapat diakses oleh anggota workspace yang berwenang.' }
-      ]
-    }
-  };
+  const ID_NATIONAL_HOLIDAYS = new Set([
+    // 2025
+    '2025-01-01', '2025-01-27', '2025-01-29', '2025-03-29', '2025-03-31', '2025-04-01',
+    '2025-04-18', '2025-05-01', '2025-05-12', '2025-05-29', '2025-06-01', '2025-06-06',
+    '2025-06-27', '2025-08-17', '2025-09-05', '2025-12-25',
+    // 2026
+    '2026-01-01', '2026-01-16', '2026-02-17', '2026-03-19', '2026-03-20', '2026-03-21',
+    '2026-04-03', '2026-05-01', '2026-05-14', '2026-05-27', '2026-05-31', '2026-06-01',
+    '2026-06-16', '2026-08-17', '2026-08-25', '2026-12-25',
+    // 2027
+    '2027-01-01', '2027-01-05', '2027-02-06', '2027-03-09', '2027-03-10', '2027-03-26',
+    '2027-05-01', '2027-05-06', '2027-05-17', '2027-05-20', '2027-06-01', '2027-06-06',
+    '2027-08-14', '2027-08-17', '2027-12-25'
+  ]);
 
-  // =======================================================================
-  // 2. COMPLETE 21 FIELD TYPES CATALOG
-  // =======================================================================
   const FIELD_TYPES = [
     { value: 'text', label: 'Single line text', group: 'Teks & Pilihan' },
     { value: 'longtext', label: 'Long text', group: 'Teks & Pilihan' },
@@ -1322,6 +1056,7 @@
   let heroInterval = null;
   let activeBarcodeStream = null;
   let showHiddenTables = false;
+  let resizingCol = null;
 
   function saveState() {
     try { localStorage.setItem('firetable_pro_state_v2', JSON.stringify(state)); } catch {}
@@ -1839,16 +1574,15 @@ function openCreateBaseModal(prefillName = '', prefillColor = 'bg-[#166ee1]', pr
     </div>
   `);
 }
-
-function buildMarcomTrackerTable(tableId) {
+  function buildMarcomTrackerTable(tableId) {
     return {
       id: tableId,
       name: 'Ticket Tracker 2026',
       hidden: false,
       fields: [
-        { id: 'f_campaign', name: 'Campaign Name', type: 'text' },
+        { id: 'f_campaign', name: 'Campaign Name', type: 'text', width: 230 },
         {
-          id: 'f_brand', name: 'Brand', type: 'select', options: [
+          id: 'f_brand', name: 'Brand', type: 'select', width: 135, options: [
             { label: 'Florence', bg: 'bg-orange-500 text-white' },
             { label: 'DAP', bg: 'bg-pink-200 text-pink-900' },
             { label: 'DAP FAIR', bg: 'bg-emerald-600 text-white' },
@@ -1857,9 +1591,9 @@ function buildMarcomTrackerTable(tableId) {
             { label: 'Tempur', bg: 'bg-indigo-600 text-white' }
           ]
         },
-        { id: 'f_brief', name: 'Brief', type: 'longtext' },
+        { id: 'f_brief', name: 'Brief', type: 'longtext', width: 210 },
         {
-          id: 'f_marcom', name: 'Marcom', type: 'select', options: [
+          id: 'f_marcom', name: 'Marcom', type: 'select', width: 120, options: [
             { label: 'Dwi', bg: 'bg-blue-600 text-white' },
             { label: 'Nadila', bg: 'bg-emerald-600 text-white' },
             { label: 'Galih', bg: 'bg-green-600 text-white' },
@@ -1867,25 +1601,26 @@ function buildMarcomTrackerTable(tableId) {
           ]
         },
         {
-          id: 'f_status', name: 'Status', type: 'select', options: [
+          id: 'f_status', name: 'Status', type: 'select', width: 130, options: [
             { label: 'FA', bg: 'bg-green-600 text-white' },
             { label: 'On Progress', bg: 'bg-orange-500 text-white' },
             { label: 'To do', bg: 'bg-slate-200 text-slate-800' },
             { label: 'Revision', bg: 'bg-rose-600 text-white' }
           ]
         },
-        { id: 'f_ticket_no', name: 'Ticket Number', type: 'text' },
-        { id: 'f_turunan', name: 'Turunan', type: 'number' },
-        { id: 'f_accepted', name: 'Ticket Accepted', type: 'date' },
-        { id: 'f_schedule', name: 'Schedule Date', type: 'date', showCalendarIcon: true },
-        { id: 'f_fa_date', name: 'Ticket FA', type: 'date' },
-        { id: 'f_comment', name: 'Comment', type: 'longtext' },
+        { id: 'f_ticket_no', name: 'Ticket Number', type: 'text', width: 145 },
+        { id: 'f_turunan', name: 'Turunan', type: 'number', width: 95 },
+        { id: 'f_accepted', name: 'Ticket Accepted', type: 'date', width: 140 },
+        { id: 'f_schedule', name: 'Schedule Date', type: 'date', width: 140, showCalendarIcon: true },
+        { id: 'f_fa_date', name: 'Ticket FA', type: 'date', width: 140 },
+        { id: 'f_comment', name: 'Comment', type: 'longtext', width: 190 },
         {
           id: 'f_duration',
           name: 'Work Duration',
           type: 'formula',
+          width: 145,
           formula: 'IF(OR({Ticket Accepted}="",{Ticket FA}=""),"",NETWORKDAYS({Ticket Accepted},{Ticket FA}))',
-          excelHint: '=IF(OR(H2="",I2=""),"",NETWORKDAYS(H2,I2))'
+          excelHint: 'Selisih Ticket FA - Ticket Accepted (Tanpa Sabtu, Minggu & Libur Nasional RI)'
         }
       ],
       records: [
@@ -2251,16 +1986,33 @@ function buildMarcomTrackerTable(tableId) {
       const dt = new Date(str);
       return Number.isNaN(dt.getTime()) ? null : new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
     };
+    const toIso = (dt) => {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    };
+    const isWorkingDay = (dt) => {
+      const day = dt.getDay();
+      if (day === 0 || day === 6) return false; // Sabtu & Minggu tidak dihitung
+      if (ID_NATIONAL_HOLIDAYS.has(toIso(dt))) return false; // Hari Libur Nasional Indonesia tidak dihitung
+      return true;
+    };
+
     const start = parseDate(startVal);
     const end = parseDate(endVal);
     if (!start || !end) return '';
-    const step = start <= end ? 1 : -1;
+
+    // Selisih hari kerja dari Ticket Accepted menuju Ticket FA (tidak termasuk Sabtu, Minggu, & Libur Nasional RI)
+    if (start.getTime() === end.getTime()) return 0;
+    const step = start < end ? 1 : -1;
     let count = 0;
     const cur = new Date(start.getTime());
-    while ((step === 1 && cur <= end) || (step === -1 && cur >= end)) {
-      const day = cur.getDay();
-      if (day !== 0 && day !== 6) count += step;
+    while (cur.getTime() !== end.getTime()) {
       cur.setDate(cur.getDate() + step);
+      if (isWorkingDay(cur)) {
+        count += step;
+      }
     }
     return count;
   }
@@ -2272,17 +2024,23 @@ function buildMarcomTrackerTable(tableId) {
 
       const hasCurrencyField = /\{[^}]*(anggaran|budget|harga|price|total)[^}]*\}/i.test(formula);
 
+      // Ubah operator perbandingan gaya Excel (=, <>) di luar string menjadi JS (===, !==)
+      formula = formula
+        .replace(/"([^"]*)"/g, (_, s) => `'${s}'`)
+        .replace(/<>/g, '!==')
+        .replace(/(?<![<>!=])=(?!=)/g, '===');
+
       formula = formula.replace(/\{([^}]+)\}/g, (_, token) => {
         const clean = token.trim();
         if (Object.prototype.hasOwnProperty.call(rec, clean)) {
           const v = rec[clean];
-          return typeof v === 'number' ? v : `"${String(v ?? '').replace(/"/g, '')}"`;
+          return typeof v === 'number' ? v : JSON.stringify(String(v ?? ''));
         }
         const field = table.fields.find(f => f.name.toLowerCase() === clean.toLowerCase() || f.id === clean);
         if (field) {
           const v = rec[field.id];
           if (['currency', 'number', 'percent', 'rating'].includes(field.type)) return Number(v) || 0;
-          return `"${String(v ?? '').replace(/"/g, '')}"`;
+          return JSON.stringify(String(v ?? ''));
         }
         return 0;
       });
@@ -2302,7 +2060,7 @@ function buildMarcomTrackerTable(tableId) {
       }
       return String(res);
     } catch {
-      return 'Formula Error';
+      return '';
     }
   }
 
@@ -2457,10 +2215,11 @@ function buildMarcomTrackerTable(tableId) {
     // GRID VIEW (DEFAULT)
     const borderCls = state.darkMode ? 'border-[#2b2d30]' : 'border-slate-200';
     const headBg = state.darkMode ? 'bg-[#1f2124]' : 'bg-slate-50';
+    const getColWidth = (f) => Math.max(72, Number(f.width) || 175);
 
     const renderRowsHtml = (rowList) => rowList.map((rec, idx) => {
       const tint = state.rowColorMode
-        ? (rec.f_status === 'Done' ? 'bg-emerald-500/10' : (rec.f_status === 'In progress' ? 'bg-amber-500/10' : ''))
+        ? (rec.f_status === 'Done' || rec.f_status === 'FA' ? 'bg-emerald-500/10' : (rec.f_status === 'In progress' || rec.f_status === 'On Progress' ? 'bg-amber-500/10' : ''))
         : '';
       return `
         <tr class="group ${tint} ${state.darkMode ? 'hover:bg-white/[0.03]' : 'hover:bg-blue-50/40'}">
@@ -2468,7 +2227,10 @@ function buildMarcomTrackerTable(tableId) {
             <span class="group-hover:hidden">${idx + 1}</span>
             <button type="button" data-action="delete-record" data-rec-id="${rec.id}" class="hidden group-hover:inline text-rose-500 font-bold cursor-pointer" title="Hapus baris">✕</button>
           </td>
-          ${table.fields.map(f => `<td class="border-b border-r ${borderCls} px-2.5 py-1.5 align-middle">${renderEditableCell(rec, f)}</td>`).join('')}
+          ${table.fields.map(f => {
+            const w = getColWidth(f);
+            return `<td data-col-cell="${f.id}" style="width:${w}px;min-width:${w}px;max-width:${w}px;" class="border-b border-r ${borderCls} px-2.5 py-1.5 align-middle overflow-hidden">${renderEditableCell(rec, f)}</td>`;
+          }).join('')}
           <td class="border-b ${borderCls} px-3 py-1.5 opacity-40"></td>
         </tr>
       `;
@@ -2495,17 +2257,19 @@ function buildMarcomTrackerTable(tableId) {
     }
 
     canvas.innerHTML = `
-      <table class="min-w-full border-collapse text-xs">
+      <table style="table-layout: fixed;" class="w-max border-collapse text-xs">
         <thead class="sticky top-0 z-10 ${headBg}">
           <tr>
-            <th class="w-10 border-b border-r ${borderCls} py-2 text-center font-mono opacity-60">#</th>
-            ${table.fields.map(f => `
-              <th class="min-w-[190px] border-b border-r ${borderCls} px-3 py-2 text-left font-semibold">
-                <div class="flex items-center justify-between gap-1.5">
+            <th style="width:42px;min-width:42px;max-width:42px;" class="border-b border-r ${borderCls} py-2 text-center font-mono opacity-60">#</th>
+            ${table.fields.map(f => {
+              const w = getColWidth(f);
+              return `
+              <th data-col-head="${f.id}" style="width:${w}px;min-width:${w}px;max-width:${w}px;" class="relative border-b border-r ${borderCls} px-2.5 py-2 text-left font-semibold select-none">
+                <div class="flex items-center justify-between gap-1 pr-2">
                   <button type="button" data-action="open-edit-field" data-field-id="${f.id}" class="flex items-center gap-1.5 min-w-0 text-left hover:text-[#166ee1] transition cursor-pointer" title="${esc(f.excelHint || 'Edit kolom & tipe field')}">
                     ${f.showCalendarIcon
                       ? `<svg class="w-3.5 h-3.5 text-[#166ee1] shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>`
-                      : `<span class="px-1.5 py-0.5 rounded bg-current/10 text-[9px] font-mono opacity-75 shrink-0">${esc(f.type.toUpperCase())}</span>`}
+                      : `<span class="px-1 py-0.5 rounded bg-current/10 text-[9px] font-mono opacity-75 shrink-0">${esc(f.type.toUpperCase())}</span>`}
                     <span class="truncate">${esc(f.name)}</span>
                   </button>
                   <div class="flex items-center gap-1 shrink-0">
@@ -2513,9 +2277,12 @@ function buildMarcomTrackerTable(tableId) {
                     <button type="button" data-action="delete-field" data-field-id="${f.id}" class="opacity-50 hover:opacity-100 hover:text-rose-500 cursor-pointer" title="Hapus kolom">✕</button>
                   </div>
                 </div>
+                <!-- Garis Geser Lebar Kolom (Drag to Resize Column Width) -->
+                <div data-resize-field="${f.id}" title="Geser ke kiri/kanan untuk mempersempit atau memperlebar kolom" class="col-resize-handle absolute top-0 right-0 w-2 h-full cursor-col-resize hover:bg-[#166ee1]/60 active:bg-[#166ee1] z-20"></div>
               </th>
-            `).join('')}
-            <th class="w-28 border-b ${borderCls} px-3 py-2 text-left">
+            `;
+            }).join('')}
+            <th style="width:110px;min-width:110px;" class="border-b ${borderCls} px-3 py-2 text-left">
               <button type="button" data-action="open-add-field" class="text-[#166ee1] font-bold hover:underline cursor-pointer">+ Field</button>
             </th>
           </tr>
@@ -2610,9 +2377,10 @@ function buildMarcomTrackerTable(tableId) {
     if (field.type === 'formula') {
       const computed = evaluateFormula(field.formula, rec, getActiveTable());
       const hint = field.excelHint || field.formula || '';
-      return `<div class="flex items-center justify-between gap-1.5" title="${esc(hint)}">
-        <span class="font-mono font-semibold text-emerald-500">${esc(computed)}</span>
-        ${computed !== '' && field.excelHint ? `<span class="text-[10px] opacity-50 font-mono">hari kerja</span>` : ''}
+      const isDuration = field.id === 'f_duration' || /work\s*duration|networkdays/i.test(field.name + ' ' + (field.formula || ''));
+      return `<div class="flex items-center justify-between gap-1.5 truncate" title="${esc(hint)}">
+        <span class="font-mono font-bold text-emerald-500">${esc(computed)}</span>
+        ${computed !== '' && isDuration ? `<span class="text-[10px] opacity-60 font-mono truncate">hari kerja</span>` : ''}
       </div>`;
     }
 
@@ -3646,6 +3414,53 @@ function buildMarcomTrackerTable(tableId) {
   document.addEventListener('input', (e) => {
     if (e.target.id === 'home-search-input') renderHomeDashboard();
     if (e.target.id === 'base-search-input') renderBaseView();
+  });
+
+  // Column Resize Drag-and-Drop (Mouse & Touch)
+  document.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('.col-resize-handle');
+    if (!handle) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const fieldId = handle.dataset.resizeField;
+    const tbl = getActiveTable();
+    const field = tbl?.fields.find(f => f.id === fieldId);
+    if (!field) return;
+
+    const headEl = document.querySelector(`[data-col-head="${fieldId}"]`);
+    const startWidth = headEl ? headEl.offsetWidth : (Number(field.width) || 175);
+    resizingCol = { fieldId, startX: e.clientX, startWidth };
+    document.body.style.cursor = 'col-resize';
+  });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!resizingCol) return;
+    const delta = e.clientX - resizingCol.startX;
+    const nextWidth = Math.max(72, Math.min(640, resizingCol.startWidth + delta));
+    const headEl = document.querySelector(`[data-col-head="${resizingCol.fieldId}"]`);
+    if (headEl) {
+      headEl.style.width = nextWidth + 'px';
+      headEl.style.minWidth = nextWidth + 'px';
+      headEl.style.maxWidth = nextWidth + 'px';
+    }
+    document.querySelectorAll(`[data-col-cell="${resizingCol.fieldId}"]`).forEach(td => {
+      td.style.width = nextWidth + 'px';
+      td.style.minWidth = nextWidth + 'px';
+      td.style.maxWidth = nextWidth + 'px';
+    });
+    resizingCol.currentWidth = nextWidth;
+  });
+
+  document.addEventListener('pointerup', () => {
+    if (!resizingCol) return;
+    const tbl = getActiveTable();
+    const field = tbl?.fields.find(f => f.id === resizingCol.fieldId);
+    if (field && resizingCol.currentWidth) {
+      field.width = resizingCol.currentWidth;
+      saveState();
+    }
+    resizingCol = null;
+    document.body.style.cursor = '';
   });
 
   // Keyboard Shortcut (Cmd/Ctrl + K)
