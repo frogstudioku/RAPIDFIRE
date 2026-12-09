@@ -1,10 +1,8 @@
 /* Fungsi bantu: undo, escape HTML, format Rupiah, dan lainnya. */
 'use strict';
 
-  function pushUndo() {
-    undoHistory.push(JSON.stringify(state.bases));
-    if (undoHistory.length > 25) undoHistory.shift();
-  }
+  // Riwayat Undo/Redo dicatat otomatis oleh saveState() (lihat editing.js); fungsi ini dipertahankan agar kode lama tetap berjalan.
+  function pushUndo() {}
 
   function esc(str) {
     return String(str ?? '')

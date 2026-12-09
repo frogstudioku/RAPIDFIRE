@@ -55,6 +55,7 @@
   }
 
   function saveState() {
+    historyRecord();
     try { localStorage.setItem('firetable_pro_state_v5_' + (firebaseAuth?.currentUser?.uid || 'guest'), JSON.stringify(state)); } catch (error) {
       console.warn("Local cache could not be saved:", error);
     }
@@ -90,6 +91,7 @@
       };
       try { localStorage.setItem("firetable_pro_state_v5_" + user.uid, JSON.stringify(state)); } catch {}
       rebuildShadow();
+      historyReset();
     } catch (error) {
       console.error("Firestore load failed:", error);
       showToast("Tidak dapat memuat data cloud: " + (error.message || "periksa Firestore Rules"));

@@ -721,6 +721,8 @@
       saveState();
       syncBaseToGoogleDrive(base.id, `Tambah baris baru di "${tbl.name}"`);
       renderBaseEditor();
+      const rows = document.querySelectorAll('#base-data-canvas tbody tr[data-rec-row]');
+      rows[rows.length - 1]?.scrollIntoView({ block: 'nearest' });
       showToast('Baris baru ditambahkan');
       return;
     }
@@ -888,14 +890,9 @@
       return;
     }
 
-    if (action === 'undo') {
-      if (!undoHistory.length) return showToast('Tidak ada perubahan untuk di-undo');
-      state.bases = JSON.parse(undoHistory.pop());
-      saveState();
-      renderBaseEditor();
-      showToast('Perubahan terakhir berhasil di-undo');
-      return;
-    }
+    if (action === 'undo') return historyStep('undo');
+    if (action === 'redo') return historyStep('redo');
+    if (action === 'manual-save') return manualSave();
 
     // Omni Drawer
     if (action === 'toggle-omni-drawer') {
@@ -1048,6 +1045,24 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    const mod = e.metaKey || e.ctrlKey;
+    const key = String(e.key || '').toLowerCase();
+    if (mod && key === 's') {
+      e.preventDefault();                              // cegah dialog "Simpan halaman" bawaan browser
+      manualSave();
+      return;
+    }
+    if (mod && (key === 'z' || key === 'y')) {
+      const el = document.activeElement;
+      const typing = el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
+      const baseOpen = !document.getElementById('screen-base')?.classList.contains('hidden')
+        && document.getElementById('modal-backdrop')?.classList.contains('hidden');
+      if (!typing && baseOpen) {                       // saat mengetik, biarkan undo bawaan kolom teks
+        e.preventDefault();
+        historyStep(key === 'y' || e.shiftKey ? 'redo' : 'undo');
+        return;
+      }
+    }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (!document.getElementById('screen-home').classList.contains('hidden')) {

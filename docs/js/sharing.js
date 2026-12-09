@@ -331,6 +331,7 @@
       state.bases.push(nb);
     }
     SHARED.shadow.bases[id] = { json: JSON.stringify(cloudBase(nb)), wsId };
+    historyAdopt(nb);
     return true;
   }
 
@@ -520,6 +521,7 @@
       cloudLoadInProgress = true;
       try { await loadSharedData(user, state); } finally { cloudLoadInProgress = false; }
       rebuildShadow();
+      historyReset();
       startSharedListeners();
       closeModal();
       renderHomeDashboard();

@@ -160,7 +160,7 @@
     const renderRowsHtml = (rowsArr) => rowsArr.map((rec, idx) => {
       const commentCount = (rec._comments || []).length;
       return `
-        <tr class="border-b ${borderCls} ${rowHoverCls} ${getStatusRowTint(rec)} group">
+        <tr data-rec-row="${esc(rec.id)}" class="border-b ${borderCls} ${rowHoverCls} ${getStatusRowTint(rec)} group">
           <td class="w-14 px-2 py-2 text-center text-[11px] opacity-60 border-r ${borderCls} font-mono">
             <div class="flex items-center justify-center gap-1">
               <span>${idx + 1}</span>
@@ -215,6 +215,14 @@
       bodyHtml = renderRowsHtml(records);
     }
 
+    const addRowHtml = canEdit ? `
+      <tr data-action="add-record" title="Tambah baris baru" class="border-b ${borderCls} ${rowHoverCls} cursor-pointer group/add">
+        <td class="w-14 px-2 py-1.5 text-center border-r ${borderCls}">
+          <button type="button" data-action="add-record" aria-label="Tambah baris baru" class="w-6 h-6 rounded inline-flex items-center justify-center text-[#166ee1] font-bold text-base hover:bg-[#166ee1]/15 cursor-pointer">+</button>
+        </td>
+        <td colspan="${table.fields.length + 1}" class="px-2.5 py-1.5 text-[11px] opacity-0 group-hover/add:opacity-60 transition">Tambah baris</td>
+      </tr>` : '';
+
     canvas.innerHTML = `
       <div class="min-w-max">
         <table class="border-collapse text-left w-full">
@@ -245,6 +253,7 @@
           </thead>
           <tbody>
             ${bodyHtml || `<tr><td colspan="${table.fields.length + 2}" class="p-8 text-center text-xs opacity-60">Belum ada baris data yang cocok.</td></tr>`}
+            ${addRowHtml}
           </tbody>
         </table>
       </div>
