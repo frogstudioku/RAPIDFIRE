@@ -2,13 +2,128 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Setiap pengguna hanya boleh mengakses datanya sendiri.
+    // ---------- Fungsi bantu ----------
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function memberPath(wsId, email) {
+      return /databases/$(database)/documents/memberships/$(wsId + '__' + email);
+    }
+    function isActiveMember(wsId) {
+      return verified()
+        && exists(memberPath(wsId, myEmail()))
+        && get(memberPath(wsId, myEmail())).data.status == 'active';
+    }
+    function myRole(wsId) {
+      return get(memberPath(wsId, myEmail())).data.role;
+    }
+    function isCreator(wsId) {
+      return isActiveMember(wsId) && myRole(wsId) == 'Creator';
+    }
+    function canEdit(wsId) {
+      return isActiveMember(wsId) && myRole(wsId) in ['Creator', 'Editor'];
+    }
+    function validRole(r) {
+      return r in ['Creator', 'Editor', 'Commenter', 'Read only'];
+    }
+    function wsOwnerEmail(wsId) {
+      return get(/databases/$(database)/documents/workspaces/$(wsId)).data.ownerEmail;
+    }
+
+    // ---------- Pengaturan pribadi (tampilan, filter) ----------
     match /users/{userId}/appData/{document=**} {
       allow read, write: if request.auth != null
                          && request.auth.uid == userId;
     }
 
-    // Semua path lain ditolak.
+    // ---------- Workspace bersama ----------
+    match /workspaces/{wsId} {
+      // Hanya anggota aktif yang dapat membaca.
+      allow get: if isActiveMember(wsId);
+
+      // Siapa pun yang terverifikasi dapat membuat workspace miliknya sendiri.
+      allow create: if verified()
+                    && !wsId.matches('.*__.*')
+                    && request.resource.data.ownerUid == request.auth.uid
+                    && request.resource.data.ownerEmail == myEmail();
+
+      // Hanya Creator yang boleh mengubah nama/daftar anggota; pemilik tidak boleh diganti.
+      allow update: if isCreator(wsId)
+                    && request.resource.data.ownerUid == resource.data.ownerUid
+                    && request.resource.data.ownerEmail == resource.data.ownerEmail;
+
+      allow delete: if verified() && resource.data.ownerUid == request.auth.uid;
+
+      // Satu dokumen per base.
+      match /bases/{baseId} {
+        allow read: if isActiveMember(wsId);
+        allow create: if isCreator(wsId);
+        allow update: if canEdit(wsId);
+        allow delete: if isCreator(wsId);
+      }
+    }
+
+    // ---------- Keanggotaan dan undangan ----------
+    // ID dokumen: {wsId}__{email}
+    match /memberships/{id} {
+      function wsOfId() { return id.split('__')[0]; }
+      function emailOfId() { return id.split('__')[1]; }
+
+      function validNewDoc() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['wsId', 'wsName', 'email', 'role', 'status', 'uid', 'invitedBy', 'invitedAt', 'acceptedAt'])
+          && d.wsId is string && d.email is string
+          && !d.wsId.matches('.*__.*')
+          && id == d.wsId + '__' + d.email
+          && d.email == d.email.lower()
+          && validRole(d.role);
+      }
+
+      // Membaca satu dokumen: pemilik email itu atau Creator workspace tersebut.
+      allow get: if verified()
+                 && (emailOfId() == myEmail() || isCreator(wsOfId()));
+
+      // Mencari undangan milik sendiri (where email == email saya).
+      allow list: if verified() && resource.data.email == myEmail();
+
+      allow create: if verified() && validNewDoc() && (
+        // Keanggotaan pemilik, dibuat bersamaan dengan workspace-nya.
+        ( request.resource.data.email == myEmail()
+          && request.resource.data.role == 'Creator'
+          && request.resource.data.status == 'active'
+          && getAfter(/databases/$(database)/documents/workspaces/$(request.resource.data.wsId)).data.ownerUid == request.auth.uid )
+        ||
+        // Undangan dari Creator.
+        ( request.resource.data.status == 'pending'
+          && request.resource.data.invitedBy == myEmail()
+          && isCreator(request.resource.data.wsId) )
+      );
+
+      allow update: if verified() && (
+        // Penerima menerima undangannya sendiri.
+        ( resource.data.email == myEmail()
+          && resource.data.status == 'pending'
+          && request.resource.data.status == 'active'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'uid', 'acceptedAt'])
+          && request.resource.data.uid == request.auth.uid )
+        ||
+        // Creator mengubah role anggota (bukan pemilik).
+        ( isCreator(resource.data.wsId)
+          && wsOwnerEmail(resource.data.wsId) != resource.data.email
+          && validRole(request.resource.data.role)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'wsName', 'invitedBy', 'invitedAt']) )
+      );
+
+      // Menolak/keluar (penerima sendiri) atau mencabut akses (Creator); pemilik tidak bisa dihapus.
+      allow delete: if verified()
+                    && wsOwnerEmail(wsOfId()) != emailOfId()
+                    && (emailOfId() == myEmail() || isCreator(wsOfId()));
+    }
+
+    // ---------- Semua path lain ditolak ----------
     match /{document=**} {
       allow read, write: if false;
     }

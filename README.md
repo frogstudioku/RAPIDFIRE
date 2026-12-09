@@ -13,3 +13,44 @@ Deploy: `npm i -g firebase-tools && firebase login && firebase deploy --only hos
 Catatan: semua file JS berbagi satu lingkup global (bukan ES modules). Fungsi dan variabel
 di satu file bisa dipakai file lain selama file itu dimuat lebih dulu atau dipanggil saat runtime.
 Jangan mengubah urutan tag `<script>` tanpa menguji ulang.
+
+## Workspace bersama (Tahap 1)
+- Data workspace dan base disimpan di koleksi bersama Firestore (`workspaces`, `memberships`), kode ada di `js/sharing.js`.
+- Setelah undangan tersimpan, aplikasi menyiapkan pesan email (Gmail / aplikasi email / salin) yang dikirim dari email Anda sendiri. Penerima melihat undangan saat login dengan email yang sama (harus terverifikasi).
+- Terapkan `firestore.rules` sebelum dipakai: salin ke Console → Firestore → Rules → Publish, atau `firebase deploy --only firestore:rules`.
+- Keterbatasan: Commenter belum bisa menulis komentar ke cloud; dua orang yang mengedit base yang sama bersamaan akan memicu pemuatan ulang untuk salah satunya.
+
+## Email undangan otomatis (opsional, EmailJS)
+Tanpa pengaturan ini, aplikasi tetap menyiapkan pesan untuk dikirim manual (Gmail/aplikasi email/salin).
+
+1. Daftar di https://www.emailjs.com (paket gratis: 200 email per bulan).
+2. Email Services → Add New Service → Gmail. **Pakai akun Gmail khusus pengirim** (misalnya firetable.undangan@gmail.com), bukan email utama. Catat **Service ID**.
+3. Email Templates → Create New Template:
+   - To Email: `{{to_email}}`
+   - From Name: `Firetable`
+   - Reply To: `{{reply_to}}`
+   - Subject: `Undangan bergabung ke workspace {{workspace_name}} di Firetable`
+   - Content:
+     ```
+     Halo,
+
+     {{inviter_name}} mengundang Anda ke workspace "{{workspace_name}}" di Firetable dengan peran {{role}}.
+
+     Cara bergabung:
+     1. Buka {{app_url}}
+     2. Masuk atau daftar memakai email ini: {{to_email}} (verifikasi email jika diminta).
+     3. Setelah masuk, klik Terima pada jendela "Undangan Workspace".
+
+     Salam,
+     Firetable
+     ```
+   Catat **Template ID**.
+4. Account → General → salin **Public Key**.
+5. Isi ketiganya di `public/js/email-config.js`, lalu unggah ulang ke GitHub.
+
+Catatan keamanan: Public Key terlihat di browser. Siapa pun yang menyalinnya dapat memicu template ini dan memakai kuota serta akun pengirim Anda. Pembatasan domain di EmailJS baru tersedia di paket berbayar. Karena itu: pakai akun pengirim khusus, pantau kuota di dashboard EmailJS, dan buat Public Key baru jika ada penyalahgunaan. Untuk produksi besar, pakai Firebase Trigger Email (paket Blaze).
+
+## Alamat per halaman
+Aplikasi memakai alamat berbasis hash (`js/routing.js`), cocok untuk GitHub Pages:
+`#/home`, `#/starred`, `#/shared`, `#/templates`, `#/analisis`, `#/workspace/ID`, `#/base/ID/TABEL`, `#/halaman/slug`.
+Back/Forward dan refresh berfungsi. Tautan base hanya terbuka bagi anggota workspace yang sudah login.
