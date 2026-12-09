@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Setiap pengguna hanya boleh mengakses datanya sendiri.
+    match /users/{userId}/appData/{document=**} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+
+    // Semua path lain ditolak.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
