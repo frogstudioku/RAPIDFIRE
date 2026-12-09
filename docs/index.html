@@ -730,8 +730,15 @@
           <svg class="w-3.5 h-3.5 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
           <span class="hidden sm:inline">Analytics</span>
         </button>
-        <button type="button" data-action="undo" class="p-1.5 rounded-lg hover:bg-black/10 cursor-pointer" title="Undo Perubahan Terakhir">
+        <button type="button" data-action="undo" class="p-1.5 rounded-lg hover:bg-black/10 cursor-pointer" title="Undo (Ctrl+Z)" aria-label="Undo">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3"/></svg>
+        </button>
+        <button type="button" data-action="redo" class="p-1.5 rounded-lg hover:bg-black/10 cursor-pointer" title="Redo (Ctrl+Y)" aria-label="Redo">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3"/></svg>
+        </button>
+        <button type="button" data-action="manual-save" class="px-2.5 py-1 rounded-lg border border-current/20 text-xs font-semibold inline-flex items-center gap-1 hover:bg-black/5 cursor-pointer" title="Simpan (Ctrl+S)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>
+          <span class="hidden sm:inline">Simpan</span>
         </button>
         <button type="button" data-action="open-workspace-invite" class="px-3 py-1 rounded-lg bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">
           Share
@@ -876,6 +883,7 @@
   <script src="js/email-config.js"></script>
   <script src="js/firebase.js"></script>
   <script src="js/sharing.js"></script>
+  <script src="js/editing.js"></script>
   <script src="js/routing.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/utils.js"></script>
