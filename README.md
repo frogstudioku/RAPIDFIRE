@@ -54,3 +54,8 @@ Catatan keamanan: Public Key terlihat di browser. Siapa pun yang menyalinnya dap
 Aplikasi memakai alamat berbasis hash (`js/routing.js`), cocok untuk GitHub Pages:
 `#/home`, `#/starred`, `#/shared`, `#/templates`, `#/analisis`, `#/workspace/ID`, `#/base/ID/TABEL`, `#/halaman/slug`.
 Back/Forward dan refresh berfungsi. Tautan base hanya terbuka bagi anggota workspace yang sudah login.
+
+## Tabel: tambah baris, simpan, undo/redo
+- Tombol **+** di kiri bawah tabel menambah baris baru.
+- **Ctrl+S** (Cmd+S di Mac) atau tombol *Simpan* menyimpan seketika ke cloud. Perubahan juga tersimpan otomatis.
+- **Ctrl+Z** = Undo, **Ctrl+Y** / **Ctrl+Shift+Z** = Redo (atau tombol di bilah atas). Riwayat per base (maks. 40 langkah), dicatat otomatis di `js/editing.js`. Perubahan dari anggota lain tidak ikut di-undo.
