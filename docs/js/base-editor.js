@@ -161,17 +161,16 @@
       const commentCount = (rec._comments || []).length;
       return `
         <tr data-rec-row="${esc(rec.id)}" class="border-b ${borderCls} ${rowHoverCls} ${getStatusRowTint(rec)} group">
-          <td class="w-14 px-2 py-2 text-center text-[11px] opacity-60 border-r ${borderCls} font-mono">
+          <td class="row-num-cell px-1.5 py-2 text-center text-[11px] border-r ${borderCls} font-mono">
             <div class="flex items-center justify-center gap-1">
-              <span>${idx + 1}</span>
+              ${canEdit ? `<span class="row-grip" aria-hidden="true">⋮⋮</span>` : ''}
+              <span class="opacity-60 min-w-[14px]">${idx + 1}</span>
               ${showCommentCol ? `
-                <button type="button" data-action="open-row-comments" data-rec-id="${rec.id}" title="Komentar baris (${commentCount})" class="px-1 rounded hover:bg-[#166ee1]/20 text-[10px] cursor-pointer ${commentCount ? 'text-[#166ee1] font-bold' : 'opacity-50 hover:opacity-100'}">
+                <button type="button" data-action="open-row-comments" data-rec-id="${rec.id}" title="Komentar baris (${commentCount})" class="px-1 rounded hover:bg-[#166ee1]/20 text-[10px] cursor-pointer ${commentCount ? 'text-[#166ee1] font-bold' : 'opacity-50'}">
                   💬${commentCount ? commentCount : ''}
                 </button>
               ` : ''}
-              ${canEdit ? `
-                <button type="button" data-action="delete-record" data-rec-id="${rec.id}" title="Hapus baris" class="opacity-0 group-hover:opacity-100 text-rose-400 hover:text-rose-500 text-xs cursor-pointer">×</button>
-              ` : ''}
+              <button type="button" data-action="open-row-menu" data-rec-id="${rec.id}" title="Opsi baris" aria-label="Opsi baris" class="row-menu-btn cursor-pointer">⋮</button>
             </div>
           </td>
           ${table.fields.map(field => {
@@ -217,7 +216,7 @@
 
     const addRowHtml = canEdit ? `
       <tr data-action="add-record" title="Tambah baris baru" class="border-b ${borderCls} ${rowHoverCls} cursor-pointer group/add">
-        <td class="w-14 px-2 py-1.5 text-center border-r ${borderCls}">
+        <td class="row-num-cell px-2 py-1.5 text-center border-r ${borderCls}">
           <button type="button" data-action="add-record" aria-label="Tambah baris baru" class="w-6 h-6 rounded inline-flex items-center justify-center text-[#166ee1] font-bold text-base hover:bg-[#166ee1]/15 cursor-pointer">+</button>
         </td>
         <td colspan="${table.fields.length + 1}" class="px-2.5 py-1.5 text-[11px] opacity-0 group-hover/add:opacity-60 transition">Tambah baris</td>
@@ -228,7 +227,7 @@
         <table class="border-collapse text-left w-full">
           <thead class="sticky top-0 z-20 ${headCls} border-b ${borderCls} text-xs font-semibold">
             <tr>
-              <th class="w-14 px-2 py-2.5 text-center border-r ${borderCls}">#</th>
+              <th class="row-num-cell px-2 py-2.5 text-center border-r ${borderCls}">#</th>
               ${table.fields.map(field => {
                 const w = field.width || 160;
                 const iconHint = field.showCalendarIcon ? '📅 ' : '';

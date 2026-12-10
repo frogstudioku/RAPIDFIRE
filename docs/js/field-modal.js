@@ -234,14 +234,19 @@
   }
 
   function openTableMenu(tableId, anchorEl) {
-    state.activeTableId = tableId;
-    saveState();
-    renderBaseEditor();
-    const menu = document.getElementById('table-context-menu');
+    // Ukur posisi tombol SEBELUM render ulang; setelah render tombol lama sudah terlepas dari halaman.
     const rect = anchorEl.getBoundingClientRect();
-    menu.style.top = `${Math.min(window.innerHeight - 260, rect.bottom + 4)}px`;
-    menu.style.left = `${Math.min(window.innerWidth - 250, Math.max(8, rect.left))}px`;
+    if (state.activeTableId !== tableId) {
+      state.activeTableId = tableId;
+      saveState();
+      renderBaseEditor();
+    }
+    const menu = document.getElementById('table-context-menu');
+    document.querySelectorAll('.dropdown-panel').forEach(p => { if (p !== menu) p.classList.add('hidden'); });
     menu.classList.remove('hidden');
+    const w = menu.offsetWidth || 240, h = menu.offsetHeight || 260;
+    menu.style.top = `${Math.max(8, Math.min(window.innerHeight - h - 8, rect.bottom + 4))}px`;
+    menu.style.left = `${Math.max(8, Math.min(window.innerWidth - w - 8, rect.left))}px`;
   }
 
   function openModal(html) {

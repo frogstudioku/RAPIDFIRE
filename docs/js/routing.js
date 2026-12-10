@@ -67,6 +67,7 @@
           openBase(base.id);
           const table = base.tables.find(t => t.id === parts[2]);
           if (table) { state.activeTableId = table.id; renderBaseEditor(); }
+          if (parts[3]) focusRecord(parts[3]);
         }
       } else if (head === 'analisis') {
         openAnalyticsScreen();

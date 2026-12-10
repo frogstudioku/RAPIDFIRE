@@ -15,23 +15,24 @@
 
   // "Row comments ({0})" -> regex dengan grup tangkap
   function i18nPattern(str) {
-    const parts = str.split(/\{(\d)\}/);               // teks, indeks, teks, indeks, ...
+    // {0} = teks apa saja, {n0} = hanya angka
+    const parts = str.split(/\{(n?\d)\}/);            // teks, penanda, teks, penanda, ...
     let src = '^'; const order = [];
     parts.forEach((p, i) => {
       if (i % 2 === 0) src += i18nEsc(p);
-      else { src += '(.+?)'; order.push(+p); }
+      else { src += p[0] === 'n' ? '(\\d[\\d.,]*)' : '(.+?)'; order.push(+p.replace('n', '')); }
     });
     return { re: new RegExp(src + '$'), order };
   }
   function i18nFill(tpl, caps, order) {
-    return tpl.replace(/\{(\d)\}/g, (m, n) => { const k = order.indexOf(+n); return k >= 0 ? caps[k] : m; });
+    return tpl.replace(/\{n?(\d)\}/g, (m, n) => { const k = order.indexOf(+n); return k >= 0 ? caps[k] : m; });
   }
 
   function addI18nPairs(pairs) {
     pairs.forEach(([en, id]) => {
       if (!en || !id || en === id) return;
       const e = i18nNorm(en), d = i18nNorm(id);
-      if (/\{\d\}/.test(e)) {
+      if (/\{n?\d\}/.test(e)) {
         I18N.pats.push({ from: i18nPattern(e), to: d, dir: 'en2id' });
         I18N.pats.push({ from: i18nPattern(d), to: e, dir: 'id2en' });
       } else {

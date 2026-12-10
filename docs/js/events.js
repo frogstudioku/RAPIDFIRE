@@ -6,6 +6,13 @@
   // =======================================================================
   document.addEventListener('click', (e) => {
     const target = e.target.closest('[data-action]');
+    // Dropdown/menu: tutup saat klik di luar dan setelah memilih salah satu item.
+    const opener = e.target.closest('[data-action="toggle-dropdown"], [data-action="open-table-menu"]');
+    if (!opener) {
+      document.querySelectorAll('.dropdown-panel').forEach(p => {
+        if (!p.classList.contains('hidden') && (!p.contains(e.target) || target)) p.classList.add('hidden');
+      });
+    }
     if (!target) {
       if (!e.target.closest('.mega-menu-panel')) {
         document.querySelectorAll('.mega-menu-panel').forEach(p => p.classList.add('hidden'));
@@ -732,6 +739,15 @@
       return;
     }
 
+    if (action === 'open-row-menu') {
+      e.stopPropagation();
+      const r = target.getBoundingClientRect();
+      return openRowMenu(target.dataset.recId, r.left, r.bottom + 4);
+    }
+    if (action === 'row-menu-op') return rowMenuOp(target.dataset.op, target.dataset.recId);
+    if (action === 'save-expand-record') return saveExpandRecord(target.dataset.recId);
+    if (action === 'apply-template-row') return applyTemplateRow(target.dataset.recId, target.dataset.srcId);
+
     if (action === 'delete-record') {
       e.stopPropagation();
       const base = getActiveBase();
@@ -852,6 +868,9 @@
     }
 
     if (action === 'cell-click') {
+      // Sel sedang diedit (select/input/textarea): jangan dibangun ulang, kalau tidak dropdown langsung menutup.
+      if (e.target.closest && e.target.closest('select, input, textarea, option')) return;
+      if (target.querySelector('select, input, textarea')) return;
       const base = getActiveBase();
       const tbl = getActiveTable();
       const rec = tbl.records.find(r => r.id === target.dataset.recId);

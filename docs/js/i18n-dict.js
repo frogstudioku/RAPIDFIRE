@@ -495,8 +495,8 @@
 "Pertanyaan dan data tabel aktif (maks. 40 baris) dikirim ke Google Gemini. Jawaban AI bisa keliru, periksa kembali."
 ],
 [
-"{0} records",
-"{0} record"
+"{n0} records",
+"{n0} record"
 ],
 [
 "Import data (CSV)",
@@ -719,8 +719,8 @@
 "Verifikasi email Anda"
 ],
 [
-"Wait {0} seconds before resending.",
-"Tunggu {0} detik sebelum kirim ulang."
+"Wait {n0} seconds before resending.",
+"Tunggu {n0} detik sebelum kirim ulang."
 ],
 [
 "Create your Firetable account",
@@ -855,28 +855,28 @@
 "Batas pertanyaan AI hari ini sudah tercapai. Coba lagi besok."
 ],
 [
-"Today's {0} AI question limit has been reached. Try again tomorrow.",
-"{0} pertanyaan AI hari ini sudah tercapai. Coba lagi besok."
+"Today's {n0} AI question limit has been reached. Try again tomorrow.",
+"{n0} pertanyaan AI hari ini sudah tercapai. Coba lagi besok."
 ],
 [
-"+{0} rows were added to {1}.",
-"+{0} baris ditambahkan ke {1}."
+"+{n0} rows were added to {1}.",
+"+{n0} baris ditambahkan ke {1}."
 ],
 [
 "has",
 "memiliki"
 ],
 [
-"{0} rows",
-"{0} baris"
+"{n0} rows",
+"{n0} baris"
 ],
 [
 "and",
 "dan"
 ],
 [
-"{0} columns",
-"{0} kolom"
+"{n0} columns",
+"{n0} kolom"
 ],
 [
 "has been added to",
@@ -1151,8 +1151,8 @@
 "Struktur Kolom Aktif"
 ],
 [
-"{0} Columns",
-"{0} Kolom"
+"{n0} Columns",
+"{n0} Kolom"
 ],
 [
 "Total Records Analyzed",
@@ -1167,16 +1167,16 @@
 "Tingkat Penyelesaian"
 ],
 [
-"{0} of {1} completed",
-"{0} dari {1} selesai"
+"{n0} of {n1} completed",
+"{n0} dari {n1} selesai"
 ],
 [
-"{0} Bases",
-"{0} Base"
+"{n0} Bases",
+"{n0} Base"
 ],
 [
-"{0} verified columns",
-"{0} kolom terverifikasi"
+"{n0} verified columns",
+"{n0} kolom terverifikasi"
 ],
 [
 "Row Status Distribution",
@@ -1351,8 +1351,8 @@
 "Ubah status checkbox"
 ],
 [
-"{0} attachments added successfully",
-"{0} lampiran berhasil ditambahkan"
+"{n0} attachments added successfully",
+"{n0} lampiran berhasil ditambahkan"
 ],
 [
 "Rename Table",
@@ -1383,8 +1383,8 @@
 "Tutup"
 ],
 [
-"{0} data rows",
-"{0} baris data"
+"{n0} data rows",
+"{n0} baris data"
 ],
 [
 "Campaign Title,Status,Budget",
@@ -1911,8 +1911,8 @@
 "Halo,"
 ],
 [
-"{0} ({1}) has invited you to the workspace \"{2}\" on Firetable with the role {3}.",
-"{0} ({1}) mengundang Anda ke workspace \"{2}\" di Firetable dengan peran {3}."
+"{n0} ({1}) has invited you to the workspace \"{2}\" on Firetable with the role {3}.",
+"{n0} ({1}) mengundang Anda ke workspace \"{2}\" di Firetable dengan peran {3}."
 ],
 [
 "How to join:",
@@ -2023,12 +2023,84 @@
 "Tutup"
 ],
 [
+"Insert record above",
+"Sisipkan baris di atas"
+],
+[
+"Insert record below",
+"Sisipkan baris di bawah"
+],
+[
+"Duplicate record",
+"Duplikat baris"
+],
+[
+"Apply template",
+"Terapkan template"
+],
+[
+"Expand record",
+"Perluas baris"
+],
+[
+"Add comment",
+"Tambah komentar"
+],
+[
+"Copy record URL",
+"Salin URL baris"
+],
+[
+"Send record",
+"Kirim baris"
+],
+[
+"Delete record",
+"Hapus baris ini"
+],
+[
+"Record duplicated",
+"Baris diduplikasi"
+],
+[
+"Record URL copied",
+"URL baris disalin"
+],
+[
+"Copy this URL:",
+"Salin URL ini:"
+],
+[
+"Pick a row to copy its values into this record. Comments are not copied.",
+"Pilih baris untuk disalin nilainya ke baris ini. Komentar tidak ikut disalin."
+],
+[
+"No other rows in this table.",
+"Tidak ada baris lain di tabel ini."
+],
+[
+"Template applied",
+"Template diterapkan"
+],
+[
+"Changes saved",
+"Perubahan disimpan"
+],
+[
+"Row options",
+"Opsi baris"
+],
+[
+"Row comments",
+"Komentar baris"
+],
+[
 "Language",
 "Bahasa"
 ],
 [
-"{0} Tables · {1} Columns · {2} Rows",
-"{0} Tabel · {1} Kolom · {2} Baris"
+"{n0} Tables · {1} Columns · {2} Rows",
+"{n0} Tabel · {1} Kolom · {2} Baris"
 ],
 [
 "{0} · {1} tables, {2} rows",
@@ -2091,8 +2163,8 @@
 "Simpan Columns"
 ],
 [
-"{0} ({1} rows)",
-"{0} ({1} baris)"
+"{n0} ({1} rows)",
+"{n0} ({1} baris)"
 ],
 [
 "Add New Column",
@@ -2131,8 +2203,8 @@
 "Dibagikan Kepada Anda"
 ],
 [
-"{0} of {1} records · Role: {2}",
-"{0} dari {1} record · Role: {2}"
+"{n0} of {n1} records · Role: {n2}",
+"{n0} dari {n1} record · Role: {n2}"
 ],
 [
 "68% On Track",

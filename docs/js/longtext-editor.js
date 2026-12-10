@@ -128,7 +128,9 @@
       `;
       const sel = td.querySelector('select');
       sel.focus();
+      let commitSelDone = false;
       const commitSel = () => {
+        if (commitSelDone) return; commitSelDone = true;
         pushUndo();
         rec[field.id] = sel.value;
         rec._modifiedAt = nowTimestamp();
@@ -150,7 +152,9 @@
       `;
       const sel = td.querySelector('select');
       sel.focus();
+      let commitCollabDone = false;
       const commitCollab = () => {
+        if (commitCollabDone) return; commitCollabDone = true;
         pushUndo();
         rec[field.id] = sel.value;
         rec._modifiedAt = nowTimestamp();
