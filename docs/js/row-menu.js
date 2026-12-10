@@ -243,3 +243,194 @@
     e.preventDefault();
     openRowMenu(tr.dataset.recRow, e.clientX, e.clientY);
   });
+
+  // =====================================================================
+  // Pilih banyak baris (checkbox), pilih semua, dan aksi massal
+  // =====================================================================
+  const ROWSEL = { key: '', ids: new Set(), anchor: null };
+
+  function visibleRowIds() {
+    return [...document.querySelectorAll('#base-data-canvas tbody tr[data-rec-row]')].map(r => r.dataset.recRow);
+  }
+
+  function bulkBarEl() {
+    let el = document.getElementById('row-bulk-bar');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'row-bulk-bar';
+      el.className = 'bulk-bar hidden';
+      (document.getElementById('screen-base') || document.body).appendChild(el);
+    }
+    return el;
+  }
+
+  // Sinkronkan tampilan dengan pilihan saat ini (dipanggil setelah setiap render tabel).
+  function updateRowSelectionUI() {
+    const base = getActiveBase(), tbl = getActiveTable();
+    const key = base && tbl ? base.id + ':' + tbl.id : '';
+    if (key !== ROWSEL.key) { ROWSEL.key = key; ROWSEL.ids.clear(); ROWSEL.anchor = null; }
+    const ids = new Set(tbl ? tbl.records.map(r => r.id) : []);
+    [...ROWSEL.ids].forEach(id => { if (!ids.has(id)) ROWSEL.ids.delete(id); });
+
+    const canvas = document.getElementById('base-data-canvas');
+    if (!canvas) return;
+    canvas.classList.toggle('has-selection', ROWSEL.ids.size > 0);
+    const rows = visibleRowIds();
+    canvas.querySelectorAll('tbody tr[data-rec-row]').forEach(tr => {
+      const on = ROWSEL.ids.has(tr.dataset.recRow);
+      tr.classList.toggle('row-selected', on);
+      const cb = tr.querySelector('.row-check');
+      if (cb) cb.checked = on;
+    });
+    const all = canvas.querySelector('.row-check-all');
+    if (all) {
+      const n = rows.filter(id => ROWSEL.ids.has(id)).length;
+      all.checked = rows.length > 0 && n === rows.length;
+      all.indeterminate = n > 0 && n < rows.length;
+    }
+    const bar = bulkBarEl();
+    if (!ROWSEL.ids.size) { bar.classList.add('hidden'); return; }
+    const canEdit = canEditRecords(getCurrentUserRole(getWorkspaceForBase(base)));
+    bar.className = 'bulk-bar' + (state.darkMode ? ' bulk-bar-dark' : '');
+    bar.innerHTML = `
+      <span class="bulk-count">${ROWSEL.ids.size} selected</span>
+      ${canEdit ? `<button type="button" data-action="bulk-duplicate" class="bulk-btn">Duplicate</button>
+      <button type="button" data-action="bulk-delete" class="bulk-btn bulk-danger">Delete</button>` : ''}
+      <button type="button" data-action="bulk-clear" class="bulk-btn bulk-quiet">Clear selection</button>`;
+  }
+
+  function toggleRowSelect(recId, checked, shift) {
+    if (shift && ROWSEL.anchor && ROWSEL.anchor !== recId) {
+      const ids = visibleRowIds();
+      const a = ids.indexOf(ROWSEL.anchor), z = ids.indexOf(recId);
+      if (a >= 0 && z >= 0) {
+        const [lo, hi] = a < z ? [a, z] : [z, a];
+        ids.slice(lo, hi + 1).forEach(id => checked ? ROWSEL.ids.add(id) : ROWSEL.ids.delete(id));
+      }
+    } else {
+      checked ? ROWSEL.ids.add(recId) : ROWSEL.ids.delete(recId);
+    }
+    ROWSEL.anchor = recId;
+    updateRowSelectionUI();
+  }
+
+  function selectAllRows(checked) {
+    visibleRowIds().forEach(id => checked ? ROWSEL.ids.add(id) : ROWSEL.ids.delete(id));
+    updateRowSelectionUI();
+  }
+
+  function clearRowSelection() { ROWSEL.ids.clear(); ROWSEL.anchor = null; updateRowSelectionUI(); }
+
+  function bulkDeleteRows() {
+    const base = getActiveBase(), tbl = getActiveTable();
+    if (!canEditRecords(getCurrentUserRole(getWorkspaceForBase(base)))) return showToast('Role Anda tidak memiliki izin menghapus baris');
+    const n = ROWSEL.ids.size; if (!n) return;
+    tbl.records = tbl.records.filter(r => !ROWSEL.ids.has(r.id));
+    ROWSEL.ids.clear();
+    saveState();
+    syncBaseToGoogleDrive(base.id, `Hapus ${n} baris di "${tbl.name}"`);
+    renderBaseEditor();
+    showToast(`${n} rows deleted (Ctrl+Z to undo)`);
+  }
+
+  function bulkDuplicateRows() {
+    const base = getActiveBase(), tbl = getActiveTable();
+    if (!canEditRecords(getCurrentUserRole(getWorkspaceForBase(base)))) return showToast('Role Anda tidak memiliki izin menambah baris');
+    const n = ROWSEL.ids.size; if (!n) return;
+    const out = []; let seq = 0;
+    tbl.records.forEach(r => {
+      out.push(r);
+      if (ROWSEL.ids.has(r.id)) {
+        const c = JSON.parse(JSON.stringify(r));
+        c.id = 'r-' + Date.now() + '-' + (seq++) + '-' + Math.random().toString(36).slice(2, 5);
+        c._createdAt = nowTimestamp(); c._comments = [];
+        out.push(c);
+      }
+    });
+    tbl.records = out;
+    ROWSEL.ids.clear();
+    saveState();
+    syncBaseToGoogleDrive(base.id, `Duplikat ${n} baris di "${tbl.name}"`);
+    renderBaseEditor();
+    showToast(`${n} rows duplicated`);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !ROWSEL.ids.size) return;
+    if (document.getElementById('modal-backdrop') && !document.getElementById('modal-backdrop').classList.contains('hidden')) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.classList.contains('row-check')) return;
+    clearRowSelection();
+  });
+
+  // =====================================================================
+  // Seret baris (drag & drop) lewat pegangan ⋮⋮
+  // =====================================================================
+  const DRAG = { ids: [], over: null, after: false };
+
+  function clearDragMarks() {
+    document.querySelectorAll('#base-data-canvas tr.drop-before,#base-data-canvas tr.drop-after,#base-data-canvas tr.row-dragging')
+      .forEach(t => t.classList.remove('drop-before', 'drop-after', 'row-dragging'));
+  }
+
+  // Hanya baris yang dipegang lewat grip yang boleh diseret.
+  document.addEventListener('mousedown', (e) => {
+    const grip = e.target.closest && e.target.closest('.row-grip');
+    document.querySelectorAll('#base-data-canvas tr[draggable="true"]').forEach(t => t.removeAttribute('draggable'));
+    if (!grip) return;
+    const tr = grip.closest('tr[data-rec-row]');
+    if (tr) tr.setAttribute('draggable', 'true');
+  });
+
+  document.addEventListener('dragstart', (e) => {
+    const tr = e.target.closest && e.target.closest('#base-data-canvas tr[data-rec-row]');
+    if (!tr) return;
+    const base = getActiveBase();
+    if (!base || !canEditRecords(getCurrentUserRole(getWorkspaceForBase(base)))) { e.preventDefault(); return; }
+    const id = tr.dataset.recRow;
+    DRAG.ids = ROWSEL.ids.has(id) ? visibleRowIds().filter(x => ROWSEL.ids.has(x)) : [id];
+    DRAG.over = null;
+    try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', DRAG.ids.join(',')); } catch (_) {}
+    DRAG.ids.forEach(x => { const r = document.querySelector('#base-data-canvas tr[data-rec-row="' + x + '"]'); if (r) r.classList.add('row-dragging'); });
+  });
+
+  document.addEventListener('dragover', (e) => {
+    if (!DRAG.ids.length) return;
+    const tr = e.target.closest && e.target.closest('#base-data-canvas tr[data-rec-row]');
+    if (!tr) return;
+    e.preventDefault();
+    const rc = tr.getBoundingClientRect();
+    DRAG.after = e.clientY > rc.top + rc.height / 2;
+    DRAG.over = tr.dataset.recRow;
+    document.querySelectorAll('#base-data-canvas tr.drop-before,#base-data-canvas tr.drop-after').forEach(t => t.classList.remove('drop-before', 'drop-after'));
+    tr.classList.add(DRAG.after ? 'drop-after' : 'drop-before');
+  });
+
+  function moveRows(ids, targetId, after) {
+    const base = getActiveBase(), tbl = getActiveTable();
+    if (!base || !tbl || !ids.length || ids.includes(targetId)) return false;
+    const moving = tbl.records.filter(r => ids.includes(r.id));
+    const rest = tbl.records.filter(r => !ids.includes(r.id));
+    const ti = rest.findIndex(r => r.id === targetId);
+    if (ti < 0) return false;
+    rest.splice(ti + (after ? 1 : 0), 0, ...moving);
+    const same = rest.every((r, i) => r === tbl.records[i]);
+    if (same) return false;
+    tbl.records = rest;
+    saveState();
+    syncBaseToGoogleDrive(base.id, `Urutkan ulang ${moving.length} baris di "${tbl.name}"`);
+    renderBaseEditor();
+    return true;
+  }
+
+  document.addEventListener('drop', (e) => {
+    if (!DRAG.ids.length) return;
+    e.preventDefault();
+    const ids = DRAG.ids, over = DRAG.over, after = DRAG.after;
+    DRAG.ids = []; clearDragMarks();
+    if (over) moveRows(ids, over, after);
+  });
+
+  document.addEventListener('dragend', () => {
+    DRAG.ids = []; clearDragMarks();
+    document.querySelectorAll('#base-data-canvas tr[draggable="true"]').forEach(t => t.removeAttribute('draggable'));
+  });
