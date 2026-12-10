@@ -105,10 +105,7 @@
       </div>
 
       <div class="flex items-center gap-2.5">
-        <button type="button" data-action="open-analytics" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
-          <svg class="w-4 h-4 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
-          <span>Analytics</span>
-        </button>
+        <div class="lang-switch " role="group" aria-label="Language"><button type="button" data-action="set-lang" data-lang="en" class="lang-btn" title="English">EN</button><button type="button" data-action="set-lang" data-lang="id" class="lang-btn" title="Bahasa Indonesia">ID</button></div>
         <button type="button" id="landing-signin-btn" data-action="open-auth-modal" data-mode="signin" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">
           Sign in
         </button>
@@ -128,10 +125,10 @@
           <span>AI-Native Connected Apps Platform</span>
         </div>
         <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-950 leading-[1.08] mb-6">
-          All your teams, all their workflows—connected in one workspace
+          All Your Workflows Connected in One Workspace
         </h1>
         <p class="text-base sm:text-xl text-slate-600 leading-relaxed mb-8">
-          Satukan database relasional, manajemen kampanye ecommerce, alur kerja produk, backup otomatis Google Drive ke Google Sheet, dan kolaborasi multi-role dalam satu sistem.
+          Bring your teams, tools, data, and processes together in one unified platform designed to simplify work and boost productivity.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3.5">
           <button type="button" data-action="enter-workspace" class="px-6 py-3.5 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-blue-600/20 transition cursor-pointer">
@@ -408,6 +405,7 @@
 <div id="screen-footer-page" class="hidden min-h-screen bg-white text-slate-900 flex flex-col">
   <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
     <div class="flex items-center gap-3">
+    <div class="lang-switch " role="group" aria-label="Language"><button type="button" data-action="set-lang" data-lang="en" class="lang-btn" title="English">EN</button><button type="button" data-action="set-lang" data-lang="id" class="lang-btn" title="Bahasa Indonesia">ID</button></div>
       <button type="button" data-action="go-landing" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer">
         <span>← Beranda</span>
       </button>
@@ -460,6 +458,7 @@
     </div>
 
     <div class="flex items-center gap-2">
+      <div class="lang-switch " role="group" aria-label="Language"><button type="button" data-action="set-lang" data-lang="en" class="lang-btn" title="English">EN</button><button type="button" data-action="set-lang" data-lang="id" class="lang-btn" title="Bahasa Indonesia">ID</button></div>
       <button type="button" data-action="open-workspace-invite" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer">
         <span>👥 Undang &amp; Role</span>
       </button>
@@ -640,6 +639,7 @@
       <button type="button" data-action="toggle-omni-drawer" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Core AI Assistant">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1"/></svg>
       </button>
+      <div class="lang-switch lang-switch-col" role="group" aria-label="Language"><button type="button" data-action="set-lang" data-lang="en" class="lang-btn" title="English">EN</button><button type="button" data-action="set-lang" data-lang="id" class="lang-btn" title="Bahasa Indonesia">ID</button></div>
       <button type="button" data-action="toggle-base-theme" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Ganti Tema Gelap / Terang">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg>
       </button>
@@ -837,6 +837,9 @@
   <script src="js/data.js"></script>
   <script src="js/state.js"></script>
   <script src="js/footer-pages.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-dict.js"></script>
+  <script src="js/i18n-footer.js"></script>
   <script src="js/email-config.js"></script>
   <script src="js/firebase.js"></script>
   <script src="js/sharing.js"></script>
