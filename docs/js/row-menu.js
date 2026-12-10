@@ -250,6 +250,8 @@
   document.addEventListener('contextmenu', (e) => {
     const tr = e.target.closest && e.target.closest('#base-data-canvas tr[data-rec-row]');
     if (!tr || e.target.closest('input, textarea, select')) return;
+    // Menu hanya untuk baris yang sudah dicentang
+    if (!ROWSEL.ids.has(tr.dataset.recRow)) { closeRowMenu(); return; }
     e.preventDefault();
     openRowMenu(tr.dataset.recRow, e.clientX, e.clientY);
   });

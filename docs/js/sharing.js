@@ -15,7 +15,8 @@
     chain: Promise.resolve(),
     lastToastAt: 0,
     renderTimer: null,
-    accessLost: {}
+    accessLost: {},
+    mine: {}                          // rev yang kita tulis sendiri per base (untuk mengenali gema snapshot)
   };
 
   const lc = v => String(v || '').trim().toLowerCase();
@@ -302,6 +303,7 @@
         throw e;
       }
       newRev = serverRev + 1;
+      (SHARED.mine[b.id] || (SHARED.mine[b.id] = new Set())).add(newRev);   // tandai rev ini milik kita (untuk mengenali gema)
       tx.set(ref, { base: JSON.parse(json), rev: newRev, wsId: ws.id, updatedAt: tsNow(), updatedBy: myEmail() });
     });
     b._rev = newRev;
@@ -326,6 +328,11 @@
     const idx = state.bases.findIndex(b => b.id === id);
     if (idx >= 0) {
       if (!force && rev <= (state.bases[idx]._rev || 0)) return false;
+      // Gema dari tulisan kita sendiri: cukup perbarui _rev, jangan timpa data lokal dan jangan hapus riwayat Undo.
+      if (!force && data.updatedBy === myEmail() && SHARED.mine[id] && SHARED.mine[id].has(rev)) {
+        state.bases[idx]._rev = Math.max(state.bases[idx]._rev || 0, rev);
+        return false;
+      }
       state.bases[idx] = nb;
     } else {
       state.bases.push(nb);

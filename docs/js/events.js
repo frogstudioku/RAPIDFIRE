@@ -739,6 +739,11 @@
       return;
     }
 
+    if (action === 'row-select') { e.stopPropagation(); return toggleRowSelect(target.dataset.recId, target.checked, e.shiftKey); }
+    if (action === 'row-select-all') { e.stopPropagation(); return selectAllRows(target.checked); }
+    if (action === 'bulk-delete') return bulkDeleteRows();
+    if (action === 'bulk-duplicate') return bulkDuplicateRows();
+    if (action === 'bulk-clear') return clearRowSelection();
     if (action === 'open-row-menu') {
       e.stopPropagation();
       const r = target.getBoundingClientRect();
@@ -1083,7 +1088,7 @@
     }
     if (mod && (key === 'z' || key === 'y')) {
       const el = document.activeElement;
-      const typing = el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
+      const typing = el && !(el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio')) && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
       const baseOpen = !document.getElementById('screen-base')?.classList.contains('hidden')
         && document.getElementById('modal-backdrop')?.classList.contains('hidden');
       if (!typing && baseOpen) {                       // saat mengetik, biarkan undo bawaan kolom teks
