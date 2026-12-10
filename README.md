@@ -62,3 +62,9 @@ Back/Forward dan refresh berfungsi. Tautan base hanya terbuka bagi anggota works
 
 ## Logo
 Berkas logo ada di `public/img/`: `logo-light.svg` (teks gelap, untuk latar terang), `logo-dark.svg` (teks putih, untuk latar gelap), `icon.svg` (ikon gradien, dipakai juga sebagai favicon dan di sidebar tabel), `icon-white.svg` (ikon putih untuk latar berwarna).
+
+## Bahasa (English / Indonesia)
+Bahasa bawaan adalah English. Tombol **EN | ID** (landing, beranda, halaman footer, sidebar tabel) mengganti bahasa dan pilihannya diingat di browser.
+- `js/i18n.js`: mesin terjemahan (menerjemahkan teks statis dan teks buatan JavaScript secara otomatis).
+- `js/i18n-dict.js` dan `js/i18n-footer.js`: kamus pasangan `[English, Indonesia]`. Untuk menambah teks baru, tambahkan satu pasangan di sini. Pola dengan `{0}`, `{1}` dipakai untuk teks yang berisi angka atau nama.
+- Data buatan pengguna (nama base, tabel, kolom, isi sel) tidak diterjemahkan.
