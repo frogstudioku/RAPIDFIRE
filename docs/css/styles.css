@@ -95,3 +95,30 @@ tr.row-flash{animation:rowflash 2.2s ease-out}
 .expand-input{width:100%;padding:7px 10px;border:1px solid #d6dae3;border-radius:8px;font-size:13px;background:#fff;color:#131312}
 .expand-readonly{padding:6px 2px;font-size:13px}
 @media(max-width:560px){.expand-row{grid-template-columns:1fr}}
+
+/* ===== Pilih banyak baris + kolom tambah (+) ===== */
+.row-check{width:15px;height:15px;accent-color:#166ee1;cursor:pointer;opacity:0;transition:opacity .12s;margin:0}
+tr:hover .row-check,#base-data-canvas.has-selection .row-check,.row-check:checked,.row-check:focus{opacity:1}
+thead:hover .row-check-all,#base-data-canvas.has-selection .row-check-all{opacity:1}
+thead .row-check-all{position:relative}
+.row-check-all+.row-hash{display:none}
+thead:hover .row-check-all+.row-hash,#base-data-canvas.has-selection .row-check-all+.row-hash{display:none}
+tr.row-selected{background:rgba(22,110,225,.13)!important}
+.add-col-th{width:46px;min-width:46px;padding:0;text-align:center;vertical-align:middle}
+.add-col-btn{width:100%;height:36px;border:0;background:transparent;color:#166ee1;font-size:18px;font-weight:700;cursor:pointer}
+.add-col-btn:hover{background:rgba(22,110,225,.15)}
+.add-col-td{width:46px;min-width:46px;padding:0}
+.bulk-bar{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 16px;border-radius:14px;background:#fff;color:#1f2430;border:1px solid #dfe3ec;box-shadow:0 16px 44px rgba(15,23,42,.3);font-size:13px}
+.bulk-bar.hidden{display:none}
+.bulk-bar-dark{background:#1b1e26;color:#e8eaf0;border-color:rgba(255,255,255,.12)}
+.bulk-count{font-weight:700;margin-right:8px;color:#166ee1}
+.bulk-btn{padding:7px 12px;border-radius:9px;border:1px solid rgba(120,130,150,.35);background:transparent;color:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.bulk-btn:hover{background:rgba(22,110,225,.12)}
+.bulk-danger{color:#e5426b;border-color:rgba(229,66,107,.4)}
+.bulk-danger:hover{background:rgba(229,66,107,.12)}
+.bulk-quiet{border-color:transparent;opacity:.75}
+.row-grip{cursor:grab}
+.row-grip:active{cursor:grabbing}
+tr.row-dragging{opacity:.4}
+tr.drop-before td{box-shadow:inset 0 2px 0 #166ee1}
+tr.drop-after td{box-shadow:inset 0 -2px 0 #166ee1}
