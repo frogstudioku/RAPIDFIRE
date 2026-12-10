@@ -1939,6 +1939,90 @@
 "Rekan Anda"
 ],
 [
+"Login",
+"Masuk"
+],
+[
+"Create Account",
+"Buat Akun"
+],
+[
+"Get started building beautiful workflows today.",
+"Mulai bangun alur kerja yang indah hari ini."
+],
+[
+"Get started with Firetable today.",
+"Mulai gunakan Firetable hari ini."
+],
+[
+"Full Name",
+"Nama Lengkap"
+],
+[
+"John Doe",
+"Budi Santoso"
+],
+[
+"you@company.com",
+"anda@perusahaan.com"
+],
+[
+"Create a password",
+"Buat password"
+],
+[
+"Confirm Password",
+"Konfirmasi Password"
+],
+[
+"Confirm your password",
+"Konfirmasi password Anda"
+],
+[
+"Forgot Password?",
+"Lupa Password?"
+],
+[
+"Don't have an account?",
+"Belum punya akun?"
+],
+[
+"Register",
+"Daftar"
+],
+[
+"Already have an account?",
+"Sudah punya akun?"
+],
+[
+"or",
+"atau"
+],
+[
+"Welcome Back to",
+"Selamat Datang Kembali di"
+],
+[
+"Your teams, projects, and connected workflows are just one sign-in away.",
+"Tim, proyek, dan alur kerja Anda yang terhubung tinggal satu kali masuk."
+],
+[
+"Passwords do not match.",
+"Password tidak sama."
+],
+[
+"Processing...",
+"Memproses..."
+],
+[
+"Show or hide password",
+"Tampilkan atau sembunyikan password"
+],
+[
+"Close",
+"Tutup"
+],
+[
 "Language",
 "Bahasa"
 ],

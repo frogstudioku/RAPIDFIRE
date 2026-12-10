@@ -245,7 +245,9 @@
   }
 
   function openModal(html) {
-    document.getElementById('modal-content').innerHTML = html;
+    const mc = document.getElementById('modal-content');
+    mc.className = 'bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto custom-scroll';
+    mc.innerHTML = html;
     document.getElementById('modal-backdrop').classList.remove('hidden');
   }
 
@@ -260,38 +262,42 @@
 
   function openAuthModal(mode = 'signin') {
     const signup = mode === 'signup';
+    const eye = id => `<button type="button" data-action="toggle-password" data-target="${id}" class="auth-eye" aria-label="Show or hide password" title="Show or hide password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>`;
     openModal(`
-      <form id="firetable-auth-form" class="space-y-4" onsubmit="return false;">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold">${signup ? 'Buat akun Firetable' : 'Masuk ke Firetable'}</h3>
-          <button type="button" data-action="close-modal" class="text-slate-400 cursor-pointer" aria-label="Tutup">✕</button>
+      <div class="auth-card">
+        <button type="button" data-action="close-modal" class="auth-close" aria-label="Close">✕</button>
+        <form id="firetable-auth-form" class="auth-left" onsubmit="return false;" data-mode="${mode}">
+          <img src="img/icon-black.svg" alt="Firetable" class="auth-icon" draggable="false">
+          <h2 class="auth-title">${signup ? 'Create Account' : 'Login'}</h2>
+          <p class="auth-sub">${signup ? 'Get started with Firetable today.' : 'Get started building beautiful workflows today.'}</p>
+          ${signup ? `<label class="auth-label" for="auth-name-input">Full Name</label>
+          <input id="auth-name-input" class="auth-input" type="text" autocomplete="name" required minlength="2" placeholder="John Doe">` : ''}
+          <label class="auth-label" for="auth-email-input">Email</label>
+          <input id="auth-email-input" class="auth-input" type="email" autocomplete="email" required placeholder="you@company.com">
+          <label class="auth-label" for="auth-password-input">Password</label>
+          <div class="auth-field">
+            <input id="auth-password-input" class="auth-input" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="${signup ? 8 : 6}" placeholder="${signup ? 'Create a password' : 'At least 8 characters'}">
+            ${signup ? eye('auth-password-input') : ''}
+          </div>
+          ${signup ? `<label class="auth-label" for="auth-confirm-input">Confirm Password</label>
+          <div class="auth-field">
+            <input id="auth-confirm-input" class="auth-input" type="password" autocomplete="new-password" required minlength="8" placeholder="Confirm your password">
+            ${eye('auth-confirm-input')}
+          </div>` : `<div class="auth-forgot"><button type="button" data-action="forgot-password">Forgot Password?</button></div>`}
+          <button type="button" data-action="confirm-auth" data-mode="${mode}" class="auth-submit ${signup ? 'auth-submit-orange' : 'auth-submit-dark'}">${signup ? 'Create Account' : 'Login'}</button>
+          ${signup ? `<div class="auth-or"><span>or</span></div>
+          <p class="auth-switch">Already have an account? <button type="button" data-action="switch-auth-mode" data-mode="signin">Login</button></p>`
+          : `<p class="auth-switch auth-switch-login">Don't have an account? <button type="button" data-action="switch-auth-mode" data-mode="signup">Register</button></p>`}
+        </form>
+        <div class="auth-right">
+          <img src="img/icon.svg" alt="" class="auth-flame" draggable="false" aria-hidden="true">
+          <h2 class="auth-welcome">Welcome Back to <span>Firetable</span></h2>
+          <p class="auth-welcome-sub">Your teams, projects, and connected workflows are just one sign-in away.</p>
         </div>
-        ${signup ? `<div>
-          <label for="auth-name-input" class="block text-xs font-semibold mb-1">Nama lengkap</label>
-          <input id="auth-name-input" type="text" autocomplete="name" required minlength="2" placeholder="Nama Anda" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>` : ''}
-        <div>
-          <label for="auth-email-input" class="block text-xs font-semibold mb-1">Email</label>
-          <input id="auth-email-input" type="email" autocomplete="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-        <div>
-          <label for="auth-password-input" class="block text-xs font-semibold mb-1">Password</label>
-          <input id="auth-password-input" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="${signup ? 8 : 6}" placeholder="${signup ? 'Minimal 8 karakter' : 'Password Anda'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-        </div>
-        ${signup ? '' : `<div class="text-right -mt-2">
-          <button type="button" data-action="forgot-password" class="text-xs font-semibold text-[#166ee1] underline underline-offset-2 cursor-pointer">Lupa password?</button>
-        </div>`}
-        <p class="text-[11px] text-slate-500">Autentikasi menggunakan Firebase Authentication. Password tidak disimpan di aplikasi.</p>
-        <div class="flex items-center justify-between gap-2 pt-2">
-          <button type="button" data-action="switch-auth-mode" data-mode="${signup ? 'signin' : 'signup'}" class="text-xs font-semibold text-[#166ee1] underline underline-offset-2">
-            ${signup ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}
-          </button>
-          <button type="button" data-action="confirm-auth" data-mode="${mode}" class="px-4 py-2 rounded-xl bg-[#166ee1] text-white text-xs font-semibold cursor-pointer">
-            ${signup ? 'Buat Akun →' : 'Masuk →'}
-          </button>
-        </div>
-      </form>
+      </div>
     `);
+    const mc = document.getElementById('modal-content');
+    mc.className = 'auth-modal-shell';
     document.getElementById("auth-email-input")?.focus();
   }
   async function logoutToLanding() {

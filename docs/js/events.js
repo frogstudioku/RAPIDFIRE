@@ -56,6 +56,11 @@
     if (action === 'switch-auth-mode') {
       return openAuthModal(target.dataset.mode || 'signin');
     }
+    if (action === 'toggle-password') {
+      const input = document.getElementById(target.dataset.target);
+      if (input) input.type = input.type === 'password' ? 'text' : 'password';
+      return;
+    }
     if (action === 'forgot-password') return handleForgotPassword();
     if (action === 'verify-resend') return resendVerificationEmail();
     if (action === 'verify-check') return checkEmailVerified();
@@ -1047,6 +1052,11 @@
   document.addEventListener('keydown', (e) => {
     const mod = e.metaKey || e.ctrlKey;
     const key = String(e.key || '').toLowerCase();
+    if (e.key === 'Enter' && e.target && e.target.closest && e.target.closest('#firetable-auth-form') && e.target.tagName === 'INPUT') {
+      e.preventDefault();
+      handleFirebaseAuth(e.target.closest('#firetable-auth-form').dataset.mode || 'signin');
+      return;
+    }
     if (mod && key === 's') {
       e.preventDefault();                              // cegah dialog "Simpan halaman" bawaan browser
       manualSave();

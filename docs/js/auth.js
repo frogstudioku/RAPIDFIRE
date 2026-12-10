@@ -21,8 +21,13 @@
       showToast("Password salah.");
       return;
     }
+    if (mode === "signup" && password !== (document.getElementById("auth-confirm-input")?.value || "")) {
+      showToast("Passwords do not match.");
+      return;
+    }
     const submit = document.querySelector('[data-action="confirm-auth"]');
-    if (submit) { submit.disabled = true; submit.textContent = "Memproses..."; }
+    const submitLabel = submit ? submit.textContent : "";
+    if (submit) { submit.disabled = true; submit.textContent = tr("Processing..."); }
     try {
       let credential;
       if (mode === "signup") {
@@ -44,7 +49,7 @@
     } catch (error) {
       console.error("Authentication error:", error);
       showToast(authErrorMessage(error));
-      if (submit) { submit.disabled = false; submit.textContent = mode === "signup" ? "Buat Akun →" : "Masuk →"; }
+      if (submit) { submit.disabled = false; submit.textContent = submitLabel; }
     }
   }
 
