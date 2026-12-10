@@ -69,3 +69,29 @@ body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
   .auth-right{display:none}
   .auth-left{flex:1 1 100%;padding:28px 24px}
 }
+
+/* ===== Kolom nomor baris + menu opsi baris ===== */
+.row-num-cell{width:88px;min-width:88px;max-width:88px}
+.row-grip{opacity:0;font-size:11px;letter-spacing:-2px;cursor:grab;color:#8b93a5;transition:opacity .12s}
+tr:hover .row-grip,tr.row-active .row-grip{opacity:.9}
+.row-menu-btn{opacity:0;width:20px;height:20px;border-radius:5px;font-size:14px;line-height:1;font-weight:700;color:inherit;transition:opacity .12s,background .12s;border:0;background:transparent}
+tr:hover .row-menu-btn,tr.row-active .row-menu-btn,.row-menu-btn:focus{opacity:.85}
+.row-menu-btn:hover{background:rgba(22,110,225,.2);color:#166ee1;opacity:1}
+tr.row-active{background:rgba(22,110,225,.08)}
+tr.row-flash{animation:rowflash 2.2s ease-out}
+@keyframes rowflash{0%,60%{background:rgba(255,160,0,.35)}100%{background:transparent}}
+.row-menu{position:fixed;z-index:200;width:248px;padding:6px 0;border-radius:12px;background:#fff;color:#1f2430;border:1px solid #e3e6ee;box-shadow:0 18px 50px rgba(15,23,42,.28);font-size:13px}
+.row-menu.hidden{display:none}
+.row-menu-dark{background:#1b1e26;color:#e8eaf0;border-color:rgba(255,255,255,.1)}
+.row-menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:9px 16px;text-align:left;background:transparent;border:0;color:inherit;cursor:pointer;font-size:13px}
+.row-menu-item svg{flex:none;opacity:.8}
+.row-menu-item:hover:not(:disabled){background:rgba(22,110,225,.12)}
+.row-menu-item:disabled{opacity:.35;cursor:not-allowed}
+.row-menu-danger{color:#e5426b}
+.row-menu-sep{height:1px;margin:6px 0;background:rgba(120,130,150,.25)}
+.expand-grid{display:grid;gap:10px;max-height:60vh;overflow-y:auto;padding-right:4px}
+.expand-row{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:start}
+.expand-label{font-size:12px;font-weight:600;color:#475569;padding-top:8px}
+.expand-input{width:100%;padding:7px 10px;border:1px solid #d6dae3;border-radius:8px;font-size:13px;background:#fff;color:#131312}
+.expand-readonly{padding:6px 2px;font-size:13px}
+@media(max-width:560px){.expand-row{grid-template-columns:1fr}}
