@@ -76,5 +76,6 @@ Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisi
 ## Pilih banyak baris & kolom tambah
 - Checkbox di kolom nomor (muncul saat hover/ada pilihan), Shift+klik untuk rentang, checkbox header untuk pilih semua.
 - Bar aksi massal: Duplikat, Hapus, Batal pilih (Esc). Bisa di-Undo dengan Ctrl+Z.
+- Klik kanan menu baris hanya muncul untuk baris yang dicentang.
 - Tombol "+" di ujung kanan header untuk menambah kolom (khusus Creator).
 - Seret baris: tahan pegangan ⋮⋮ lalu lepas di posisi baru (jika baris terpilih, semua baris terpilih ikut pindah). Bisa di-Undo.
