@@ -40,4 +40,5 @@
     });
   }
 
+  initI18n();
   bootApp();

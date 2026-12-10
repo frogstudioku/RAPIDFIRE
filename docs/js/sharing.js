@@ -555,20 +555,20 @@
   }
 
   function inviteEmailContent(ws, m) {
-    const inviter = state.user?.name || state.user?.email || 'Rekan Anda';
+    const inviter = state.user?.name || state.user?.email || tr('Rekan Anda');
     const url = appBaseUrl();
-    const subject = 'Undangan bergabung ke workspace "' + ws.name + '" di Firetable';
+    const subject = tr('Undangan bergabung ke workspace "' + ws.name + '" di Firetable');
     const body = [
-      'Halo,',
+      tr('Halo,'),
       '',
-      inviter + ' (' + (state.user?.email || '') + ') mengundang Anda ke workspace "' + ws.name + '" di Firetable dengan peran ' + m.role + '.',
+      tr(inviter + ' (' + (state.user?.email || '') + ') mengundang Anda ke workspace "' + ws.name + '" di Firetable dengan peran ' + m.role + '.'),
       '',
-      'Cara bergabung:',
-      '1. Buka ' + url,
-      '2. Masuk atau daftar memakai email ini: ' + lc(m.email) + ' (verifikasi email jika diminta).',
-      '3. Setelah masuk, jendela "Undangan Workspace" akan muncul. Klik Terima.',
+      tr('Cara bergabung:'),
+      tr('1. Buka ' + url),
+      tr('2. Masuk atau daftar memakai email ini: ' + lc(m.email) + ' (verifikasi email jika diminta).'),
+      tr('3. Setelah masuk, jendela "Undangan Workspace" akan muncul. Klik Terima.'),
       '',
-      'Salam,',
+      tr('Salam,'),
       inviter
     ].join('\n');
     return { subject, body, to: lc(m.email) };
