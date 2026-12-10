@@ -70,3 +70,5 @@ Bahasa bawaan adalah English. Tombol **EN | ID** (landing, beranda, halaman foot
 - Data buatan pengguna (nama base, tabel, kolom, isi sel) tidak diterjemahkan.
 
 Pop-up Login/Create Account memakai kartu dua kolom (CSS `.auth-*` di styles.css, markup di `openAuthModal` pada js/field-modal.js). Ikon: img/icon-black.svg dan img/icon.svg.
+
+Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisipkan atas/bawah, duplikat, terapkan template, perluas, komentar, salin URL, kirim, hapus (js/row-menu.js).
