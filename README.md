@@ -59,3 +59,6 @@ Back/Forward dan refresh berfungsi. Tautan base hanya terbuka bagi anggota works
 - Tombol **+** di kiri bawah tabel menambah baris baru.
 - **Ctrl+S** (Cmd+S di Mac) atau tombol *Simpan* menyimpan seketika ke cloud. Perubahan juga tersimpan otomatis.
 - **Ctrl+Z** = Undo, **Ctrl+Y** / **Ctrl+Shift+Z** = Redo (atau tombol di bilah atas). Riwayat per base (maks. 40 langkah), dicatat otomatis di `js/editing.js`. Perubahan dari anggota lain tidak ikut di-undo.
+
+## Logo
+Berkas logo ada di `public/img/`: `logo-light.svg` (teks gelap, untuk latar terang), `logo-dark.svg` (teks putih, untuk latar gelap), `icon.svg` (ikon gradien, dipakai juga sebagai favicon dan di sidebar tabel), `icon-white.svg` (ikon putih untuk latar berwarna).
