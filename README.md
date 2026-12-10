@@ -68,3 +68,5 @@ Bahasa bawaan adalah English. Tombol **EN | ID** (landing, beranda, halaman foot
 - `js/i18n.js`: mesin terjemahan (menerjemahkan teks statis dan teks buatan JavaScript secara otomatis).
 - `js/i18n-dict.js` dan `js/i18n-footer.js`: kamus pasangan `[English, Indonesia]`. Untuk menambah teks baru, tambahkan satu pasangan di sini. Pola dengan `{0}`, `{1}` dipakai untuk teks yang berisi angka atau nama.
 - Data buatan pengguna (nama base, tabel, kolom, isi sel) tidak diterjemahkan.
+
+Pop-up Login/Create Account memakai kartu dua kolom (CSS `.auth-*` di styles.css, markup di `openAuthModal` pada js/field-modal.js). Ikon: img/icon-black.svg dan img/icon.svg.
