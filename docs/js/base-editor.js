@@ -161,17 +161,10 @@
       const commentCount = (rec._comments || []).length;
       return `
         <tr data-rec-row="${esc(rec.id)}" class="border-b ${borderCls} ${rowHoverCls} ${getStatusRowTint(rec)} group">
-          <td class="row-num-cell px-1.5 py-2 text-center text-[11px] border-r ${borderCls} font-mono">
-            <div class="flex items-center justify-center gap-1">
-              ${canEdit ? `<span class="row-grip" aria-hidden="true">⋮⋮</span>` : ''}
-              <span class="opacity-60 min-w-[14px]">${idx + 1}</span>
-              ${showCommentCol ? `
-                <button type="button" data-action="open-row-comments" data-rec-id="${rec.id}" title="Komentar baris (${commentCount})" class="px-1 rounded hover:bg-[#166ee1]/20 text-[10px] cursor-pointer ${commentCount ? 'text-[#166ee1] font-bold' : 'opacity-50'}">
-                  💬${commentCount ? commentCount : ''}
-                </button>
-              ` : ''}
-              <button type="button" data-action="open-row-menu" data-rec-id="${rec.id}" title="Opsi baris" aria-label="Opsi baris" class="row-menu-btn cursor-pointer">⋮</button>
-            </div>
+          <td class="row-num-cell text-center text-[11px] border-r ${borderCls} font-mono">
+            ${canEdit ? `<span class="row-grip" aria-hidden="true">⋮⋮</span>
+            <input type="checkbox" class="row-check" data-action="row-select" data-rec-id="${rec.id}" title="Select row" aria-label="Select row">` : ''}
+            <span class="row-num-text opacity-70">${idx + 1}</span>
           </td>
           ${table.fields.map(field => {
             const w = field.width || 160;
@@ -189,6 +182,7 @@
               </td>
             `;
           }).join('')}
+          <td class="add-col-td"></td>
         </tr>
       `;
     }).join('');
@@ -203,7 +197,7 @@
       });
       bodyHtml = Object.entries(groups).map(([gName, gRows]) => `
         <tr class="${state.darkMode ? 'bg-white/[0.04]' : 'bg-slate-100/80'} border-b ${borderCls}">
-          <td colspan="${table.fields.length + 1}" class="px-3 py-2 text-xs font-bold">
+          <td colspan="${table.fields.length + 2}" class="px-3 py-2 text-xs font-bold">
             <span>${esc(gName)}</span>
             <span class="ml-2 px-2 py-0.5 rounded-full bg-[#166ee1]/15 text-[#166ee1] text-[10px]">${gRows.length}</span>
           </td>
@@ -219,15 +213,17 @@
         <td class="row-num-cell px-2 py-1.5 text-center border-r ${borderCls}">
           <button type="button" data-action="add-record" aria-label="Tambah baris baru" class="w-6 h-6 rounded inline-flex items-center justify-center text-[#166ee1] font-bold text-base hover:bg-[#166ee1]/15 cursor-pointer">+</button>
         </td>
-        <td colspan="${table.fields.length + 1}" class="px-2.5 py-1.5 text-[11px] opacity-0 group-hover/add:opacity-60 transition">Tambah baris</td>
+        <td colspan="${table.fields.length + 2}" class="px-2.5 py-1.5 text-[11px] opacity-0 group-hover/add:opacity-60 transition">Tambah baris</td>
       </tr>` : '';
 
     canvas.innerHTML = `
       <div class="min-w-max">
-        <table class="border-collapse text-left w-full">
+        <table class="border-collapse text-left" style="width:max-content;min-width:100%">
           <thead class="sticky top-0 z-20 ${headCls} border-b ${borderCls} text-xs font-semibold">
             <tr>
-              <th class="row-num-cell px-2 py-2.5 text-center border-r ${borderCls}">#</th>
+              <th class="row-num-cell px-2 py-2.5 text-center border-r ${borderCls}">
+                ${canEdit ? `<input type="checkbox" class="row-check row-check-all" data-action="row-select-all" title="Select all rows" aria-label="Select all rows">` : ''}<span class="row-hash">#</span>
+              </th>
               ${table.fields.map(field => {
                 const w = field.width || 160;
                 const iconHint = field.showCalendarIcon ? '📅 ' : '';
@@ -245,8 +241,8 @@
                   </th>
                 `;
               }).join('')}
-              <th class="w-10 px-2 py-2.5 text-center">
-                ${canConfig ? `<button type="button" data-action="open-add-field" title="Tambah Kolom Baru" class="w-6 h-6 rounded hover:bg-[#166ee1]/20 text-[#166ee1] font-bold cursor-pointer">+</button>` : ''}
+              <th class="add-col-th">
+                ${canConfig ? `<button type="button" data-action="open-add-field" title="Tambah Kolom Baru" aria-label="Add column" class="add-col-btn">+</button>` : ''}
               </th>
             </tr>
           </thead>
@@ -257,6 +253,7 @@
         </table>
       </div>
     `;
+    updateRowSelectionUI();
   }
 
   function renderCellDisplay(rec, field, table) {

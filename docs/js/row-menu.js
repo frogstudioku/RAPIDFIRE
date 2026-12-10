@@ -16,6 +16,7 @@
   }
 
   const ROW_ICONS = {
+    ai: '<circle cx="12" cy="12" r="9" stroke-dasharray="2.5 3"/>',
     up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
     down: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
     dup: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',
@@ -41,6 +42,8 @@
     const el = rowMenuEl();
     el.className = 'row-menu' + (state.darkMode ? ' row-menu-dark' : '');
     el.innerHTML = [
+      item('ai', 'ai', 'Ask Core AI'),
+      '<div class="row-menu-sep"></div>',
       item('above', 'up', 'Insert record above', { disabled: !canEdit }),
       item('below', 'down', 'Insert record below', { disabled: !canEdit }),
       '<div class="row-menu-sep"></div>',
@@ -124,7 +127,14 @@
       tbl.records.splice(idx, 1);
       return commitRowChange(`Hapus baris di "${tbl.name}"`, 'Baris dihapus');
     }
-    if (op === 'comment') return openRowCommentsModal ? openRowCommentsModal(recId) : document.querySelector(`[data-action="open-row-comments"][data-rec-id="${CSS.escape(recId)}"]`)?.click();
+    if (op === 'comment') return openRowCommentsModal(recId);
+    if (op === 'ai') {
+      const drw = document.getElementById('omni-ai-drawer');
+      if (drw) { drw.classList.remove('hidden'); if (typeof applyBaseTheme === 'function') applyBaseTheme(); }
+      const inp = document.getElementById('omni-drawer-input');
+      if (inp) { inp.value = tr('Summarize this record:') + ' ' + recordText(getActiveTable().records.find(r => r.id === recId), getActiveTable()).slice(0, 300); inp.focus(); }
+      return;
+    }
     if (op === 'expand') return openExpandRecord(recId);
     if (op === 'template') return openApplyTemplate(recId);
     if (op === 'copyurl') {

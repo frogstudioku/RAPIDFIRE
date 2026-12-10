@@ -2095,6 +2095,50 @@
 "Komentar baris"
 ],
 [
+"{n0} selected",
+"{n0} dipilih"
+],
+[
+"Duplicate",
+"Duplikat"
+],
+[
+"Delete",
+"Hapus"
+],
+[
+"Clear selection",
+"Batal pilih"
+],
+[
+"Select row",
+"Pilih baris"
+],
+[
+"Select all rows",
+"Pilih semua baris"
+],
+[
+"{n0} rows deleted (Ctrl+Z to undo)",
+"{n0} baris dihapus (Ctrl+Z untuk membatalkan)"
+],
+[
+"{n0} rows duplicated",
+"{n0} baris diduplikasi"
+],
+[
+"Add column",
+"Tambah kolom"
+],
+[
+"Ask Core AI",
+"Tanya Core AI"
+],
+[
+"Summarize this record:",
+"Ringkas baris ini:"
+],
+[
 "Language",
 "Bahasa"
 ],
