@@ -79,3 +79,7 @@ Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisi
 - Klik kanan menu baris hanya muncul untuk baris yang dicentang.
 - Tombol "+" di ujung kanan header untuk menambah kolom (khusus Creator).
 - Seret baris: tahan pegangan ⋮⋮ lalu lepas di posisi baru (jika baris terpilih, semua baris terpilih ikut pindah). Bisa di-Undo.
+
+## Profil pengguna
+- Menu avatar → "Edit profile": nama lengkap, jabatan, nama tim, dan foto profil (dipotong persegi 160px, disimpan di dokumen pribadi `users/{uid}/appData/main`).
+- Nama juga disinkronkan ke Firebase Auth (`displayName`). Kode ada di `js/profile.js`.
