@@ -151,25 +151,25 @@ thead th:first-child .row-check-all{opacity:1;vertical-align:middle}
 
 /* ===== Chat ===== */
 .chat-overlay{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px}
-.chat-shell{position:relative;display:grid;grid-template-columns:320px 1fr;width:min(1100px,100%);height:min(720px,100%);background:#eaf0f0;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);color:#1f2933;font-size:13px}
+.chat-shell{position:relative;display:grid;grid-template-columns:320px 1fr;width:min(1100px,100%);height:min(720px,100%);background:#f8fafc;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);color:#1f2933;font-size:13px}
 .chat-loading{grid-column:1/-1;display:flex;align-items:center;justify-content:center;color:#64748b}
 .chat-close{position:absolute;top:12px;right:12px;z-index:5;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;color:#475569}
 .chat-side{display:flex;flex-direction:column;padding:22px 16px 10px;min-height:0}
-.chat-me{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:14px;border-bottom:1px solid #d5dfdf}
+.chat-me{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:14px;border-bottom:1px solid #e2e8f0}
 .chat-me-name{font-weight:800;font-size:17px;margin-top:10px}
 .chat-me-handle{color:#8a9aa0;font-size:12px}
-.chat-ws-name,.chat-ws-select{margin-top:8px;font-size:11.5px;font-weight:700;color:#166ee1;background:#fff;border:1px solid #d5dfdf;border-radius:999px;padding:3px 12px;max-width:100%}
+.chat-ws-name,.chat-ws-select{margin-top:8px;font-size:11.5px;font-weight:700;color:#166ee1;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:3px 12px;max-width:100%}
 .chat-side-head{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
 .chat-side-head h3{font-size:20px;font-weight:800;margin:0}
-.chat-icon-btn{width:34px;height:34px;border-radius:10px;border:0;background:#e0e9e9;color:#475569;cursor:pointer;font-size:15px;line-height:1}
-.chat-icon-btn:hover{background:#d3dfdf}
-.chat-tabs{display:flex;gap:16px;margin:8px 0 6px;border-bottom:1px solid #d5dfdf}
+.chat-icon-btn{width:34px;height:34px;border-radius:10px;border:0;background:#e9eef5;color:#475569;cursor:pointer;font-size:15px;line-height:1}
+.chat-icon-btn:hover{background:#dbe3ee}
+.chat-tabs{display:flex;gap:16px;margin:8px 0 6px;border-bottom:1px solid #e2e8f0}
 .chat-tab{background:none;border:0;padding:6px 2px;cursor:pointer;color:#8a9aa0;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
 .chat-tab.active{color:#1f2933;border-bottom-color:#f0643b}
 .chat-list{flex:1;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:2px}
 .chat-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 10px;border:0;border-radius:14px;background:transparent;cursor:pointer;color:inherit}
-.chat-item:hover{background:rgba(255,255,255,.55)}
-.chat-item.active{background:#d4e1e1}
+.chat-item:hover{background:#eef2f7}
+.chat-item.active{background:#e3eaf4}
 .chat-item-body{flex:1;min-width:0}
 .chat-item-title{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-item-last{color:#8a9aa0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
@@ -177,7 +177,7 @@ thead th:first-child .row-check-all{opacity:1;vertical-align:middle}
 .chat-dot{width:9px;height:9px;border-radius:50%;background:#f0643b;display:block}
 .chat-empty-list{padding:18px 10px;color:#8a9aa0;font-size:12.5px}
 .chat-av{border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;background:#fde7df center/cover no-repeat;color:#f0643b}
-.chat-main{background:#fff;border-radius:22px 0 0 22px;margin:8px 0 8px 0;display:flex;flex-direction:column;min-width:0;min-height:0;margin-right:8px;border-radius:20px}
+.chat-main{background:#fff;border:1px solid #e8edf3;border-radius:22px 0 0 22px;margin:8px 0 8px 0;display:flex;flex-direction:column;min-width:0;min-height:0;margin-right:8px;border-radius:20px}
 .chat-top{display:flex;align-items:center;gap:10px;padding:16px 56px 8px 20px}
 .chat-search{flex:1;padding:10px 14px;border-radius:12px;border:0;background:#eef3f3;font-size:13px;outline:none}
 .chat-back{display:none}
@@ -227,3 +227,14 @@ thead th:first-child .row-check-all{opacity:1;vertical-align:middle}
   .chat-back{display:inline-block}
   .chat-top{padding-right:50px}
 }
+
+.chat-teams{margin-top:12px}
+.chat-teams.hidden{display:none}
+.chat-teams-head{display:flex;align-items:center;justify-content:space-between}
+.chat-teams-head h3{font-size:18px;font-weight:800;margin:0}
+.chat-arrow{width:24px;height:24px;border:0;border-radius:8px;background:#e9eef5;color:#475569;font-size:16px;line-height:1;cursor:pointer;margin-left:4px}
+.chat-arrow.hidden{display:none}
+.chat-strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 2px 8px;scrollbar-width:thin}
+.chat-strip-item{flex:0 0 calc((100% - 24px) / 5);min-width:52px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;scroll-snap-align:start;padding:2px 0;color:#475569;font-size:11px;border-radius:10px}
+.chat-strip-item:hover{background:#eef2f7}
+.chat-strip-item span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
