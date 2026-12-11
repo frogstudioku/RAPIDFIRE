@@ -473,6 +473,8 @@
           <div class="px-3.5 py-2 border-b border-slate-100">
             <div id="dropdown-user-name" class="font-bold text-slate-900">Ari Fitriansyah</div>
             <div id="dropdown-user-email" class="text-slate-500 truncate">ari@workspace-pro.id</div>
+            <div id="dropdown-user-role" class="hidden text-slate-600 truncate mt-0.5"></div>
+            <button type="button" data-action="open-profile" class="mt-1.5 text-[#166ee1] hover:underline font-semibold cursor-pointer">Edit profile</button>
           </div>
           <button type="button" data-action="open-workspace-invite" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-semibold block cursor-pointer">Kelola Undangan &amp; Role Workspace</button>
           <button type="button" data-action="go-landing" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 block cursor-pointer">Beranda Firetable.app</button>
@@ -639,7 +641,6 @@
       <button type="button" data-action="toggle-omni-drawer" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Core AI Assistant">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1"/></svg>
       </button>
-      <div class="lang-switch lang-switch-col" role="group" aria-label="Language"><button type="button" data-action="set-lang" data-lang="en" class="lang-btn" title="English">EN</button><button type="button" data-action="set-lang" data-lang="id" class="lang-btn" title="Bahasa Indonesia">ID</button></div>
       <button type="button" data-action="toggle-base-theme" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Ganti Tema Gelap / Terang">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg>
       </button>
@@ -858,6 +859,7 @@
   <script src="js/longtext-editor.js"></script>
   <script src="js/field-modal.js"></script>
   <script src="js/row-menu.js"></script>
+  <script src="js/profile.js"></script>
   <script src="js/ai.js"></script>
   <script src="js/events.js"></script>
   <script src="js/main.js"></script>
