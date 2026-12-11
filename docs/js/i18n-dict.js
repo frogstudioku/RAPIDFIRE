@@ -2215,6 +2215,102 @@
 "{n0} anggota"
 ],
 [
+"Chats",
+"Percakapan"
+],
+[
+"All",
+"Semua"
+],
+[
+"Group",
+"Grup"
+],
+[
+"Loading…",
+"Memuat…"
+],
+[
+"New chat",
+"Chat baru"
+],
+[
+"Direct message",
+"Pesan langsung"
+],
+[
+"New group",
+"Grup baru"
+],
+[
+"Group name",
+"Nama grup"
+],
+[
+"Create group",
+"Buat grup"
+],
+[
+"Search here",
+"Cari di sini"
+],
+[
+"Type here",
+"Ketik di sini"
+],
+[
+"Send ➤",
+"Kirim ➤"
+],
+[
+"Members",
+"Anggota"
+],
+[
+"Delete group",
+"Hapus grup"
+],
+[
+"Select a chat to start messaging",
+"Pilih chat untuk mulai berkirim pesan"
+],
+[
+"Say hello 👋",
+"Sapa dulu 👋"
+],
+[
+"No groups yet",
+"Belum ada grup"
+],
+[
+"No chats yet. Tap ＋ to start one.",
+"Belum ada chat. Ketuk ＋ untuk memulai."
+],
+[
+"Group name is required.",
+"Nama grup wajib diisi."
+],
+[
+"Pick at least one member.",
+"Pilih minimal satu anggota."
+],
+[
+"No other Creator or Editor in this workspace yet.",
+"Belum ada Creator atau Editor lain di workspace ini."
+],
+[
+"Delete this group and all its messages?",
+"Hapus grup ini beserta semua pesannya?"
+],
+[
+"Chat is only for Creators and Editors.",
+"Chat hanya untuk Creator dan Editor."
+],
+[
+"New chat",
+"Chat baru"
+],
+[
 "Language",
 "Bahasa"
 ],

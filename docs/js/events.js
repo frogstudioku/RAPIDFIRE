@@ -143,6 +143,7 @@
 
     // Workspace Invite & Role Selection
     if (action === 'open-teams') return openTeamsModal();
+    if (action === 'open-chat') return openChat();
     if (action === 'open-profile') return openProfileModal();
     if (action === 'save-profile') return saveProfile();
     if (action === 'profile-photo-pick') return document.getElementById('profile-photo-input')?.click();

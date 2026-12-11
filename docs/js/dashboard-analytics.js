@@ -25,6 +25,7 @@
     if (dropNameEl) dropNameEl.textContent = state.user.name;
     if (dropEmailEl) dropEmailEl.textContent = state.user.email;
     renderUserChip();
+    refreshChatButton();
 
     const wsListEl = document.getElementById('home-workspaces-list');
     const basesGridEl = document.getElementById('home-bases-grid');
