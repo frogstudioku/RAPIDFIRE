@@ -105,7 +105,7 @@ ${worksheetXml}
         <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-1">
-              <span>📊 Google Drive → Google Sheet Auto-Backup</span>
+              <span class="inline-flex items-center gap-2"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M13.2,39H24.35l-7.8-13.5H11.1L8.2,30.45q-0.75,1.3-0.75,2.82T8.2,36.12t2.1,2.1T13.2,39ZM24,32.3l3.95-6.8H20l4,6.8ZM12.8,22.5H29.7l2.7-4.7l-3.45-5.95q-0.75-1.3-2.06-2.08T24,9q-1.55,0-2.88,0.75T19,11.85L12.8,22.5ZM25.7,42H13.2q-2.38,0-4.42-1.17T5.57,37.6T4.4,33.25T5.55,28.9L16.4,10.35q1.2-2.05,3.2-3.2T23.98,6t4.4,1.16t3.18,3.19L40.4,25.5q-0.87-0.09-1.76-0.12T36.9,25.45l-2.75-4.7L29.3,29.1q-1.9,1.8-2.97,4.25t-1.08,5.3q0,0.85,0.1,1.7T25.7,42ZM37,46V40H31V37h6V31h3v6h6v3H40v6H37ZM34.15,20.75Z"/></svg><span>Google Drive → Google Sheet Auto-Backup</span></span>
             </div>
             <h3 class="text-base font-bold text-slate-950">${esc(base.name)}</h3>
             <p class="text-xs text-slate-500">Setiap perubahan data, penambahan tabel, atau duplikasi tabel otomatis memperbarui format Google Sheet.</p>
