@@ -37,7 +37,7 @@
     if (c.type === 'group' || c.type === 'team') {
       const nm = chatTitle(c);
       const col = CHAT_COLORS[(nm || 'G').charCodeAt(0) % CHAT_COLORS.length];
-      return `<div class="chat-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.6)}px;background:${col}22;color:${col}">${c.type === 'team' ? '👥' : esc((nm || 'G')[0].toUpperCase())}</div>`;
+      return `<div class="chat-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.6)}px;background:${col}22;color:${col}">${c.type === 'team' ? `<svg viewBox="0 0 24 24" width="${Math.round(size*0.5)}" height="${Math.round(size*0.5)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.6a3 3 0 010 5.8"/><path d="M18 14.4c1.7.6 2.8 2.2 2.8 4.6"/></svg>` : esc((nm || 'G')[0].toUpperCase())}</div>`;
     }
     const other = (c.members || []).find(m => m !== chatMe()) || chatMe();
     return personAvatar(chatPerson(other), size);
@@ -167,7 +167,7 @@
     if (CHAT.view === 'new') return chatRenderNew(main);
     const c = chatActive();
     if (!c) {
-      main.innerHTML = `<div class="chat-placeholder"><div class="chat-ph-ico">💬</div><div>Select a chat to start messaging</div></div>`;
+      main.innerHTML = `<div class="chat-placeholder"><div class="chat-ph-ico"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-3.6A8 8 0 1120 12z"/><path d="M9 11h6M9 14h4"/></svg></div><div>Select a chat to start messaging</div></div>`;
       return;
     }
     if (rebuild || !document.getElementById('chat-msgs')) {
