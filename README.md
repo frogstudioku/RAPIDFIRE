@@ -88,3 +88,9 @@ Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisi
 - Tombol **Teams** (kiri "Invite Users") menampilkan kartu seluruh anggota workspace: foto, nama, role, jabatan, tim. Pemilik (Creator) selalu ikut; undangan pending tampil redup di akhir.
 - Profil publik disimpan di `workspaces/{wsId}/profiles/{email}` (dibaca anggota aktif, ditulis pemiliknya). **Firestore Rules harus dipublikasikan ulang** (`firestore.rules` sudah diperbarui).
 - Profil dipublikasikan otomatis saat login, saat menyimpan profil, dan saat Teams dibuka.
+
+## Chat
+- Tombol **Chat** (kanan "Teams") membuka ruang chat: pesan langsung 1-1 dan grup, tab **All** / **Group**.
+- Hanya **Creator & Editor** yang melihat tombol dan isi chat; Commenter & Read only tidak bisa (dijaga juga di Firestore Rules).
+- Dibatasi per workspace; hanya Creator yang bisa membuat/menghapus grup.
+- Data: `workspaces/{wsId}/chats/{chatId}` dan `.../messages/{msgId}`. **Publikasikan ulang `firestore.rules`.**

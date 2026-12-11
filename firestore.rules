@@ -67,6 +67,57 @@ service cloud.firestore {
         allow delete: if isActiveMember(wsId) && (profileId == myEmail() || isCreator(wsId));
       }
 
+      // ---------- Chat: hanya Creator & Editor, hanya peserta percakapan ----------
+      match /chats/{chatId} {
+        function chatOk() { return canEdit(wsId); }
+        function otherOf(d) { return d.members[0] == myEmail() ? d.members[1] : d.members[0]; }
+        function otherOk(d) {
+          return exists(memberPath(wsId, otherOf(d)))
+            && get(memberPath(wsId, otherOf(d))).data.status == 'active'
+            && get(memberPath(wsId, otherOf(d))).data.role in ['Creator', 'Editor'];
+        }
+
+        allow read: if chatOk() && myEmail() in resource.data.members;
+
+        allow create: if chatOk()
+                      && myEmail() in request.resource.data.members
+                      && request.resource.data.keys().hasOnly(['type', 'name', 'members', 'createdBy', 'createdAt', 'lastMessage', 'lastAt'])
+                      && request.resource.data.createdBy == myEmail()
+                      && (
+                        ( request.resource.data.type == 'direct'
+                          && request.resource.data.members.size() == 2
+                          && request.resource.data.members[0] != request.resource.data.members[1]
+                          && otherOk(request.resource.data) )
+                        ||
+                        ( request.resource.data.type == 'group'
+                          && isCreator(wsId)
+                          && request.resource.data.name is string
+                          && request.resource.data.name.size() > 0
+                          && request.resource.data.name.size() <= 60
+                          && request.resource.data.members.size() <= 50 )
+                      );
+
+        // Anggota hanya boleh memperbarui pesan terakhir; Creator boleh mengubah grup.
+        allow update: if chatOk() && myEmail() in resource.data.members && (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastAt'])
+          || (isCreator(wsId) && resource.data.type == 'group')
+        );
+
+        allow delete: if isCreator(wsId) && resource.data.type == 'group';
+
+        match /messages/{msgId} {
+          function inChat() { return chatOk() && myEmail() in get(/databases/$(database)/documents/workspaces/$(wsId)/chats/$(chatId)).data.members; }
+          allow read: if inChat();
+          allow create: if inChat()
+                        && request.resource.data.keys().hasOnly(['sender', 'text', 'ts'])
+                        && request.resource.data.sender == myEmail()
+                        && request.resource.data.text is string
+                        && request.resource.data.text.size() > 0
+                        && request.resource.data.text.size() <= 2000;
+          allow delete: if isCreator(wsId);
+        }
+      }
+
       // Satu dokumen per base.
       match /bases/{baseId} {
         allow read: if isActiveMember(wsId);
