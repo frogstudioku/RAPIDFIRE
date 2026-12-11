@@ -2195,6 +2195,26 @@
 "Undang User"
 ],
 [
+"Teams",
+"Tim"
+],
+[
+"Search by name",
+"Cari berdasarkan nama"
+],
+[
+"Loading team…",
+"Memuat tim…"
+],
+[
+"Pending invite",
+"Undangan tertunda"
+],
+[
+"{n0} members",
+"{n0} anggota"
+],
+[
 "Language",
 "Bahasa"
 ],

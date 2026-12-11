@@ -68,11 +68,11 @@
   function i18nNode(node) {
     if (node.nodeType === 3) {
       const p = node.parentNode;
-      if (p && I18N_SKIP_TAGS.has(p.nodeName)) return;
+      if (p && (I18N_SKIP_TAGS.has(p.nodeName) || (p.closest && p.closest('[translate="no"]')))) return;
       const v = tr(node.nodeValue);
       if (v !== node.nodeValue) node.nodeValue = v;
     } else if (node.nodeType === 1) {
-      if (I18N_SKIP_TAGS.has(node.nodeName)) return;
+      if (I18N_SKIP_TAGS.has(node.nodeName) || node.getAttribute('translate') === 'no') return;
       I18N_ATTRS.forEach(a => {
         if (node.hasAttribute(a)) { const v = tr(node.getAttribute(a)); if (v !== node.getAttribute(a)) node.setAttribute(a, v); }
       });

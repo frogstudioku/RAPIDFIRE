@@ -94,6 +94,7 @@
       };
       try { localStorage.setItem("firetable_pro_state_v5_" + user.uid, JSON.stringify(state)); } catch {}
       rebuildShadow();
+      setTimeout(() => { try { publishMyProfile(); } catch {} }, 1500);
       historyReset();
     } catch (error) {
       console.error("Firestore load failed:", error);

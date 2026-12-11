@@ -111,6 +111,7 @@
     const cu = firebaseAuth?.currentUser;
     if (cu && cu.displayName !== name) { try { await cu.updateProfile({ displayName: name }); } catch (err) { console.warn(err); } }
     saveState();
+    publishMyProfile();
     closeModal();
     renderUserChip();
     if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
