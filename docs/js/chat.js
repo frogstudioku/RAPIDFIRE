@@ -28,14 +28,16 @@
     return CHAT.people.find(p => p.email === email) || { email, name: String(email).split('@')[0], photo: '' };
   }
   function chatTitle(c) {
+    if (c.type === 'team') return CHAT.ws.name + ' Team';
     if (c.type === 'group') return c.name || 'Group';
     const other = (c.members || []).find(m => m !== chatMe()) || chatMe();
     return chatPerson(other).name;
   }
   function chatAvatar(c, size) {
-    if (c.type === 'group') {
-      const col = CHAT_COLORS[(c.name || 'G').charCodeAt(0) % CHAT_COLORS.length];
-      return `<div class="chat-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.6)}px;background:${col}22;color:${col}">${esc((c.name || 'G')[0].toUpperCase())}</div>`;
+    if (c.type === 'group' || c.type === 'team') {
+      const nm = chatTitle(c);
+      const col = CHAT_COLORS[(nm || 'G').charCodeAt(0) % CHAT_COLORS.length];
+      return `<div class="chat-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.6)}px;background:${col}22;color:${col}">${c.type === 'team' ? '👥' : esc((nm || 'G')[0].toUpperCase())}</div>`;
     }
     const other = (c.members || []).find(m => m !== chatMe()) || chatMe();
     return personAvatar(chatPerson(other), size);
@@ -62,6 +64,16 @@
     try { CHAT.people = await buildTeamMembers(ws); } catch (e) { console.warn(e); }
     CHAT.people = CHAT.people.filter(p => !p.pending && ['Creator', 'Editor'].includes(p.role));
     chatRenderShell();
+    // Ruang tim otomatis: semua Creator & Editor ikut (chat 'all'); dibuat sekali oleh siapa pun yang pertama membuka.
+    try {
+      const teamRef = chatCol().doc('all');
+      const ex = await teamRef.get();
+      if (!ex.exists) await teamRef.set({ type: 'team', name: '', members: [], createdBy: chatMe(), createdAt: Date.now(), lastMessage: null, lastAt: 0 });
+      CHAT.unsubTeam = teamRef.onSnapshot(d => {
+        if (d.exists) CHAT.chats.set('all', Object.assign({ id: 'all' }, d.data()));
+        chatRenderList(); chatRenderMain(false);
+      }, err => console.warn('Chat tim:', err));
+    } catch (err) { console.warn('Ruang tim belum tersedia (periksa Firestore Rules):', err.message || err); }
     CHAT.unsubChats = chatCol().where('members', 'array-contains', chatMe()).onSnapshot(snap => {
       snap.docChanges().forEach(ch => {
         if (ch.type === 'removed') { CHAT.chats.delete(ch.doc.id); if (CHAT.activeId === ch.doc.id) { CHAT.activeId = null; chatStopMsgs(); } }
@@ -73,6 +85,8 @@
 
   function closeChat(keepOverlay) {
     try { CHAT.unsubChats && CHAT.unsubChats(); } catch {}
+    try { CHAT.unsubTeam && CHAT.unsubTeam(); } catch {}
+    CHAT.unsubTeam = null;
     chatStopMsgs();
     CHAT.unsubChats = null;
     const ov = document.getElementById('chat-overlay');
@@ -93,6 +107,11 @@
           ${multi ? `<select id="chat-ws-select" class="chat-ws-select">${chatWorkspaces().map(w => `<option value="${w.id}" ${w.id === CHAT.ws.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>`
                   : `<div class="chat-ws-name" translate="no">${esc(CHAT.ws.name)}</div>`}
         </div>
+        <div id="chat-teams" class="chat-teams">
+          <div class="chat-teams-head"><h3>Teams</h3>
+            <span><button type="button" data-chat="strip" data-dir="-1" class="chat-arrow" aria-label="Scroll left">‹</button><button type="button" data-chat="strip" data-dir="1" class="chat-arrow" aria-label="Scroll right">›</button></span></div>
+          <div id="chat-strip" class="chat-strip"></div>
+        </div>
         <div class="chat-side-head">
           <h3>Chats</h3>
           <button type="button" data-chat="new" class="chat-icon-btn" title="New chat" aria-label="New chat">＋</button>
@@ -110,8 +129,9 @@
   function chatRenderList() {
     const el = document.getElementById('chat-list'); if (!el) return;
     document.querySelectorAll('.chat-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === CHAT.tab));
-    const items = [...CHAT.chats.values()].filter(c => CHAT.tab === 'all' || c.type === 'group')
-      .sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
+    const items = [...CHAT.chats.values()].filter(c => CHAT.tab === 'all' || c.type !== 'direct')
+      .sort((a, b) => (CHAT.tab === 'group' ? (b.type === 'team') - (a.type === 'team') : 0) || (b.lastAt || 0) - (a.lastAt || 0));
+    chatRenderStrip();
     el.innerHTML = items.length ? items.map(c => {
       const lm = c.lastMessage;
       const unread = lm && lm.sender !== chatMe() && lm.at > getRead(c.id) && c.id !== CHAT.activeId;
@@ -125,6 +145,18 @@
         <div class="chat-item-meta"><span>${lm ? fmtTime(lm.at) : ''}</span>${unread ? '<i class="chat-dot"></i>' : ''}</div>
       </button>`;
     }).join('') : `<div class="chat-empty-list">${CHAT.tab === 'group' ? 'No groups yet' : 'No chats yet. Tap ＋ to start one.'}</div>`;
+  }
+
+  // Semua anggota (Creator/Editor) workspace, geser kiri-kanan bila lebih dari 5.
+  function chatRenderStrip() {
+    const box = document.getElementById('chat-teams'), strip = document.getElementById('chat-strip'); if (!box || !strip) return;
+    const others = CHAT.people.filter(p => p.email !== chatMe());
+    box.classList.toggle('hidden', CHAT.tab !== 'all' || !others.length);
+    if (strip.dataset.sig === others.map(p => p.email + p.name + p.photo.length).join('|')) return;
+    strip.dataset.sig = others.map(p => p.email + p.name + p.photo.length).join('|');
+    strip.innerHTML = others.map(p => `<button type="button" data-chat="dm" data-email="${esc(p.email)}" class="chat-strip-item" title="${esc(p.name)}">
+      ${personAvatar(p, 46)}<span translate="no">${esc(p.name.split(' ')[0])}</span></button>`).join('');
+    box.querySelectorAll('.chat-arrow').forEach(a => a.classList.toggle('hidden', others.length <= 5));
   }
 
   function chatActive() { return CHAT.chats.get(CHAT.activeId) || (CHAT.draft && CHAT.draft.id === CHAT.activeId ? CHAT.draft : null); }
@@ -145,7 +177,7 @@
           <input id="chat-search" class="chat-search" type="search" placeholder="Search here">
           <button type="button" data-chat="info" class="chat-icon-btn" aria-label="Info">•••</button>
         </div>
-        <div class="chat-title-row">${chatAvatar(c, 34)}<h2 translate="no">${esc(chatTitle(c))}</h2><span class="chat-sub">${c.type === 'group' ? (c.members || []).length + ' members' : ''}</span></div>
+        <div class="chat-title-row">${chatAvatar(c, 34)}<h2 translate="no">${esc(chatTitle(c))}</h2><span class="chat-sub">${c.type === 'group' ? (c.members || []).length + ' members' : (c.type === 'team' ? CHAT.people.length + ' members' : '')}</span></div>
         <div id="chat-info" class="chat-info hidden"></div>
         <div id="chat-msgs" class="chat-msgs"></div>
         <div class="chat-compose">
@@ -192,7 +224,7 @@
     if (!CHAT.info) return;
     const isCreator = getCurrentUserRole(CHAT.ws) === 'Creator';
     el.innerHTML = `<div class="chat-info-title">Members</div>` +
-      (c.members || []).map(e => `<div class="chat-info-row">${personAvatar(chatPerson(e), 26)}<span translate="no">${esc(chatPerson(e).name)}</span></div>`).join('') +
+      (c.type === 'team' ? CHAT.people.map(p => p.email) : (c.members || [])).map(e => `<div class="chat-info-row">${personAvatar(chatPerson(e), 26)}<span translate="no">${esc(chatPerson(e).name)}</span></div>`).join('') +
       (c.type === 'group' && isCreator && CHAT.chats.has(c.id) ? `<button type="button" data-chat="delete-group" class="chat-danger">Delete group</button>` : '');
   }
 
@@ -295,6 +327,7 @@
     const a = t.dataset.chat;
     if (a === 'tab') { CHAT.tab = t.dataset.tab; chatRenderList(); }
     else if (a === 'open') chatSelect(t.dataset.id);
+    else if (a === 'strip') document.getElementById('chat-strip')?.scrollBy({ left: Number(t.dataset.dir) * 230, behavior: 'smooth' });
     else if (a === 'new') { CHAT.view = 'new'; CHAT.activeId = null; chatStopMsgs(); chatRenderMain(true); chatRenderList(); }
     else if (a === 'dm') chatOpenDm(t.dataset.email);
     else if (a === 'back') { CHAT.view = 'chat'; CHAT.activeId = null; chatStopMsgs(); chatRenderMain(true); chatRenderList(); }
