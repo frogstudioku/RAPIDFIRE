@@ -238,3 +238,6 @@ thead th:first-child .row-check-all{opacity:1;vertical-align:middle}
 .chat-strip-item{flex:0 0 calc((100% - 24px) / 5);min-width:52px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;scroll-snap-align:start;padding:2px 0;color:#475569;font-size:11px;border-radius:10px}
 .chat-strip-item:hover{background:#eef2f7}
 .chat-strip-item span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.chat-av svg{display:block}
+.chat-ph-ico svg{display:inline-block;color:#b6c2cc}
