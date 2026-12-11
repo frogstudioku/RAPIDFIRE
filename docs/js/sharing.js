@@ -54,7 +54,10 @@
     out.user = {
       name,
       email: user.email,
-      initials: String(name || 'U').split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase()
+      initials: String(name || 'U').split(/\s+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase(),
+      title: out.user?.title || '',
+      team: out.user?.team || '',
+      photo: out.user?.photo || ''
     };
     return { state: out, migratedToShared: true, updatedAt: tsNow(), schemaVersion: 2 };
   }

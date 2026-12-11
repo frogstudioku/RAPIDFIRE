@@ -2139,6 +2139,54 @@
 "Ringkas baris ini:"
 ],
 [
+"Edit profile",
+"Edit profil"
+],
+[
+"Change photo",
+"Ganti foto"
+],
+[
+"Remove photo",
+"Hapus foto"
+],
+[
+"JPG or PNG, cropped to a square.",
+"JPG atau PNG, dipotong persegi."
+],
+[
+"Full name",
+"Nama lengkap"
+],
+[
+"Job title",
+"Jabatan"
+],
+[
+"Team name",
+"Nama tim"
+],
+[
+"Full name is required.",
+"Nama lengkap wajib diisi."
+],
+[
+"Profile updated",
+"Profil diperbarui"
+],
+[
+"e.g. Ari Fitriansyah",
+"mis. Ari Fitriansyah"
+],
+[
+"e.g. Graphic Designer",
+"mis. Graphic Designer"
+],
+[
+"e.g. Creative",
+"mis. Creative"
+],
+[
 "Language",
 "Bahasa"
 ],

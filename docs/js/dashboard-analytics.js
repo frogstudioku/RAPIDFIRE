@@ -24,6 +24,7 @@
     if (userInitEl) userInitEl.textContent = state.user.initials;
     if (dropNameEl) dropNameEl.textContent = state.user.name;
     if (dropEmailEl) dropEmailEl.textContent = state.user.email;
+    renderUserChip();
 
     const wsListEl = document.getElementById('home-workspaces-list');
     const basesGridEl = document.getElementById('home-bases-grid');

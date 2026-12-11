@@ -142,6 +142,10 @@
     }
 
     // Workspace Invite & Role Selection
+    if (action === 'open-profile') return openProfileModal();
+    if (action === 'save-profile') return saveProfile();
+    if (action === 'profile-photo-pick') return document.getElementById('profile-photo-input')?.click();
+    if (action === 'profile-photo-remove') { profilePhotoDraft = ''; return setProfilePreview(''); }
     if (action === 'open-workspace-invite') {
       return openWorkspaceInviteModal(target.dataset.wsId || null);
     }

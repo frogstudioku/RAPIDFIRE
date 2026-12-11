@@ -87,7 +87,10 @@
       state.user = {
         name: displayName,
         email: user.email || "",
-        initials: displayName.split(/\s+/).filter(Boolean).map(part => part[0]).join("").slice(0, 2).toUpperCase()
+        initials: displayName.split(/\s+/).filter(Boolean).map(part => part[0]).join("").slice(0, 2).toUpperCase(),
+        title: personal.user?.title || "",
+        team: personal.user?.team || "",
+        photo: personal.user?.photo || ""
       };
       try { localStorage.setItem("firetable_pro_state_v5_" + user.uid, JSON.stringify(state)); } catch {}
       rebuildShadow();
