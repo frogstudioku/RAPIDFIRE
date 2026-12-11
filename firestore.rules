@@ -57,6 +57,16 @@ service cloud.firestore {
 
       allow delete: if verified() && resource.data.ownerUid == request.auth.uid;
 
+      // Profil publik anggota (nama, jabatan, tim, foto): dibaca anggota aktif, ditulis oleh pemiliknya sendiri.
+      match /profiles/{profileId} {
+        allow read: if isActiveMember(wsId);
+        allow create, update: if isActiveMember(wsId)
+                              && profileId == myEmail()
+                              && request.resource.data.keys().hasOnly(['name', 'title', 'team', 'photo', 'updatedAt'])
+                              && request.resource.data.photo.size() < 60000;
+        allow delete: if isActiveMember(wsId) && (profileId == myEmail() || isCreator(wsId));
+      }
+
       // Satu dokumen per base.
       match /bases/{baseId} {
         allow read: if isActiveMember(wsId);
