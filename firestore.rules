@@ -77,19 +77,25 @@ service cloud.firestore {
             && get(memberPath(wsId, otherOf(d))).data.role in ['Creator', 'Editor'];
         }
 
-        allow read: if chatOk() && myEmail() in resource.data.members;
+        // Chat 'all' = ruang tim otomatis: semua Creator & Editor workspace ikut, tanpa daftar anggota.
+        allow read: if chatOk() && (chatId == 'all' || myEmail() in resource.data.members);
 
         allow create: if chatOk()
-                      && myEmail() in request.resource.data.members
                       && request.resource.data.keys().hasOnly(['type', 'name', 'members', 'createdBy', 'createdAt', 'lastMessage', 'lastAt'])
                       && request.resource.data.createdBy == myEmail()
                       && (
-                        ( request.resource.data.type == 'direct'
+                        ( request.resource.data.type == 'team'
+                          && chatId == 'all'
+                          && request.resource.data.members.size() == 0 )
+                        ||
+                        ( myEmail() in request.resource.data.members
+                          && request.resource.data.type == 'direct'
                           && request.resource.data.members.size() == 2
                           && request.resource.data.members[0] != request.resource.data.members[1]
                           && otherOk(request.resource.data) )
                         ||
-                        ( request.resource.data.type == 'group'
+                        ( myEmail() in request.resource.data.members
+                          && request.resource.data.type == 'group'
                           && isCreator(wsId)
                           && request.resource.data.name is string
                           && request.resource.data.name.size() > 0
@@ -98,7 +104,7 @@ service cloud.firestore {
                       );
 
         // Anggota hanya boleh memperbarui pesan terakhir; Creator boleh mengubah grup.
-        allow update: if chatOk() && myEmail() in resource.data.members && (
+        allow update: if chatOk() && (chatId == 'all' || myEmail() in resource.data.members) && (
           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastAt'])
           || (isCreator(wsId) && resource.data.type == 'group')
         );
@@ -106,7 +112,7 @@ service cloud.firestore {
         allow delete: if isCreator(wsId) && resource.data.type == 'group';
 
         match /messages/{msgId} {
-          function inChat() { return chatOk() && myEmail() in get(/databases/$(database)/documents/workspaces/$(wsId)/chats/$(chatId)).data.members; }
+          function inChat() { return chatOk() && (chatId == 'all' || myEmail() in get(/databases/$(database)/documents/workspaces/$(wsId)/chats/$(chatId)).data.members); }
           allow read: if inChat();
           allow create: if inChat()
                         && request.resource.data.keys().hasOnly(['sender', 'text', 'ts'])

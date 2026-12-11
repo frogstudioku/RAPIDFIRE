@@ -94,3 +94,5 @@ Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisi
 - Hanya **Creator & Editor** yang melihat tombol dan isi chat; Commenter & Read only tidak bisa (dijaga juga di Firestore Rules).
 - Dibatasi per workspace; hanya Creator yang bisa membuat/menghapus grup.
 - Data: `workspaces/{wsId}/chats/{chatId}` dan `.../messages/{msgId}`. **Publikasikan ulang `firestore.rules`.**
+- Ruang tim otomatis (`chats/all`): semua Creator & Editor workspace langsung masuk grup "<Workspace> Team" tanpa daftar anggota; jika role berubah, akses ikut berubah.
+- Strip **Teams** di tab All: foto + nama semua anggota Creator/Editor, geser kiri/kanan (panah) bila lebih dari 5; ketuk untuk chat langsung.
