@@ -83,3 +83,8 @@ Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisi
 ## Profil pengguna
 - Menu avatar → "Edit profile": nama lengkap, jabatan, nama tim, dan foto profil (dipotong persegi 160px, disimpan di dokumen pribadi `users/{uid}/appData/main`).
 - Nama juga disinkronkan ke Firebase Auth (`displayName`). Kode ada di `js/profile.js`.
+
+## Teams
+- Tombol **Teams** (kiri "Invite Users") menampilkan kartu seluruh anggota workspace: foto, nama, role, jabatan, tim. Pemilik (Creator) selalu ikut; undangan pending tampil redup di akhir.
+- Profil publik disimpan di `workspaces/{wsId}/profiles/{email}` (dibaca anggota aktif, ditulis pemiliknya). **Firestore Rules harus dipublikasikan ulang** (`firestore.rules` sudah diperbarui).
+- Profil dipublikasikan otomatis saat login, saat menyimpan profil, dan saat Teams dibuka.
