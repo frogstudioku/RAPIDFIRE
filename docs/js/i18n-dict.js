@@ -2307,6 +2307,18 @@
 "Chat baru"
 ],
 [
+"Campaign Name, Brand, Brief (full-text pop-up), Marcom, Status, Ticket Number, Derivative, Ticket Accepted, Date, Ticket FA, Comment & Work Duration (working days calculated automatically, excluding Saturdays/Sundays and negative values).",
+"Campaign Name, Brand, Brief (pop-up teks lengkap), Marcom, Status, Nomor Tiket, Turunan, Ticket Accepted, Tanggal, Ticket FA, Komentar & Work Duration (hari kerja dihitung otomatis tanpa Sabtu/Minggu & tanpa angka negatif)."
+],
+[
+"Working days between Ticket Accepted and Ticket FA (weekends excluded; empty if dates are incomplete)",
+"Selisih hari kerja Ticket FA dikurangi Ticket Accepted (Sabtu & Minggu tidak dihitung; kosong jika tanggal belum lengkap)"
+],
+[
+"Base \"{0}\" created successfully!",
+"Base \"{0}\" berhasil dibuat!"
+],
+[
 "Language",
 "Bahasa"
 ],

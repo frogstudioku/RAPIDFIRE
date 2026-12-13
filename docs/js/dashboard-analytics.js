@@ -80,7 +80,7 @@
           id: 'tpl-marcom-tracker',
           badge: '12 Kolom · Hari Kerja Otomatis',
           name: 'Campaign & Marcom Ticket Tracker (12 Kolom)',
-          desc: 'Campaign Name, Brand, Brief (Pop-up full text), Marcom, Status, Ticket Number, Turunan, Ticket Accepted, Date, Ticket FA, Comment & Work Duration (otomatis hitung hari kerja tanpa Sabtu/Minggu & tanpa angka negatif).',
+          desc: 'Campaign Name, Brand, Brief (pop-up teks lengkap), Marcom, Status, Nomor Tiket, Turunan, Ticket Accepted, Tanggal, Ticket FA, Komentar & Work Duration (hari kerja dihitung otomatis tanpa Sabtu/Minggu & tanpa angka negatif).',
           color: '#ea580c',
           icon: 'ticket'
         },

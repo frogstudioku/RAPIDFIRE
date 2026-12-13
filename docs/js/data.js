@@ -238,16 +238,16 @@
                 f_title: 'Poster Campaign 12.12 ACME',
                 f_status: 'Upload via Ticket',
                 f_pic: 'James Carter',
-                f_brief_long: '03-December-2026 11:48\nOLIVIA HAYES\n\nDear James,\nMohon dibantu dibuatkan banner campaign 12.12 dengan kriteria berikut:\n- Hero Product: Acme iComfort & Cooling Pillow\n- Tagline: 12.12 Special Sale',
+                f_brief_long: '03-December-2026 11:48\nOLIVIA HAYES\n\nDear James,\nPlease prepare a 12.12 campaign banner with the following requirements:\n- Hero Product: Acme iComfort & Cooling Pillow\n- Tagline: 12.12 Special Sale',
                 f_budget: 4500000, f_due: '2026-12-10', f_wa: '081234567890', f_done: true,
-                _comments: [{ author: 'Emily Parker', text: 'Aset utama sudah dicek, siap unggah tiket.', time: '03/12/2026 10:20' }]
+                _comments: [{ author: 'Emily Parker', text: 'Main assets checked, ready to upload to the ticket.', time: '03/12/2026 10:20' }]
               },
               {
                 id: 'r2', _createdAt: '02/12/2026 11:30',
                 f_title: 'Poster Campaign 12.12 Harbor',
                 f_status: 'In progress',
                 f_pic: 'Emily Parker',
-                f_brief_long: '04-December-2026 15:30\nOLIVIA HAYES\n\nPromo khusus Harbor Mattress & Pillows periode 12.12.',
+                f_brief_long: '04-December-2026 15:30\nOLIVIA HAYES\n\nSpecial promo for Harbor Mattress & Pillows for the 12.12 period.',
                 f_budget: 6200000, f_due: '2026-12-06', f_wa: '081298765432', f_done: false,
                 _comments: []
               },
@@ -256,7 +256,7 @@
                 f_title: 'Banner Campaign 12.12 - SUMMIT',
                 f_status: 'To do',
                 f_pic: 'Michael Reed',
-                f_brief_long: 'Banner marketplace 1200x628 & 1080x1080 untuk koleksi Summit.',
+                f_brief_long: 'Marketplace banners 1200x628 & 1080x1080 for the Summit collection.',
                 f_budget: 3800000, f_due: '2026-12-14', f_wa: '081311223344', f_done: false,
                 _comments: []
               },
@@ -265,7 +265,7 @@
                 f_title: 'Banner Campaign 12.12 - WILLOW',
                 f_status: 'Done',
                 f_pic: 'James Carter',
-                f_brief_long: 'Final artwork disetujui tim brand Willow.',
+                f_brief_long: 'Final artwork approved by the Willow brand team.',
                 f_budget: 5100000, f_due: '2026-12-03', f_wa: '081234567890', f_done: true,
                 _comments: []
               }

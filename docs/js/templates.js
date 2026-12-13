@@ -53,9 +53,9 @@
       records: [
         {
           id: 'rm1', _createdAt: '01/10/2026 09:00',
-          f_campaign: 'Design Poster brand willow',
+          f_campaign: 'Spring Poster Design - Willow',
           f_brand: 'Willow',
-          f_brief: '01-October-2026 09:00\nBRIEF POSTER WILLOW\n\nPembuatan poster kampanye brand Willow untuk display toko.',
+          f_brief: '01-October-2026 09:00\nPOSTER BRIEF WILLOW\n\nCreate a campaign poster for the Willow brand in-store display.',
           f_marcom: 'Chris',
           f_status: 'FA',
           f_ticket_no: '260900000295',
@@ -63,14 +63,14 @@
           f_ticket_accepted: '2026-10-01',
           f_date_col: '2026-10-15',
           f_ticket_fa: '2026-10-26',
-          f_comment: 'Sudah FA dan siap cetak.',
+          f_comment: 'Approved and ready to print.',
           _comments: []
         },
         {
           id: 'rm2', _createdAt: '02/10/2026 10:15',
           f_campaign: 'POS Brand Expo Riverside Mall',
           f_brand: 'Nova',
-          f_brief: 'Materi POS & standing display event Brand Expo Riverside Mall.',
+          f_brief: 'POS materials and standing displays for the Nova booth at the Riverside Mall expo.',
           f_marcom: 'Megan',
           f_status: 'FA',
           f_ticket_no: '261000000003',
@@ -78,14 +78,14 @@
           f_ticket_accepted: '2026-10-02',
           f_date_col: '2026-10-08',
           f_ticket_fa: '2026-10-10',
-          f_comment: 'Selesai tepat waktu.',
+          f_comment: 'Delivered on time.',
           _comments: []
         },
         {
           id: 'rm3', _createdAt: '06/10/2026 09:20',
-          f_campaign: 'image Willow Dream&Co. TV Interaktif',
+          f_campaign: 'Willow Dream&Co. Interactive TV Image',
           f_brand: 'Willow',
-          f_brief: '06-October-2026 09:20\nTV INTERAKTIF DREAM&CO\n\nMenunggu tanggal Ticket FA diisi agar Work Duration tampil otomatis tanpa angka negatif.',
+          f_brief: '06-October-2026 09:20\nINTERACTIVE TV DREAM&CO\n\nWaiting for the Ticket FA date so Work Duration displays automatically without negative numbers.',
           f_marcom: 'Megan',
           f_status: 'On Progress',
           f_ticket_no: '261000000006',
@@ -93,14 +93,14 @@
           f_ticket_accepted: '2026-10-06',
           f_date_col: '2026-10-14',
           f_ticket_fa: '',
-          f_comment: 'Belum FA (Work Duration kosong).',
+          f_comment: 'Not FA yet (Work Duration empty).',
           _comments: []
         },
         {
           id: 'rm4', _createdAt: '07/10/2026 11:05',
           f_campaign: 'POS Clearance Sale Denver',
           f_brand: 'BRAND EXPO',
-          f_brief: 'Banner & materi promosi Clearance Sale Denver.',
+          f_brief: 'Banner and promo materials for the Denver Clearance Sale.',
           f_marcom: 'Megan',
           f_status: 'FA',
           f_ticket_no: '261000000049',
