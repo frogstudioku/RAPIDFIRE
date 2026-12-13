@@ -3,8 +3,8 @@
 
   const I18N_PAIRS = [
 [
-"Bring your Firetable data into Claude.",
-"Bawa data Firetable Anda ke Claude."
+"Bring your Firetable data into your AI assistant.",
+"Bawa data Firetable Anda ke asisten AI Anda."
 ],
 [
 "Try it now",
@@ -23,8 +23,8 @@
 "Otomatiskan brief & analisis di setiap baris"
 ],
 [
-"Claude MCP connection & million-record scale",
-"Koneksi Claude MCP & skala jutaan record"
+"MCP connection & million-record scale",
+"Koneksi MCP & skala jutaan record"
 ],
 [
 "Solutions",
@@ -155,8 +155,8 @@
 "Buat"
 ],
 [
-"Connected to MCP & Claude",
-"Terhubung ke MCP & Claude"
+"Connected to MCP & AI assistants",
+"Terhubung ke MCP & asisten AI"
 ],
 [
 "MCP Integration",
@@ -559,8 +559,8 @@
 "Ganti Tema Gelap / Terang"
 ],
 [
-"Ari Fitriansyah (Click to log out)",
-"Ari Fitriansyah (Klik untuk Log out)"
+"James Carter (Click to log out)",
+"James Carter (Klik untuk Log out)"
 ],
 [
 "Change Icon, Color & Base Settings",
@@ -1547,8 +1547,8 @@
 "Seluruh deliverable Q4 berada dalam jalur aman."
 ],
 [
-"led by Ari Fitriansyah with an allocation of",
-"dipimpin oleh Ari Fitriansyah dengan alokasi"
+"led by James Carter with an allocation of",
+"dipimpin oleh James Carter dengan alokasi"
 ],
 [
 "✨ Core AI Launch Summary",
@@ -1959,10 +1959,6 @@
 "Nama Lengkap"
 ],
 [
-"John Doe",
-"Budi Santoso"
-],
-[
 "you@company.com",
 "anda@perusahaan.com"
 ],
@@ -2175,8 +2171,8 @@
 "Profil diperbarui"
 ],
 [
-"e.g. Ari Fitriansyah",
-"mis. Ari Fitriansyah"
+"e.g. James Carter",
+"mis. James Carter"
 ],
 [
 "e.g. Graphic Designer",

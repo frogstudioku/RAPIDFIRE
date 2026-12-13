@@ -160,11 +160,11 @@
     'bg-green-600 text-white'
   ];
 
-  const COLLABORATORS = ['Ari Fitriansyah', 'Nadia Kusuma', 'Raka Pratama', 'Dimas Saputra', 'Sinta Maharani'];
+  const COLLABORATORS = ['James Carter', 'Emily Parker', 'Michael Reed', 'Daniel Brooks', 'Sophia Bennett'];
 
   const DEFAULT_DATA = {
     isAuthenticated: false,
-    user: { name: 'Ari Fitriansyah', email: 'ari@workspace-pro.id', initials: 'AF' },
+    user: { name: 'James Carter', email: 'james@workspace-pro.com', initials: 'JC' },
     darkMode: true,
     rowColorMode: false,
     homeFilter: 'all',
@@ -176,19 +176,19 @@
       {
         id: 'ws-brand',
         name: 'Global Brand & Ecommerce Ops',
-        ownerEmail: 'ari@workspace-pro.id',
+        ownerEmail: 'james@workspace-pro.com',
         members: [
-          { email: 'nadia.kusuma@workspace-pro.id', role: 'Editor', invitedAt: '02/12/2026' },
-          { email: 'raka.pratama@workspace-pro.id', role: 'Commenter', invitedAt: '04/12/2026' },
-          { email: 'audit.viewer@workspace-pro.id', role: 'Read only', invitedAt: '06/12/2026' }
+          { email: 'emily.parker@workspace-pro.com', role: 'Editor', invitedAt: '02/12/2026' },
+          { email: 'michael.reed@workspace-pro.com', role: 'Commenter', invitedAt: '04/12/2026' },
+          { email: 'audit.viewer@workspace-pro.com', role: 'Read only', invitedAt: '06/12/2026' }
         ]
       },
       {
         id: 'ws-product',
         name: 'Product & AI Workflows',
-        ownerEmail: 'ari@workspace-pro.id',
+        ownerEmail: 'james@workspace-pro.com',
         members: [
-          { email: 'dimas.saputra@workspace-pro.id', role: 'Creator', invitedAt: '05/12/2026' }
+          { email: 'daniel.brooks@workspace-pro.com', role: 'Creator', invitedAt: '05/12/2026' }
         ]
       }
     ],
@@ -196,15 +196,15 @@
       {
         id: 'base-ecommerce',
         workspaceId: 'ws-brand',
-        name: 'ECOMMERCE-TEMPUR-DAP FAIR 2026',
+        name: 'ECOMMERCE-HARBOR-BRAND EXPO 2026',
         color: '#059669',
         icon: 'initials',
         starred: true,
         shared: true,
         googleDriveBackup: {
           enabled: true,
-          email: 'ari.drive@gmail.com',
-          sheetName: '[Firetable Backup] ECOMMERCE-TEMPUR-DAP FAIR 2026',
+          email: 'james.drive@gmail.com',
+          sheetName: '[Firetable Backup] ECOMMERCE-HARBOR-BRAND EXPO 2026',
           sheetId: '1FtSheet_EcommerceFair2026',
           lastSyncedAt: '08/12/2026 15:10',
           syncCount: 3,
@@ -235,37 +235,37 @@
             records: [
               {
                 id: 'r1', _createdAt: '01/12/2026 09:15',
-                f_title: 'Poster Campaign 12.12 SERTA',
+                f_title: 'Poster Campaign 12.12 ACME',
                 f_status: 'Upload via Ticket',
-                f_pic: 'Ari Fitriansyah',
-                f_brief_long: '03-December-2026 11:48\nGALIH LUHJINGGAN RAHMALIA DEWI\n\nDear Mas Ari,\nMohon dibantu dibuatkan banner campaign 12.12 dengan kriteria berikut:\n- Hero Product: Serta iPedic & Cooling Pillow\n- Tagline: 12.12 Special Sale',
+                f_pic: 'James Carter',
+                f_brief_long: '03-December-2026 11:48\nOLIVIA HAYES\n\nDear James,\nMohon dibantu dibuatkan banner campaign 12.12 dengan kriteria berikut:\n- Hero Product: Acme iComfort & Cooling Pillow\n- Tagline: 12.12 Special Sale',
                 f_budget: 4500000, f_due: '2026-12-10', f_wa: '081234567890', f_done: true,
-                _comments: [{ author: 'Nadia Kusuma', text: 'Aset utama sudah dicek, siap unggah tiket.', time: '03/12/2026 10:20' }]
+                _comments: [{ author: 'Emily Parker', text: 'Aset utama sudah dicek, siap unggah tiket.', time: '03/12/2026 10:20' }]
               },
               {
                 id: 'r2', _createdAt: '02/12/2026 11:30',
-                f_title: 'Poster Campaign 12.12 Tempur',
+                f_title: 'Poster Campaign 12.12 Harbor',
                 f_status: 'In progress',
-                f_pic: 'Nadia Kusuma',
-                f_brief_long: '04-December-2026 15:30\nGALIH LUHJINGGAN RAHMALIA DEWI\n\nPromo khusus Tempur Mattress & Pillows periode 12.12.',
+                f_pic: 'Emily Parker',
+                f_brief_long: '04-December-2026 15:30\nOLIVIA HAYES\n\nPromo khusus Harbor Mattress & Pillows periode 12.12.',
                 f_budget: 6200000, f_due: '2026-12-06', f_wa: '081298765432', f_done: false,
                 _comments: []
               },
               {
                 id: 'r3', _createdAt: '03/12/2026 14:20',
-                f_title: 'Banner Campaign 12.12 - KINGKOIL',
+                f_title: 'Banner Campaign 12.12 - SUMMIT',
                 f_status: 'To do',
-                f_pic: 'Raka Pratama',
-                f_brief_long: 'Banner marketplace 1200x628 & 1080x1080 untuk koleksi King Koil.',
+                f_pic: 'Michael Reed',
+                f_brief_long: 'Banner marketplace 1200x628 & 1080x1080 untuk koleksi Summit.',
                 f_budget: 3800000, f_due: '2026-12-14', f_wa: '081311223344', f_done: false,
                 _comments: []
               },
               {
                 id: 'r4', _createdAt: '04/12/2026 16:05',
-                f_title: 'Banner Campaign 12.12 - FLORENCE',
+                f_title: 'Banner Campaign 12.12 - WILLOW',
                 f_status: 'Done',
-                f_pic: 'Ari Fitriansyah',
-                f_brief_long: 'Final artwork disetujui tim brand Florence.',
+                f_pic: 'James Carter',
+                f_brief_long: 'Final artwork disetujui tim brand Willow.',
                 f_budget: 5100000, f_due: '2026-12-03', f_wa: '081234567890', f_done: true,
                 _comments: []
               }
@@ -287,8 +287,8 @@
               { id: 'f_due', name: 'Due Date', type: 'date', width: 135 }
             ],
             records: [
-              { id: 'rn1', f_title: 'Promo 11.11 Singles Day Sale', f_status: 'Done', f_pic: 'Ari Fitriansyah', f_budget: 7500000, f_due: '2026-11-11', _comments: [] },
-              { id: 'rn2', f_title: 'Black Friday Bedding Bundle', f_status: 'Done', f_pic: 'Nadia Kusuma', f_budget: 4200000, f_due: '2026-11-27', _comments: [] }
+              { id: 'rn1', f_title: 'Promo 11.11 Singles Day Sale', f_status: 'Done', f_pic: 'James Carter', f_budget: 7500000, f_due: '2026-11-11', _comments: [] },
+              { id: 'rn2', f_title: 'Black Friday Bedding Bundle', f_status: 'Done', f_pic: 'Emily Parker', f_budget: 4200000, f_due: '2026-11-27', _comments: [] }
             ]
           }
         ]
@@ -328,8 +328,8 @@
               { id: 'f_rating', name: 'Priority', type: 'rating', width: 120 }
             ],
             records: [
-              { id: 'rq1', f_title: 'Ari Fitriansyah — Kickoff & Scope Alignment', f_status: 'In progress', f_pic: 'Ari Fitriansyah', f_budget: 12000000, f_due: '2026-12-12', f_rating: 5, _comments: [] },
-              { id: 'rq2', f_title: 'Active Campaigns — Core Execution & Review', f_status: 'To do', f_pic: 'Nadia Kusuma', f_budget: 18500000, f_due: '2026-12-19', f_rating: 4, _comments: [] }
+              { id: 'rq1', f_title: 'James Carter — Kickoff & Scope Alignment', f_status: 'In progress', f_pic: 'James Carter', f_budget: 12000000, f_due: '2026-12-12', f_rating: 5, _comments: [] },
+              { id: 'rq2', f_title: 'Active Campaigns — Core Execution & Review', f_status: 'To do', f_pic: 'Emily Parker', f_budget: 18500000, f_due: '2026-12-19', f_rating: 4, _comments: [] }
             ]
           }
         ]

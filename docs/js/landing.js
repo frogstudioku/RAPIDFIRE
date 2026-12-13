@@ -64,16 +64,16 @@
               </thead>
               <tbody class="divide-y divide-slate-100">
                 <tr>
-                  <td class="py-3 px-4 font-semibold text-slate-900">Ari Fitriansyah — Kickoff &amp; Scope Alignment</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">James Carter — Kickoff &amp; Scope Alignment</td>
                   <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">● In progress</span></td>
-                  <td class="py-3 px-4">Ari Fitriansyah</td>
+                  <td class="py-3 px-4">James Carter</td>
                   <td class="py-3 px-4 text-slate-500">2026-12-12</td>
                   <td class="py-3 px-4 text-right font-mono font-semibold">Rp 12.000.000</td>
                 </tr>
                 <tr>
                   <td class="py-3 px-4 font-semibold text-slate-900">Active Campaigns — Core Execution &amp; Review</td>
                   <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 font-semibold">● To do</span></td>
-                  <td class="py-3 px-4">Nadia Kusuma</td>
+                  <td class="py-3 px-4">Emily Parker</td>
                   <td class="py-3 px-4 text-slate-500">2026-12-19</td>
                   <td class="py-3 px-4 text-right font-mono font-semibold">Rp 18.500.000</td>
                 </tr>
@@ -91,7 +91,7 @@
           </div>
           <div class="bg-white p-3.5 rounded-xl border border-blue-200">
             <div class="font-bold text-amber-700 mb-2.5">In progress (1)</div>
-            <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 font-semibold">Ari Fitriansyah — Kickoff &amp; Scope Alignment</div>
+            <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 font-semibold">James Carter — Kickoff &amp; Scope Alignment</div>
           </div>
           <div class="bg-white p-3.5 rounded-xl border border-slate-200">
             <div class="font-bold text-emerald-700 mb-2.5">Done (1)</div>
@@ -120,7 +120,7 @@
       body.innerHTML = `
         <div class="bg-white p-5 rounded-xl border border-blue-200 space-y-2 text-xs">
           <div class="font-bold text-[#166ee1]">✨ Core AI Launch Summary</div>
-          <p class="text-slate-700 leading-relaxed">Seluruh deliverable Q4 berada dalam jalur aman. <strong>Kickoff &amp; Scope Alignment</strong> dipimpin oleh Ari Fitriansyah dengan alokasi <strong>Rp 12.000.000</strong> siap masuk tahap persetujuan akhir.</p>
+          <p class="text-slate-700 leading-relaxed">Seluruh deliverable Q4 berada dalam jalur aman. <strong>Kickoff &amp; Scope Alignment</strong> dipimpin oleh James Carter dengan alokasi <strong>Rp 12.000.000</strong> siap masuk tahap persetujuan akhir.</p>
         </div>
       `;
     }

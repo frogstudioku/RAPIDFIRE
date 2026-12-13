@@ -107,8 +107,8 @@
 "Pantau akumulasi biaya Rupiah secara instan."
 ],
 [
-"Connect Firetable data to Claude MCP",
-"Hubungkan data Firetable ke Claude MCP"
+"Connect Firetable data to MCP",
+"Hubungkan data Firetable ke MCP"
 ],
 [
 "Access and update your operational data directly through the Model Context Protocol.",

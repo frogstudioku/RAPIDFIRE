@@ -13,19 +13,19 @@
         { id: 'f_campaign', name: 'Campaign Name', type: 'text', width: 225 },
         {
           id: 'f_brand', name: 'Brand', type: 'select', width: 130, options: [
-            { label: 'Florence', bg: 'bg-orange-500 text-white' },
-            { label: 'DAP', bg: 'bg-pink-200 text-pink-900' },
-            { label: 'DAP FAIR', bg: 'bg-emerald-600 text-white' },
-            { label: 'Serta', bg: 'bg-blue-600 text-white' },
-            { label: 'Kingkoil', bg: 'bg-amber-500 text-white' }
+            { label: 'Willow', bg: 'bg-orange-500 text-white' },
+            { label: 'Nova', bg: 'bg-pink-200 text-pink-900' },
+            { label: 'BRAND EXPO', bg: 'bg-emerald-600 text-white' },
+            { label: 'Acme', bg: 'bg-blue-600 text-white' },
+            { label: 'Summit', bg: 'bg-amber-500 text-white' }
           ]
         },
         { id: 'f_brief', name: 'Brief', type: 'longtext', width: 210 },
         {
           id: 'f_marcom', name: 'Marcom', type: 'select', width: 120, options: [
-            { label: 'Dwi', bg: 'bg-blue-600 text-white' },
-            { label: 'Nadila', bg: 'bg-emerald-600 text-white' },
-            { label: 'Ari', bg: 'bg-indigo-600 text-white' }
+            { label: 'Chris', bg: 'bg-blue-600 text-white' },
+            { label: 'Megan', bg: 'bg-emerald-600 text-white' },
+            { label: 'James', bg: 'bg-indigo-600 text-white' }
           ]
         },
         {
@@ -53,10 +53,10 @@
       records: [
         {
           id: 'rm1', _createdAt: '01/10/2026 09:00',
-          f_campaign: 'Design Poster brand florence',
-          f_brand: 'Florence',
-          f_brief: '01-October-2026 09:00\nBRIEF POSTER FLORENCE\n\nPembuatan poster kampanye brand Florence untuk display toko.',
-          f_marcom: 'Dwi',
+          f_campaign: 'Design Poster brand willow',
+          f_brand: 'Willow',
+          f_brief: '01-October-2026 09:00\nBRIEF POSTER WILLOW\n\nPembuatan poster kampanye brand Willow untuk display toko.',
+          f_marcom: 'Chris',
           f_status: 'FA',
           f_ticket_no: '260900000295',
           f_turunan: 6,
@@ -68,10 +68,10 @@
         },
         {
           id: 'rm2', _createdAt: '02/10/2026 10:15',
-          f_campaign: 'POS DAP Fair Senayan City',
-          f_brand: 'DAP',
-          f_brief: 'Materi POS & standing display event DAP Fair Senayan City.',
-          f_marcom: 'Nadila',
+          f_campaign: 'POS Brand Expo Riverside Mall',
+          f_brand: 'Nova',
+          f_brief: 'Materi POS & standing display event Brand Expo Riverside Mall.',
+          f_marcom: 'Megan',
           f_status: 'FA',
           f_ticket_no: '261000000003',
           f_turunan: 5,
@@ -83,10 +83,10 @@
         },
         {
           id: 'rm3', _createdAt: '06/10/2026 09:20',
-          f_campaign: 'image Florence Sleep&Co. TV Interaktif',
-          f_brand: 'Florence',
-          f_brief: '06-October-2026 09:20\nTV INTERAKTIF SLEEP&CO\n\nMenunggu tanggal Ticket FA diisi agar Work Duration tampil otomatis tanpa angka negatif.',
-          f_marcom: 'Nadila',
+          f_campaign: 'image Willow Dream&Co. TV Interaktif',
+          f_brand: 'Willow',
+          f_brief: '06-October-2026 09:20\nTV INTERAKTIF DREAM&CO\n\nMenunggu tanggal Ticket FA diisi agar Work Duration tampil otomatis tanpa angka negatif.',
+          f_marcom: 'Megan',
           f_status: 'On Progress',
           f_ticket_no: '261000000006',
           f_turunan: 1,
@@ -98,10 +98,10 @@
         },
         {
           id: 'rm4', _createdAt: '07/10/2026 11:05',
-          f_campaign: 'POS Clearance Sale Palembang',
-          f_brand: 'DAP FAIR',
-          f_brief: 'Banner & materi promosi Clearance Sale Palembang.',
-          f_marcom: 'Nadila',
+          f_campaign: 'POS Clearance Sale Denver',
+          f_brand: 'BRAND EXPO',
+          f_brief: 'Banner & materi promosi Clearance Sale Denver.',
+          f_marcom: 'Megan',
           f_status: 'FA',
           f_ticket_no: '261000000049',
           f_turunan: 6,
@@ -136,7 +136,7 @@
             { id: 'f_due', name: 'Due Date', type: 'date', width: 135 }
           ],
           records: [
-            { id: 'r-' + Date.now(), _createdAt: nowTimestamp(), f_title: 'Inisiasi Proyek Baru', f_status: 'To do', f_pic: 'Ari Fitriansyah', f_budget: 2500000, f_due: '2026-12-15', _comments: [] }
+            { id: 'r-' + Date.now(), _createdAt: nowTimestamp(), f_title: 'Inisiasi Proyek Baru', f_status: 'To do', f_pic: 'James Carter', f_budget: 2500000, f_due: '2026-12-15', _comments: [] }
           ]
         };
 

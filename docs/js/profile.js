@@ -53,7 +53,7 @@
       </div>
       <div class="space-y-3 text-xs">
         <label class="block"><span class="font-semibold">Full name</span>
-          <input id="profile-name" type="text" maxlength="60" value="${esc(u.name || '')}" placeholder="e.g. Ari Fitriansyah" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 bg-transparent"></label>
+          <input id="profile-name" type="text" maxlength="60" value="${esc(u.name || '')}" placeholder="e.g. James Carter" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 bg-transparent"></label>
         <label class="block"><span class="font-semibold">Job title</span>
           <input id="profile-title" type="text" maxlength="60" value="${esc(u.title || '')}" placeholder="e.g. Graphic Designer" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 bg-transparent"></label>
         <label class="block"><span class="font-semibold">Team name</span>
