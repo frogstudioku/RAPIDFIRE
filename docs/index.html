@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+<script>try{if(localStorage.getItem('firetable.session')==='1')document.documentElement.classList.add('session-pending')}catch(e){}</script>
+<style>#boot-splash{display:none}html.session-pending #boot-splash{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#fff;color:#64748b;font:500 13px Inter,system-ui,sans-serif}html.session-pending #screen-landing{display:none!important}#boot-splash i{width:26px;height:26px;border:3px solid #dbe4f3;border-top-color:#166ee1;border-radius:50%;animation:bootspin .8s linear infinite}@keyframes bootspin{to{transform:rotate(360deg)}}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Firetable: Build Enterprise-ready AI Workflows, Apps &amp; Agents</title>
@@ -13,6 +15,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+<div id="boot-splash" aria-live="polite"><img src="img/logo-light.svg" alt="Firetable" style="height:38px"><i></i><span>Loading…</span></div>
 
 <!-- ===================================================================== -->
 <!-- GLOBAL TOAST NOTIFICATION (NON-BLOCKING)                              -->
