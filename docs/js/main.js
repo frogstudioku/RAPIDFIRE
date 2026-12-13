@@ -8,9 +8,13 @@
     startHeroAnimation();
     switchScreen('screen-landing');
 
-    if (!initFirebase()) { routerReady(); return; }
+    if (!initFirebase()) { document.documentElement.classList.remove('session-pending'); routerReady(); return; }
+    // Cegah kilatan halaman awal saat refresh: tahan layar sampai status login dipulihkan.
+    const endPending = () => document.documentElement.classList.remove('session-pending');
+    setTimeout(endPending, 10000);
     firebaseAuth.onAuthStateChanged(async (user) => {
       authReady = true;
+      try { user && isVerifiedUser(user) ? localStorage.setItem('firetable.session', '1') : localStorage.removeItem('firetable.session'); } catch {}
       if (user && !isVerifiedUser(user)) {
         // Unverified email/password account: no data access until verified.
         state.isAuthenticated = false;
@@ -19,8 +23,9 @@
         switchScreen('screen-landing');
         openVerifyEmailModal(user);
         routerReady();
+        endPending();
       } else if (user) {
-        await loadUserState(user);
+        try { await loadUserState(user); } finally { endPending(); }
       } else {
         state.isAuthenticated = false;
         cloudLoadInProgress = false;
@@ -29,6 +34,7 @@
         syncLandingAuthUI();
         switchScreen('screen-landing');
         routerReady();
+        endPending();
       }
     }, (error) => {
       console.error("Firebase auth state listener failed:", error);
@@ -36,6 +42,7 @@
       syncLandingAuthUI();
       switchScreen('screen-landing');
       routerReady();
+      endPending();
       showToast("Status login tidak dapat diverifikasi. Muat ulang halaman.");
     });
   }
