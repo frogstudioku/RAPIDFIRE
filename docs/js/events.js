@@ -279,26 +279,58 @@
     }
 
     // Customize Base & Creator-Only Delete with Confirmation Popup
+    if (action === 'open-rename-workspace') {
+      const ws = state.workspaces.find(w => w.id === (target.dataset.wsId || state.activeWorkspaceFilter));
+      if (!ws) return;
+      if (!canRenameBase(getCurrentUserRole(ws))) return showToast('Hanya role Creator yang dapat mengubah nama Workspace');
+      openModal(`
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold">Rename Workspace</h3>
+          <input id="rename-ws-inp" data-ws-id="${ws.id}" type="text" maxlength="80" value="${esc(ws.name)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+          <div class="flex justify-end gap-2">
+            <button type="button" data-action="close-modal" class="px-4 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer">Batal</button>
+            <button type="button" data-action="confirm-rename-workspace" class="px-4 py-1.5 rounded-xl bg-[#166ee1] text-white text-xs font-semibold cursor-pointer">Simpan</button>
+          </div>
+        </div>`);
+      setTimeout(() => { const i = document.getElementById('rename-ws-inp'); i?.focus(); i?.select(); }, 30);
+      return;
+    }
+    if (action === 'confirm-rename-workspace') {
+      const inp = document.getElementById('rename-ws-inp');
+      const ws = state.workspaces.find(w => w.id === inp?.dataset.wsId);
+      const val = (inp?.value || '').trim().replace(/\s+/g, ' ');
+      if (!ws || !canRenameBase(getCurrentUserRole(ws))) return showToast('Hanya role Creator yang dapat mengubah nama Workspace');
+      if (!val) return showToast('Nama workspace tidak boleh kosong');
+      ws.name = val.slice(0, 80);
+      saveState();
+      closeModal();
+      renderHomeDashboard();
+      showToast('Nama workspace diperbarui');
+      return;
+    }
+
     if (action === 'open-customize-base') {
       return openCustomizeBaseModal(target.dataset.baseId || getActiveBase().id);
     }
 
     if (action === 'save-customize-base') {
       const base = state.bases.find(b => b.id === target.dataset.baseId);
-      if (!base || !canConfigureBase(getCurrentUserRole(getWorkspaceForBase(base)))) {
-        return showToast('Hanya role Creator yang dapat mengubah Base');
+      const roleNow = base ? getCurrentUserRole(getWorkspaceForBase(base)) : '';
+      if (!base || !canCustomizeBase(roleNow)) {
+        return showToast('Hanya role Creator dan Editor yang dapat mengubah ikon & warna Base');
       }
-      const nextName = (document.getElementById('edit-base-name-inp')?.value || '').trim() || base.name;
+      // Hanya Creator yang boleh mengganti nama; Editor hanya ikon & warna.
+      const nextName = canRenameBase(roleNow) ? ((document.getElementById('edit-base-name-inp')?.value || '').trim() || base.name) : base.name;
       const nextColor = document.getElementById('picker-selected-color')?.value || base.color;
       const nextIcon = document.getElementById('picker-selected-icon')?.value || base.icon || 'initials';
       base.name = nextName;
       base.color = resolveBaseHex(nextColor);
       base.icon = nextIcon;
-      ensureBaseBackupConfig(base).sheetName = `[Firetable Backup] ${base.name}`;
+      if (canRenameBase(roleNow)) ensureBaseBackupConfig(base).sheetName = `[Firetable Backup] ${base.name}`;
       saveState();
       syncBaseToGoogleDrive(base.id, 'Perbarui nama/ikon/warna Base');
       closeModal();
-      showToast('Pengaturan ikon, warna & nama Base disimpan');
+      showToast(canRenameBase(roleNow) ? 'Pengaturan ikon, warna & nama Base disimpan' : 'Ikon & warna Base disimpan');
       if (!document.getElementById('screen-base').classList.contains('hidden')) {
         renderBaseEditor();
       } else {

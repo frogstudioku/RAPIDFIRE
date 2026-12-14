@@ -249,7 +249,14 @@
       for (const e of Object.keys(sh.members)) {
         if (!cur[e]) { try { await memRef(ws.id, e).delete(); } catch (error) { if (error.code !== 'not-found') throw error; } }
       }
+      let prevName = null; try { prevName = JSON.parse(sh.meta).n; } catch {}
       await wsRef(ws.id).update({ name: ws.name, memberList: memberListOf(ws), updatedAt: tsNow() });
+      if (prevName !== null && prevName !== ws.name) {       // undangan/keanggotaan ikut menampilkan nama baru
+        for (const e of Object.keys(cur)) {
+          if (e === lc(ws.ownerEmail) || !(e in sh.members)) continue;
+          try { await memRef(ws.id, e).update({ wsName: ws.name }); } catch (err) { console.warn('wsName:', err.message || err); }
+        }
+      }
       sh.members = roleMap(ws);
       sh.meta = wsMeta(ws);
     }

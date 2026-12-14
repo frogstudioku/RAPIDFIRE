@@ -40,6 +40,11 @@
       : state.workspaces[0];
     const myRole = getCurrentUserRole(activeWsForRole);
     if (roleBadgeEl) roleBadgeEl.textContent = myRole;
+    const wsRenameBtn = document.getElementById('home-ws-rename-btn');
+    if (wsRenameBtn) {
+      wsRenameBtn.dataset.wsId = state.activeWorkspaceFilter;
+      wsRenameBtn.classList.toggle('hidden', state.activeWorkspaceFilter === 'ALL' || !canRenameBase(myRole));
+    }
 
     document.querySelectorAll('.home-nav-btn').forEach(btn => {
       const isMatch = state.activeWorkspaceFilter === 'ALL' && btn.dataset.filter === state.homeFilter;
@@ -57,6 +62,7 @@
             ${esc(ws.name)}
           </button>
           <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/5 opacity-75 shrink-0">${esc(wsRole)}</span>
+          ${canRenameBase(wsRole) ? `<button type="button" data-action="open-rename-workspace" data-ws-id="${ws.id}" class="p-1 hover:text-[#166ee1] cursor-pointer" title="Rename workspace" aria-label="Rename workspace"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17l-1 3z"/></svg></button>` : ''}
           <button type="button" data-action="open-workspace-invite" data-ws-id="${ws.id}" class="p-1 hover:text-[#166ee1] cursor-pointer" title="Undang anggota & atur role">＋</button>
         </div>
       `;

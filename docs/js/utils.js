@@ -62,6 +62,8 @@
   }
 
   function canConfigureBase(role) { return role === 'Creator'; }
+  function canCustomizeBase(role) { return role === 'Creator' || role === 'Editor'; }   // ikon & warna
+  function canRenameBase(role) { return role === 'Creator'; }                            // nama base & workspace
   function canEditRecords(role) { return role === 'Creator' || role === 'Editor'; }
   function canAddComment(role) { return role === 'Creator' || role === 'Editor' || role === 'Commenter'; }
 

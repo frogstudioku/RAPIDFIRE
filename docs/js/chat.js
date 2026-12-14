@@ -195,15 +195,29 @@
     const box = document.getElementById('chat-msgs'); if (!box) return;
     const c = chatActive(); if (!c) return;
     const msgs = [...CHAT.msgs.values()].sort((a, b) => a.ts - b.ts);
-    let day = '', html = '';
+    let day = '', html = '', prev = null;
+    const multi = c.type === 'group' || c.type === 'team';
     msgs.forEach(m => {
       const dk = dayKey(m.ts);
       if (dk !== day) { day = dk; html += `<div class="chat-day"><span>${dk === dayKey(Date.now()) ? 'Today' : esc(new Date(m.ts).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }))}</span></div>`; }
       const mine = m.sender === chatMe();
-      html += `<div class="chat-row ${mine ? 'me' : 'other'}" data-text="${esc(String(m.text).toLowerCase())}">
-        ${!mine && c.type === 'group' ? `<div class="chat-sender" translate="no">${esc(chatPerson(m.sender).name)}</div>` : ''}
-        <div class="chat-bubble" translate="no">${esc(m.text)}</div>
-        <div class="chat-time">${fmtTime(m.ts)}</div></div>`;
+      // Pesan berurutan dari orang yang sama (dalam 5 menit) cukup menampilkan foto & nama sekali.
+      const first = !prev || prev.sender !== m.sender || dayKey(prev.ts) !== dk || m.ts - prev.ts > 300000;
+      prev = m;
+      if (multi && !mine) {
+        const p = chatPerson(m.sender);
+        html += `<div class="chat-row other grp${first ? '' : ' cont'}" data-text="${esc(String(m.text).toLowerCase())}">
+          <div class="chat-av-slot">${first ? personAvatar(p, 32) : ''}</div>
+          <div class="chat-colx">
+            ${first ? `<div class="chat-sender" translate="no">${esc(p.name)}</div>` : ''}
+            <div class="chat-bubble" translate="no">${esc(m.text)}</div>
+            <div class="chat-time">${fmtTime(m.ts)}</div>
+          </div></div>`;
+      } else {
+        html += `<div class="chat-row ${mine ? 'me' : 'other'}" data-text="${esc(String(m.text).toLowerCase())}">
+          <div class="chat-bubble" translate="no">${esc(m.text)}</div>
+          <div class="chat-time">${fmtTime(m.ts)}</div></div>`;
+      }
     });
     const stick = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
     box.innerHTML = html || `<div class="chat-empty">Say hello 👋</div>`;

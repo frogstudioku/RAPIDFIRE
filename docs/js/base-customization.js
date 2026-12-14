@@ -57,7 +57,8 @@
     if (!base) return;
     const ws = getWorkspaceForBase(base);
     const role = getCurrentUserRole(ws);
-    const isCreator = canConfigureBase(role);
+    const isCreator = canConfigureBase(role);          // Creator: nama, ikon, warna, hapus
+    const canAppearance = canCustomizeBase(role);      // Creator & Editor: ikon + warna saja
 
     openModal(`
       <div class="space-y-4">
@@ -69,10 +70,10 @@
           <button type="button" data-action="close-modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
         </div>
 
-        <div>
+        ${isCreator ? `<div>
           <label class="block text-xs font-semibold mb-1">Nama Base</label>
-          <input id="edit-base-name-inp" type="text" value="${esc(base.name)}" ${isCreator ? '' : 'disabled'} class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm disabled:bg-slate-100">
-        </div>
+          <input id="edit-base-name-inp" type="text" value="${esc(base.name)}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+        </div>` : ''}
 
         ${buildBaseAppearancePickerHtml(base.color, base.icon || 'initials', base.name)}
 
@@ -83,13 +84,13 @@
             </button>
           ` : `
             <span class="text-[11px] text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200">
-              Hanya role <strong>Creator</strong> yang dapat mengubah pengaturan atau menghapus Base.
+              ${canAppearance ? 'Nama dan penghapusan Base hanya dapat diubah oleh <strong>Creator</strong>.' : 'Hanya role <strong>Creator</strong> dan <strong>Editor</strong> yang dapat mengubah ikon & warna Base.'}
             </span>
           `}
 
           <div class="flex gap-2">
             <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border text-xs font-semibold cursor-pointer">Batal</button>
-            <button type="button" data-action="save-customize-base" data-base-id="${base.id}" ${isCreator ? '' : 'disabled'} class="px-4 py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 disabled:opacity-40 text-white text-xs font-semibold cursor-pointer">Simpan Perubahan</button>
+            <button type="button" data-action="save-customize-base" data-base-id="${base.id}" ${canAppearance ? '' : 'disabled'} class="px-4 py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 disabled:opacity-40 text-white text-xs font-semibold cursor-pointer">Simpan Perubahan</button>
           </div>
         </div>
       </div>

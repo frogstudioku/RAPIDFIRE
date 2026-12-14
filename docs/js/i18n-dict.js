@@ -2319,6 +2319,34 @@
 "Base \"{0}\" berhasil dibuat!"
 ],
 [
+"Rename Workspace",
+"Ubah Nama Workspace"
+],
+[
+"Rename workspace",
+"Ubah nama workspace"
+],
+[
+"Workspace name updated",
+"Nama workspace diperbarui"
+],
+[
+"Workspace name cannot be empty",
+"Nama workspace tidak boleh kosong"
+],
+[
+"Only the Creator role can rename the Workspace",
+"Hanya role Creator yang dapat mengubah nama Workspace"
+],
+[
+"Base icon & color saved",
+"Ikon & warna Base disimpan"
+],
+[
+"Only Creator and Editor roles can change the Base icon & color",
+"Hanya role Creator dan Editor yang dapat mengubah ikon & warna Base"
+],
+[
 "Language",
 "Bahasa"
 ],
