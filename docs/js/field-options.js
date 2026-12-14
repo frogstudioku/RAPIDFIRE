@@ -224,6 +224,7 @@
         if (f) { pushUndo(); if (it.dataset.c) f.colColor = it.dataset.c; else delete f.colColor; saveState(); syncBaseToGoogleDrive(getActiveBase().id, `Warna kolom ${f.name}`); }
       }
       closeColMenu();
+      if (typeof viewPersist === 'function') viewPersist();
       renderBaseEditor();
       return;
     }

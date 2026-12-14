@@ -2431,6 +2431,142 @@
 "Tanpa warna"
 ],
 [
+"Hide fields",
+"Sembunyikan kolom"
+],
+[
+"Group",
+"Grup"
+],
+[
+"Sort",
+"Urutkan"
+],
+[
+"Color",
+"Warna"
+],
+[
+"Hide all",
+"Sembunyikan semua"
+],
+[
+"Show all",
+"Tampilkan semua"
+],
+[
+"Group by",
+"Kelompokkan berdasarkan"
+],
+[
+"Sort by",
+"Urutkan berdasarkan"
+],
+[
+"Color records by",
+"Warnai baris berdasarkan"
+],
+[
+"None",
+"Tidak ada"
+],
+[
+"No filter conditions. Records are not filtered.",
+"Belum ada kondisi filter. Baris tidak difilter."
+],
+[
+"+ Add condition",
+"+ Tambah kondisi"
+],
+[
+"Clear all",
+"Hapus semua"
+],
+[
+"All conditions must match (AND).",
+"Semua kondisi harus terpenuhi (AND)."
+],
+[
+"Remove condition",
+"Hapus kondisi"
+],
+[
+"Value",
+"Nilai"
+],
+[
+"contains",
+"mengandung"
+],
+[
+"does not contain",
+"tidak mengandung"
+],
+[
+"is",
+"adalah"
+],
+[
+"is not",
+"bukan"
+],
+[
+"is empty",
+"kosong"
+],
+[
+"is not empty",
+"tidak kosong"
+],
+[
+"has",
+"memiliki"
+],
+[
+"does not have",
+"tidak memiliki"
+],
+[
+"is checked",
+"dicentang"
+],
+[
+"is unchecked",
+"tidak dicentang"
+],
+[
+"is before",
+"sebelum"
+],
+[
+"is after",
+"setelah"
+],
+[
+"Add a Single select or Multiple select field to color records by it.",
+"Tambahkan kolom Single select atau Multiple select untuk mewarnai baris."
+],
+[
+"At least one field must stay visible",
+"Minimal satu kolom harus tetap terlihat"
+],
+[
+"Uncategorized",
+"Tanpa kategori"
+],
+[
+"Checked",
+"Dicentang"
+],
+[
+"Unchecked",
+"Tidak dicentang"
+],
+[
+"Search rows...",
+"Cari baris..."
+],
+[
 "Language",
 "Bahasa"
 ],

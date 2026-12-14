@@ -117,12 +117,10 @@
     });
 
     const query = (document.getElementById('base-search-input')?.value || '').toLowerCase();
-    const statusFilter = document.getElementById('base-status-filter')?.value || 'ALL';
-    const groupBy = document.getElementById('base-group-select')?.value || 'NONE';
+    const groupBy = viewOf(table).group || 'NONE';
 
     const filteredRecords = table.records.filter(rec => {
-      const st = String(rec.f_status || '').toLowerCase();
-      if (statusFilter !== 'ALL' && st !== statusFilter.toLowerCase()) return false;
+      if (!viewFilterPass(table, rec)) return false;
       if (!query) return true;
       return Object.values(rec).some(v => String(v ?? '').toLowerCase().includes(query));
     });
@@ -139,17 +137,9 @@
       return sum + currencyFields.reduce((s, cf) => s + (Number(r[cf.id]) || 0), 0);
     }, 0);
 
+    vtRefreshButtons();
     document.getElementById('base-record-summary').textContent = `${filteredRecords.length} of ${table.records.length} records · Role: ${role}`;
     document.getElementById('base-currency-summary').textContent = currencyFields.length ? `Total Anggaran: ${formatRupiah(totalCurr)}` : '';
-  }
-
-  function getStatusRowTint(rec) {
-    if (!state.rowColorMode) return '';
-    const st = String(rec.f_status || '').toLowerCase();
-    if (st.includes('done') || st.includes('fa')) return state.darkMode ? 'bg-emerald-950/35' : 'bg-emerald-50/80';
-    if (st.includes('progress')) return state.darkMode ? 'bg-amber-950/35' : 'bg-amber-50/80';
-    if (st.includes('ticket')) return state.darkMode ? 'bg-blue-950/35' : 'bg-blue-50/80';
-    return '';
   }
 
   function renderGridView(canvas, table, records, groupBy, canEdit, canConfig, role) {
@@ -157,11 +147,13 @@
     const headCls = state.darkMode ? 'bg-[#222630] text-slate-200' : 'bg-slate-100 text-slate-700';
     const rowHoverCls = state.darkMode ? 'hover:bg-white/[0.03]' : 'hover:bg-blue-50/40';
     const showCommentCol = canAddComment(role);
+    const fullTable = table;                                  // formula butuh semua kolom
+    table = { ...table, fields: visibleFields(table) };
 
     const renderRowsHtml = (rowsArr) => rowsArr.map((rec, idx) => {
       const commentCount = (rec._comments || []).length;
       return `
-        <tr data-rec-row="${esc(rec.id)}" class="border-b ${borderCls} ${rowHoverCls} ${getStatusRowTint(rec)} group">
+        <tr data-rec-row="${esc(rec.id)}" ${viewRowStyle(fullTable, rec)} class="border-b ${borderCls} ${rowHoverCls} group">
           <td class="row-num-cell text-center text-[11px] border-r ${borderCls} font-mono">
             ${canEdit ? `<span class="row-grip" aria-hidden="true">⋮⋮</span>
             <input type="checkbox" class="row-check" data-action="row-select" data-rec-id="${rec.id}" title="Select row" aria-label="Select row">` : ''}
@@ -177,7 +169,7 @@
                   data-field-id="${field.id}"
                   class="px-2.5 py-2 text-xs border-r ${borderCls} align-middle relative ${canEdit || isLongText ? 'cursor-pointer' : ''}">
                 <div class="flex items-center justify-between gap-1 min-w-0">
-                  <div class="truncate flex-1 min-w-0">${renderCellDisplay(rec, field, table)}</div>
+                  <div class="truncate flex-1 min-w-0">${renderCellDisplay(rec, field, fullTable)}</div>
                   ${isLongText ? `<button type="button" data-action="open-longtext-popup" data-rec-id="${rec.id}" data-field-id="${field.id}" title="Baca seluruh teks di pop-up" class="shrink-0 px-1 py-0.5 rounded bg-black/10 hover:bg-[#166ee1] hover:text-white text-[10px] cursor-pointer">⤢</button>` : ''}
                 </div>
               </td>
@@ -192,11 +184,11 @@
     if (groupBy !== 'NONE') {
       const groups = {};
       records.forEach(r => {
-        const key = r[groupBy] || 'Uncategorized';
+        const key = viewGroupKey(fullTable, r);
         if (!groups[key]) groups[key] = [];
         groups[key].push(r);
       });
-      bodyHtml = Object.entries(groups).map(([gName, gRows]) => `
+      bodyHtml = viewGroupOrder(fullTable, Object.keys(groups)).map(gName => [gName, groups[gName]]).map(([gName, gRows]) => `
         <tr class="${state.darkMode ? 'bg-white/[0.04]' : 'bg-slate-100/80'} border-b ${borderCls}">
           <td colspan="${table.fields.length + 2}" class="px-3 py-2 text-xs font-bold">
             <span>${esc(gName)}</span>
