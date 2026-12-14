@@ -108,15 +108,19 @@
         }
       ];
       basesGridEl.innerHTML = templates.map(tpl => `
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#166ee1] shadow-2xs flex flex-col justify-between">
+        <div class="tpl-card rounded-2xl bg-white border border-slate-200 hover:border-[#166ee1] shadow-2xs flex flex-col justify-between overflow-hidden">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#166ee1] text-[10px] font-bold">${esc(tpl.badge)}</span>
-            <h3 class="font-bold text-slate-950 text-sm mt-2.5 mb-1.5">${esc(tpl.name)}</h3>
-            <p class="text-xs text-slate-500 leading-relaxed mb-4">${esc(tpl.desc)}</p>
+            <div class="tpl-head">
+              <span class="tpl-badge">${esc(tpl.badge)}</span>
+              <h3 class="tpl-title">${esc(tpl.name)}</h3>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed p-5 pb-4">${esc(tpl.desc)}</p>
           </div>
-          <button type="button" data-action="use-template" data-tpl-id="${tpl.id}" data-tpl-name="${esc(tpl.name)}" data-tpl-color="${tpl.color}" data-tpl-icon="${tpl.icon}" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-[#166ee1] text-white text-xs font-semibold transition cursor-pointer">
+          <div class="px-5 pb-5">
+          <button type="button" data-action="use-template" data-tpl-id="${tpl.id}" data-tpl-name="${esc(tpl.name)}" data-tpl-color="${tpl.color}" data-tpl-icon="${tpl.icon}" class="w-full py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
             Gunakan Template Ini →
           </button>
+          </div>
         </div>
       `).join('');
       return;
