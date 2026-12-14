@@ -2567,6 +2567,146 @@
 "Cari baris..."
 ],
 [
+"Only the Creator can manage Google Drive backup",
+"Hanya Creator yang dapat mengatur backup Google Drive"
+],
+[
+"Only the Creator can connect Google Drive",
+"Hanya Creator yang dapat menghubungkan Google Drive"
+],
+[
+"Only the Creator can back up to Google Drive",
+"Hanya Creator yang dapat mem-backup ke Google Drive"
+],
+[
+"Connect your Google account first to turn on backup",
+"Hubungkan akun Google terlebih dahulu untuk mengaktifkan backup"
+],
+[
+"Connect your Google account first to back up to Google Drive",
+"Hubungkan akun Google terlebih dahulu untuk backup ke Google Drive"
+],
+[
+"Connect your Google account first to back up to Google Drive",
+"Hubungkan akun Google terlebih dahulu untuk backup ke Google Drive"
+],
+[
+"Google Drive backup turned off for this Base",
+"Backup Google Drive dinonaktifkan untuk Base ini"
+],
+[
+"Google account connected",
+"Akun Google terhubung"
+],
+[
+"Google account disconnected",
+"Akun Google diputus"
+],
+[
+"Backing up to Google Drive…",
+"Mem-backup ke Google Drive…"
+],
+[
+"Backup saved to Google Drive",
+"Backup tersimpan di Google Drive"
+],
+[
+"Google Client ID is not set (see README)",
+"Google Client ID belum diisi (lihat README)"
+],
+[
+"Google sign-in library could not load. Check your connection or ad blocker.",
+"Library login Google gagal dimuat. Periksa koneksi atau ad blocker."
+],
+[
+"Google sign-in was cancelled",
+"Login Google dibatalkan"
+],
+[
+"Enable the Google Drive API and Google Sheets API in Google Cloud Console",
+"Aktifkan Google Drive API dan Google Sheets API di Google Cloud Console"
+],
+[
+"Google Drive → Google Sheet Backup",
+"Google Drive → Backup Google Sheet"
+],
+[
+"Google Client ID is not set",
+"Google Client ID belum diisi"
+],
+[
+"Create an OAuth Client ID in Google Cloud Console, enable the Google Drive API and Google Sheets API, then paste the Client ID into js/gdrive-config.js. Step-by-step guide: README, section \"Google Drive backup\".",
+"Buat OAuth Client ID di Google Cloud Console, aktifkan Google Drive API dan Google Sheets API, lalu tempel Client ID ke js/gdrive-config.js. Panduan langkah demi langkah: README, bagian \"Google Drive backup\"."
+],
+[
+"Connected to Google",
+"Terhubung ke Google"
+],
+[
+"Disconnect",
+"Putuskan"
+],
+[
+"Connect Google",
+"Hubungkan Google"
+],
+[
+"Not connected",
+"Belum terhubung"
+],
+[
+"Only the workspace Creator can connect a Google account. Access is limited to files Firetable creates.",
+"Hanya Creator workspace yang dapat menghubungkan akun Google. Akses dibatasi pada file yang dibuat Firetable."
+],
+[
+"Automatic backup",
+"Backup otomatis"
+],
+[
+"Back up a few seconds after records, columns or tables change (while this browser stays connected to Google).",
+"Backup beberapa detik setelah baris, kolom, atau tabel berubah (selama browser ini tetap terhubung ke Google)."
+],
+[
+"Automatic backup is on, but Google is not connected in this browser session. Click “Connect Google” to resume.",
+"Backup otomatis aktif, tetapi Google belum terhubung di sesi browser ini. Klik “Hubungkan Google” untuk melanjutkan."
+],
+[
+"Back up now",
+"Backup sekarang"
+],
+[
+"Open in Google Drive ↗",
+"Buka di Google Drive ↗"
+],
+[
+"⬇ Download .XLS",
+"⬇ Unduh .XLS"
+],
+[
+"Google Sheet preview ({n0} table tabs)",
+"Pratinjau Google Sheet ({n0} tab tabel)"
+],
+[
+"No rows in this tab yet",
+"Belum ada baris pada tab ini"
+],
+[
+"Not linked yet",
+"Belum ditautkan"
+],
+[
+"Backup log",
+"Log backup"
+],
+[
+"Changes from a team member",
+"Perubahan dari anggota tim"
+],
+[
+"Manual backup",
+"Backup manual"
+],
+[
 "Language",
 "Bahasa"
 ],
