@@ -270,3 +270,8 @@ thead th:first-child .row-check-all{opacity:1;vertical-align:middle}
 .colm-sub{padding:2px 10px;font-size:11px;font-weight:600;color:#64748b}
 .colm-pal{padding:6px 10px;max-width:250px}
 .col-sort-ind{color:#166ee1;font-size:11px;font-weight:700}
+
+/* ---- Kartu galeri template ---- */
+.tpl-head{background:#166ee1;padding:18px 20px 16px}
+.tpl-badge{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-size:10px;font-weight:700}
+.tpl-title{margin:10px 0 0;color:#fff;font-size:14px;font-weight:700;line-height:1.35}
