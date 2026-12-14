@@ -704,6 +704,8 @@
       const formula = (document.getElementById('field-modal-formula')?.value || '').trim();
       const btnLabel = (document.getElementById('field-modal-btn-label')?.value || '').trim() || 'Aksi';
       const btnAction = document.getElementById('field-modal-btn-action')?.value || 'whatsapp';
+      const canRole = canConfigureBase(getCurrentUserRole(getWorkspaceForBase(base)));
+      const roleVal = document.getElementById('field-modal-role')?.value || '';
 
       pushUndo();
       const optionsObj = collected.options;
@@ -724,6 +726,8 @@
           }
           if (type === 'formula') existing.formula = formula || '{Ticket FA} - {Ticket Accepted}';
           if (type === 'button') { existing.buttonLabel = btnLabel; existing.buttonAction = btnAction; }
+          if (canRole) stampFieldRole(existing, roleVal);
+          else if (!existing.roleManual) stampFieldRole(existing, '');
         }
       } else {
         const newField = {
@@ -741,6 +745,7 @@
         }
         if (type === 'formula') newField.formula = formula || '{Ticket FA} - {Ticket Accepted}';
         if (type === 'button') { newField.buttonLabel = btnLabel; newField.buttonAction = btnAction; }
+        stampFieldRole(newField, canRole ? roleVal : '');
         tbl.fields.push(newField);
       }
 

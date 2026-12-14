@@ -48,6 +48,8 @@
           </div>
         </div>
 
+        ${roleSelectHtml(existingField, curType, canConfigureBase(getCurrentUserRole(getWorkspaceForBase(getActiveBase()))))}
+
         <div id="field-extra-select" class="${['select', 'multiselect'].includes(curType) ? '' : 'hidden'}">
           <label class="block text-xs font-semibold mb-1">Options</label>
           <div id="fopt-editor" class="fopt-box"></div>

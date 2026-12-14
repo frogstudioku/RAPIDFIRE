@@ -2707,6 +2707,54 @@
 "Backup manual"
 ],
 [
+"Column role",
+"Peran kolom"
+],
+[
+"Used by automatic analytics. Auto follows the column type.",
+"Dipakai analisa otomatis. Auto mengikuti tipe kolom."
+],
+[
+"Auto",
+"Otomatis"
+],
+[
+"Auto detected: {0}",
+"Terdeteksi otomatis: {0}"
+],
+[
+"Auto detected:",
+"Terdeteksi otomatis:"
+],
+[
+"Money (Rp)",
+"Uang (Rp)"
+],
+[
+"Number (metric)",
+"Angka (metrik)"
+],
+[
+"Person",
+"Orang"
+],
+[
+"Score",
+"Skor"
+],
+[
+"Relation",
+"Relasi"
+],
+[
+"Category",
+"Kategori"
+],
+[
+"General",
+"Umum"
+],
+[
 "Language",
 "Bahasa"
 ],
