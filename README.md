@@ -117,3 +117,6 @@ Pengaturan satu kali:
 3. APIs & Services → OAuth consent screen → External → isi nama aplikasi & email. Tambahkan scope `.../auth/drive.file`. Selama status Testing, tambahkan email Creator di Test users (atau tekan Publish app).
 4. Credentials → Create credentials → OAuth client ID → Web application. Authorized JavaScript origins: `https://frogstudioku.github.io` (dan `http://localhost:8000` untuk uji lokal). Redirect URI tidak diperlukan.
 5. Salin Client ID ke `js/gdrive-config.js` (`clientId`), upload, refresh.
+
+## Peran kolom (Column role) - dasar Universal Analytics
+Setiap kolom punya `role` yang diturunkan dari TIPE kolom (bukan dari nama): metric_money, metric_number, person, date, status, score, relation, category, general. Creator dapat mengoreksinya di Edit Kolom → "Column role" (disimpan pada field di dokumen base, jadi per tabel/base). Kode: `js/field-roles.js`.
