@@ -365,6 +365,7 @@
             if (state.bases.length !== before) changed = true;
           } else if (applyRemoteBase(ws.id, ch.doc.id, ch.doc.data(), false)) {
             changed = true;
+            if (typeof gdriveRemoteChanged === 'function') gdriveRemoteChanged(ch.doc.id);
           }
         });
         if (changed) scheduleRemoteRender();

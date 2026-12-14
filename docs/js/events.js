@@ -373,54 +373,64 @@
       return;
     }
 
-    // Google Drive Auto-Backup Actions
+    // Google Drive Backup (hanya Creator)
     if (action === 'open-gdrive-backup') {
+      const gb = state.bases.find(x => x.id === (target.dataset.baseId || state.activeBaseId)) || getActiveBase();
+      if (!gb || !gdIsCreator(gb)) return showToast('Only the Creator can manage Google Drive backup');
       activeGdriveSheetPreviewTab = 0;
-      return openGoogleDriveModal(target.dataset.baseId || getActiveBase().id);
+      return openGoogleDriveModal(gb.id);
     }
 
     if (action === 'card-toggle-gdrive') {
       e.stopPropagation();
       const b = state.bases.find(x => x.id === target.dataset.baseId);
       if (!b) return;
-      const cfg = ensureBaseBackupConfig(b);
-      if (target.checked && !cfg.email) {
+      if (!gdIsCreator(b)) { target.checked = false; return showToast('Only the Creator can manage Google Drive backup'); }
+      if (target.checked && !gdConnected()) {
         target.checked = false;
         activeGdriveSheetPreviewTab = 0;
         openGoogleDriveModal(b.id);
-        showToast('Masukkan email Google Drive terlebih dahulu untuk mengaktifkan backup');
+        showToast('Connect your Google account first to turn on backup');
         return;
       }
-      cfg.enabled = target.checked;
+      ensureBaseBackupConfig(b).enabled = target.checked;
       saveState();
-      if (cfg.enabled) {
-        syncBaseToGoogleDrive(b.id, 'Aktifkan backup Google Drive dari kartu Base', true);
-      } else {
-        showToast('Backup Google Drive dinonaktifkan untuk Base ini');
-      }
+      if (target.checked) gdBackupNowClicked(b.id, false); else showToast('Google Drive backup turned off for this Base');
       renderHomeDashboard();
       return;
     }
 
-    if (action === 'save-gdrive-config') {
-      const b = state.bases.find(x => x.id === target.dataset.baseId) || getActiveBase();
-      const emailVal = (document.getElementById('gdrive-email-input')?.value || '').trim();
-      const enabledVal = Boolean(document.getElementById('gdrive-enabled-checkbox')?.checked);
-      if (enabledVal && (!emailVal || !emailVal.includes('@'))) {
-        return showToast('Masukkan alamat email Google Drive yang valid');
+    if (action === 'gdrive-connect') {
+      const b = state.bases.find(x => x.id === target.dataset.baseId);
+      if (!b || !gdIsCreator(b)) return showToast('Only the Creator can connect Google Drive');
+      gdConnect().then(() => { showToast('Google account connected'); openGoogleDriveModal(b.id); if (ensureBaseBackupConfig(b).enabled) gdBackupNowClicked(b.id, false); })
+        .catch(err => showToast(gdErrText(err)));
+      return;
+    }
+
+    if (action === 'gdrive-disconnect') {
+      gdDisconnect();
+      showToast('Google account disconnected');
+      return openGoogleDriveModal(target.dataset.baseId);
+    }
+
+    if (action === 'gdrive-toggle') {
+      const b = state.bases.find(x => x.id === target.dataset.baseId);
+      if (!b || !gdIsCreator(b)) { target.checked = false; return showToast('Only the Creator can manage Google Drive backup'); }
+      if (target.checked && !gdConnected()) {
+        target.checked = false;
+        return showToast('Connect your Google account first to turn on backup');
       }
-      const cfg = ensureBaseBackupConfig(b);
-      cfg.email = emailVal;
-      cfg.enabled = enabledVal;
+      ensureBaseBackupConfig(b).enabled = target.checked;
       saveState();
-      if (enabledVal && emailVal) {
-        syncBaseToGoogleDrive(b.id, 'Sinkronisasi manual ke Google Sheet', true);
-      } else {
-        showToast('Pengaturan email & status Google Drive disimpan');
-      }
-      openGoogleDriveModal(b.id);
+      if (target.checked) gdBackupNowClicked(b.id, false);
+      else { showToast('Google Drive backup turned off for this Base'); openGoogleDriveModal(b.id); }
       if (!document.getElementById('screen-home').classList.contains('hidden')) renderHomeDashboard();
-      if (!document.getElementById('screen-base').classList.contains('hidden')) renderBaseEditor();
+      return;
+    }
+
+    if (action === 'gdrive-backup-now') {
+      gdBackupNowClicked(target.dataset.baseId, true);
       return;
     }
 

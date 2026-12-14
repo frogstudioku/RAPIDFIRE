@@ -78,6 +78,7 @@
     if (rolePill) rolePill.textContent = role;
 
     const cfg = ensureBaseBackupConfig(base);
+    document.getElementById('base-gdrive-btn')?.classList.toggle('hidden', !canConfig);
     if (gdriveLabel) {
       gdriveLabel.textContent = cfg.enabled && cfg.email ? `GDrive Sync (${cfg.email})` : 'Google Drive Backup';
     }

@@ -190,13 +190,13 @@
           </div>
 
           <div class="pt-3 mt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            ${isCreator ? `<div class="flex items-center gap-2">
               <input type="checkbox" data-action="card-toggle-gdrive" data-base-id="${b.id}" ${cfg.enabled ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 cursor-pointer">
               <button type="button" data-action="open-gdrive-backup" data-base-id="${b.id}" class="text-xs font-semibold text-slate-700 hover:text-emerald-700 cursor-pointer text-left">
                 Google Sheet Backup
-                ${cfg.email ? `<span class="block text-[10px] font-normal text-emerald-600 truncate max-w-[130px]">${esc(cfg.email)}</span>` : ''}
+                ${cfg.email ? `<span class="block text-[10px] font-normal text-emerald-600 truncate max-w-[130px]" translate="no">${esc(cfg.email)}</span>` : ''}
               </button>
-            </div>
+            </div>` : '<div></div>'}
 
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded-lg bg-blue-50 text-[#166ee1] text-[11px] font-bold">${esc(role)}</span>
