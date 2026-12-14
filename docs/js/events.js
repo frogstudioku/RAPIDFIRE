@@ -690,23 +690,28 @@
       const fId = target.dataset.fieldId;
       const name = (document.getElementById('field-modal-name')?.value || '').trim() || 'Kolom Baru';
       const type = document.getElementById('field-modal-type')?.value || 'text';
-      const rawOpts = (document.getElementById('field-modal-options')?.value || '').split(',').map(s => s.trim()).filter(Boolean);
+      const collected = foptCollect();
       const formula = (document.getElementById('field-modal-formula')?.value || '').trim();
       const btnLabel = (document.getElementById('field-modal-btn-label')?.value || '').trim() || 'Aksi';
       const btnAction = document.getElementById('field-modal-btn-action')?.value || 'whatsapp';
 
       pushUndo();
-      const optionsObj = rawOpts.map((label, idx) => ({
-        label,
-        bg: PILL_COLORS[idx % PILL_COLORS.length]
-      }));
+      const optionsObj = collected.options;
 
       if (fId) {
         const existing = tbl.fields.find(f => f.id === fId);
         if (existing) {
           existing.name = name;
           existing.type = type;
-          if (['select', 'multiselect'].includes(type) && optionsObj.length) existing.options = optionsObj;
+          if (['select', 'multiselect'].includes(type) && optionsObj.length) {
+            existing.options = optionsObj;
+            existing.colorCode = collected.colorCode;
+            // Ganti nama opsi -> nilai di semua baris ikut berubah.
+            collected.renames.forEach(([from, to]) => tbl.records.forEach(r => {
+              if (Array.isArray(r[existing.id])) r[existing.id] = r[existing.id].map(x => x === from ? to : x);
+              else if (r[existing.id] === from) r[existing.id] = to;
+            }));
+          }
           if (type === 'formula') existing.formula = formula || '{Ticket FA} - {Ticket Accepted}';
           if (type === 'button') { existing.buttonLabel = btnLabel; existing.buttonAction = btnAction; }
         }
@@ -719,9 +724,10 @@
         };
         if (['select', 'multiselect'].includes(type)) {
           newField.options = optionsObj.length ? optionsObj : [
-            { label: 'Option A', bg: PILL_COLORS[1] },
-            { label: 'Option B', bg: PILL_COLORS[3] }
+            { label: 'Option A', hex: OPT_PALETTE[1], bg: '' },
+            { label: 'Option B', hex: OPT_PALETTE[3], bg: '' }
           ];
+          newField.colorCode = collected.colorCode;
         }
         if (type === 'formula') newField.formula = formula || '{Ticket FA} - {Ticket Accepted}';
         if (type === 'button') { newField.buttonLabel = btnLabel; newField.buttonAction = btnAction; }

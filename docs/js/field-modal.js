@@ -12,7 +12,6 @@
     const curFormula = existingField?.formula || '{Ticket FA} - {Ticket Accepted}';
     const curBtnLabel = existingField?.buttonLabel || 'Chat Pelanggan';
     const curBtnAction = existingField?.buttonAction || 'whatsapp';
-    const curOptions = (existingField?.options || []).map(o => o.label).join(', ');
 
     const grouped = {};
     FIELD_TYPES.forEach(ft => {
@@ -50,8 +49,8 @@
         </div>
 
         <div id="field-extra-select" class="${['select', 'multiselect'].includes(curType) ? '' : 'hidden'}">
-          <label class="block text-xs font-semibold mb-1">Pilihan Opsi (pisahkan dengan koma)</label>
-          <input id="field-modal-options" type="text" value="${esc(curOptions)}" placeholder="Contoh: FA, On Progress, To Do" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+          <label class="block text-xs font-semibold mb-1">Options</label>
+          <div id="fopt-editor" class="fopt-box"></div>
         </div>
 
         <div id="field-extra-formula" class="${curType === 'formula' ? '' : 'hidden'} space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -95,6 +94,7 @@
         </div>
       </div>
     `);
+    foptInit(existingField);
   }
 
   function openAttachmentModal(rec, field) {

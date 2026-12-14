@@ -2347,6 +2347,90 @@
 "Hanya role Creator dan Editor yang dapat mengubah ikon & warna Base"
 ],
 [
+"Options",
+"Opsi"
+],
+[
+"Color-code options",
+"Beri warna pada opsi"
+],
+[
+"⇅ Alphabetize",
+"⇅ Urutkan abjad"
+],
+[
+"+ Add option",
+"+ Tambah opsi"
+],
+[
+"Option name",
+"Nama opsi"
+],
+[
+"Drag to reorder",
+"Seret untuk mengurutkan"
+],
+[
+"Pick color",
+"Pilih warna"
+],
+[
+"Remove option",
+"Hapus opsi"
+],
+[
+"Sort {0}",
+"Urutkan {0}"
+],
+[
+"Clear sort",
+"Hapus urutan"
+],
+[
+"Column color",
+"Warna kolom"
+],
+[
+"This column type cannot be sorted.",
+"Tipe kolom ini tidak dapat diurutkan."
+],
+[
+"Sort & color",
+"Urutkan & warna"
+],
+[
+"Column menu",
+"Menu kolom"
+],
+[
+"Sorted",
+"Terurut"
+],
+[
+"Clear the column sort to reorder rows",
+"Hapus urutan kolom untuk menyusun ulang baris"
+],
+[
+"Oldest → Newest",
+"Terlama → Terbaru"
+],
+[
+"Newest → Oldest",
+"Terbaru → Terlama"
+],
+[
+"Unchecked first",
+"Belum dicentang dulu"
+],
+[
+"Checked first",
+"Dicentang dulu"
+],
+[
+"No color",
+"Tanpa warna"
+],
+[
 "Language",
 "Bahasa"
 ],

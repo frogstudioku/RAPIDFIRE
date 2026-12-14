@@ -128,10 +128,11 @@
     });
 
     const canvas = document.getElementById('base-data-canvas');
+    const shownRecords = applySort(table, filteredRecords);
     if (state.activeViewType === 'kanban') renderKanbanView(canvas, table, filteredRecords, canEdit);
     else if (state.activeViewType === 'calendar') renderCalendarView(canvas, table, filteredRecords);
     else if (state.activeViewType === 'gallery') renderGalleryView(canvas, table, filteredRecords);
-    else renderGridView(canvas, table, filteredRecords, groupBy, canEdit, canConfig, role);
+    else renderGridView(canvas, table, shownRecords, groupBy, canEdit, canConfig, role);
 
     const currencyFields = table.fields.filter(f => f.type === 'currency');
     const totalCurr = filteredRecords.reduce((sum, r) => {
@@ -170,7 +171,7 @@
             const w = field.width || 160;
             const isLongText = field.type === 'longtext';
             return `
-              <td style="width:${w}px; min-width:${w}px; max-width:${w}px;"
+              <td style="width:${w}px; min-width:${w}px; max-width:${w}px;${field.colColor ? `background:${field.colColor}33` : ''}"
                   data-action="cell-click"
                   data-rec-id="${rec.id}"
                   data-field-id="${field.id}"
@@ -228,13 +229,15 @@
                 const w = field.width || 160;
                 const iconHint = field.showCalendarIcon ? '📅 ' : '';
                 return `
-                  <th style="width:${w}px; min-width:${w}px; max-width:${w}px;"
+                  <th style="width:${w}px; min-width:${w}px; max-width:${w}px;${field.colColor ? `background:${field.colColor};color:${textOn(field.colColor)}` : ''}"
                       data-field-id="${field.id}"
                       class="px-2.5 py-2.5 border-r ${borderCls} relative group select-none">
                     <div class="flex items-center justify-between gap-1.5 pr-2">
                       <button type="button" data-action="edit-field" data-field-id="${field.id}" title="Klik untuk mengedit kolom ${esc(field.name)}" class="flex-1 text-left truncate hover:text-[#166ee1] transition cursor-pointer">
                         ${iconHint}${esc(field.name)}
                       </button>
+                      ${SORT[table.id] && SORT[table.id].fieldId === field.id ? `<span class="col-sort-ind" title="Sorted">${SORT[table.id].dir === 'desc' ? '↓' : '↑'}</span>` : ''}
+                      <button type="button" data-action="col-menu" data-field-id="${field.id}" title="Sort & color" aria-label="Column menu" class="opacity-70 group-hover:opacity-100 px-1 py-0.5 rounded hover:bg-[#166ee1]/15 text-[10px] shrink-0 cursor-pointer">▾</button>
                       <button type="button" data-action="edit-field" data-field-id="${field.id}" title="Pengaturan & Tipe Kolom" class="opacity-70 group-hover:opacity-100 px-1 py-0.5 rounded hover:bg-[#166ee1]/15 hover:text-[#166ee1] text-[11px] shrink-0 cursor-pointer">✎</button>
                     </div>
                     <div data-action="resize-col" data-field-id="${field.id}" title="Geser untuk mengubah lebar kolom" class="absolute top-0 right-0 w-1.5 h-full cursor-col-resize hover:bg-[#166ee1]"></div>
@@ -284,14 +287,12 @@
     }
     if (field.type === 'select') {
       if (!val) return '';
-      const opt = (field.options || []).find(o => o.label === val);
-      const cls = opt ? opt.bg : 'bg-slate-200 text-slate-800';
-      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${cls}">${esc(val)}</span>`;
+      return pillHtml(field, val);
     }
     if (field.type === 'multiselect') {
       const arr = Array.isArray(val) ? val : [];
       if (!arr.length) return '';
-      return `<div class="flex flex-wrap gap-1">${arr.map(item => `<span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-[#166ee1] text-[10px] font-semibold">${esc(item)}</span>`).join('')}</div>`;
+      return `<div class="flex flex-wrap gap-1">${arr.map(item => pillHtml(field, item, true)).join('')}</div>`;
     }
     if (field.type === 'collaborator') {
       if (!val) return '';

@@ -389,6 +389,7 @@
     const grip = e.target.closest && e.target.closest('.row-grip');
     document.querySelectorAll('#base-data-canvas tr[draggable="true"]').forEach(t => t.removeAttribute('draggable'));
     if (!grip) return;
+    if (typeof sortActive === 'function' && sortActive()) { showToast('Clear the column sort to reorder rows'); return; }
     const tr = grip.closest('tr[data-rec-row]');
     if (tr) tr.setAttribute('draggable', 'true');
   });
