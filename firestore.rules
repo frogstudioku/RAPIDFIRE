@@ -128,7 +128,9 @@ service cloud.firestore {
       match /bases/{baseId} {
         allow read: if isActiveMember(wsId);
         allow create: if isCreator(wsId);
-        allow update: if canEdit(wsId);
+        // Editor boleh mengubah isi, ikon & warna, tetapi nama base hanya boleh diubah Creator.
+        allow update: if canEdit(wsId)
+                      && (isCreator(wsId) || request.resource.data.base.name == resource.data.base.name);
         allow delete: if isCreator(wsId);
       }
     }

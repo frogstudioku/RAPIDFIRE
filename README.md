@@ -96,3 +96,7 @@ Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisi
 - Data: `workspaces/{wsId}/chats/{chatId}` dan `.../messages/{msgId}`. **Publikasikan ulang `firestore.rules`.**
 - Ruang tim otomatis (`chats/all`): semua Creator & Editor workspace langsung masuk grup "<Workspace> Team" tanpa daftar anggota; jika role berubah, akses ikut berubah.
 - Strip **Teams** di tab All: foto + nama semua anggota Creator/Editor, geser kiri/kanan (panah) bila lebih dari 5; ketuk untuk chat langsung.
+
+## Nama workspace & base
+- Hanya **Creator** yang dapat mengganti nama Workspace (ikon pensil di sidebar dan judul) dan nama Base.
+- **Editor** dapat mengubah ikon & warna Base; kolom "Nama Base" tidak muncul untuk Editor. Dijaga juga di `firestore.rules` (nama base hanya bisa diubah Creator). **Publikasikan ulang rules.**
