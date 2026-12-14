@@ -247,3 +247,26 @@ thead th:first-child .row-check-all{opacity:1;vertical-align:middle}
 .chat-av-slot{width:32px;flex:none}
 .chat-colx{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .chat-row.grp .chat-sender{font-size:12px;margin:0 2px 3px}
+
+/* ---- Editor opsi select, menu kolom ---- */
+.fopt-box{border:1px solid #e2e8f0;border-radius:12px;padding:10px;background:#f8fafc}
+.fopt-row{display:flex;align-items:center;gap:6px}
+.fopt-row[draggable="true"]{opacity:.6}
+.fopt-grip{cursor:grab;color:#94a3b8;font-size:12px;letter-spacing:-2px;padding:0 2px;user-select:none}
+.fopt-dot{width:30px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.15);cursor:pointer;flex-shrink:0}
+.fopt-label{flex:1;min-width:0;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:12px}
+.fopt-del{width:24px;height:24px;border-radius:6px;color:#64748b;cursor:pointer;font-size:12px}
+.fopt-del:hover{background:#fee2e2;color:#dc2626}
+.fopt-pal{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 6px 40px}
+.fopt-sw{width:22px;height:22px;border-radius:999px;border:2px solid transparent;box-shadow:0 0 0 1px rgba(15,23,42,.15);cursor:pointer;font-size:11px;color:#64748b;background:#fff}
+.fopt-sw.on{border-color:#166ee1}
+.col-menu{position:fixed;z-index:9999;min-width:210px;background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:6px}
+.colm-title{padding:6px 10px;font-size:11px;font-weight:700;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.colm-item{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:8px;font-size:12px;cursor:pointer}
+.colm-item:hover{background:#f1f5f9}
+.colm-item.on{background:#eff6ff;color:#166ee1;font-weight:600}
+.colm-note{padding:6px 10px;font-size:11px;color:#94a3b8}
+.colm-sep{height:1px;background:#e2e8f0;margin:6px 0}
+.colm-sub{padding:2px 10px;font-size:11px;font-weight:600;color:#64748b}
+.colm-pal{padding:6px 10px}
+.col-sort-ind{color:#166ee1;font-size:11px;font-weight:700}
