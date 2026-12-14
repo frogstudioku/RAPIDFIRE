@@ -4,6 +4,6 @@
 'use strict';
 
   const GDRIVE_CONFIG = {
-    clientId: "",
+    clientId: "642133753057-b3ano296mocc11j4krapikkh447nd5om.apps.googleusercontent.com",
     folderName: "Firetable Backup"
   };
