@@ -100,3 +100,10 @@ Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisi
 ## Nama workspace & base
 - Hanya **Creator** yang dapat mengganti nama Workspace (ikon pensil di sidebar dan judul) dan nama Base.
 - **Editor** dapat mengubah ikon & warna Base; kolom "Nama Base" tidak muncul untuk Editor. Dijaga juga di `firestore.rules` (nama base hanya bisa diubah Creator). **Publikasikan ulang rules.**
+
+## Opsi select berwarna & urut kolom
+- Edit kolom Single/Multiple select: toggle *Color-code options*, pilih warna per opsi, seret untuk mengurutkan, tombol *Alphabetize*. Mengganti nama opsi ikut mengubah nilai di semua baris.
+- Header kolom ▾: urut A→Z / Z→A (angka 1→9, tanggal terlama→terbaru, dst; Attachment dan Button tidak bisa diurutkan) dan warna kolom (Creator). Urutan hanya berlaku di sesi pengguna itu.
+
+## Toolbar tabel: Hide fields · Filter · Group · Sort · Color
+Menggantikan dropdown Group/Filter lama (`js/view-tools.js`). Search tetap. Pengaturan tampilan disimpan per perangkat (localStorage), berlaku untuk semua role, dan tidak mengubah data di cloud.
