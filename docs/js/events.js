@@ -774,15 +774,7 @@
         return showToast('Role Anda tidak memiliki izin menambah baris');
       }
       pushUndo();
-      const newRec = { id: 'r-' + Date.now(), _createdAt: nowTimestamp(), _comments: [] };
-      tbl.fields.forEach(f => {
-        if (f.type === 'text') newRec[f.id] = `Item Baru ${tbl.records.length + 1}`;
-        else if (f.type === 'select' && f.options?.length) newRec[f.id] = f.options[0].label;
-        else if (f.type === 'collaborator') newRec[f.id] = state.user.name;
-        else if (f.type === 'currency') newRec[f.id] = 1000000;
-        else if (f.type === 'checkbox') newRec[f.id] = false;
-        else if (f.type === 'rating') newRec[f.id] = 3;
-      });
+      const newRec = blankRecord(tbl);
       tbl.records.push(newRec);
       saveState();
       syncBaseToGoogleDrive(base.id, `Tambah baris baru di "${tbl.name}"`);

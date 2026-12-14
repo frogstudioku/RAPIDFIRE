@@ -76,12 +76,8 @@
 
   function blankRecord(tbl) {
     const rec = { id: 'r-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), _createdAt: nowTimestamp(), _comments: [] };
-    tbl.fields.forEach(f => {
-      if (f.type === 'text') rec[f.id] = `Item Baru ${tbl.records.length + 1}`;
-      else if (f.type === 'select' && f.options?.length) rec[f.id] = f.options[0].label;
-      else if (f.type === 'collaborator') rec[f.id] = state.user.name;
-      else if (f.type === 'checkbox') rec[f.id] = false;
-    });
+    // Baris baru benar-benar kosong (tanpa data contoh); checkbox mulai dari tidak dicentang.
+    tbl.fields.forEach(f => { if (f.type === 'checkbox') rec[f.id] = false; });
     return rec;
   }
 
