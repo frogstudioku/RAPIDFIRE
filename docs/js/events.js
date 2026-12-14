@@ -724,8 +724,8 @@
         };
         if (['select', 'multiselect'].includes(type)) {
           newField.options = optionsObj.length ? optionsObj : [
-            { label: 'Option A', hex: OPT_PALETTE[1], bg: '' },
-            { label: 'Option B', hex: OPT_PALETTE[3], bg: '' }
+            { label: 'Option A', hex: OPT_DEFAULTS[0], bg: '' },
+            { label: 'Option B', hex: OPT_DEFAULTS[1], bg: '' }
           ];
           newField.colorCode = collected.colorCode;
         }

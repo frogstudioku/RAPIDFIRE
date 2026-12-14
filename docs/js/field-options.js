@@ -2,25 +2,28 @@
 'use strict';
 
   const OPT_PALETTE = [
-    '#d1d5db', '#fde68a', '#bfdbfe', '#a7f3d0', '#ddd6fe', '#fecdd3', '#fed7aa', '#99f6e4', '#fbcfe8', '#c7d2fe',
-    '#6b7280', '#f59e0b', '#2563eb', '#16a34a', '#7c3aed', '#dc2626', '#ea580c', '#0891b2', '#db2777', '#0f172a'
+    '#dc2626', '#ea580c', '#f59e0b', '#eab308', '#84cc16', '#16a34a', '#059669', '#0d9488', '#0891b2', '#0284c7',
+    '#2563eb', '#4f46e5', '#7c3aed', '#9333ea', '#c026d3', '#db2777', '#e11d48', '#9f1239', '#92400e', '#65a30d',
+    '#1d4ed8', '#15803d', '#b45309', '#a21caf', '#0e7490', '#475569', '#78716c', '#9ca3af', '#0f172a', '#000000'
   ];
-  // Warna lama (kelas Tailwind) dipetakan ke hex agar data lama tetap tampil sama.
+  // Urutan warna bawaan untuk opsi baru: sengaja selang-seling agar kontras.
+  const OPT_DEFAULTS = ['#2563eb', '#f59e0b', '#16a34a', '#dc2626', '#7c3aed', '#0891b2', '#ea580c', '#db2777', '#65a30d', '#475569'];
+  // Warna lama (kelas Tailwind) dipetakan ke warna pekat agar tetap kontras.
   const LEGACY_HEX = {
-    'slate-200': '#e2e8f0', 'amber-200': '#fde68a', 'blue-200': '#bfdbfe', 'emerald-200': '#a7f3d0',
-    'purple-200': '#ddd6fe', 'rose-200': '#fecdd3', 'orange-500': '#f97316', 'green-600': '#16a34a'
+    'slate-200': '#64748b', 'amber-200': '#f59e0b', 'blue-200': '#2563eb', 'emerald-200': '#16a34a',
+    'purple-200': '#7c3aed', 'rose-200': '#dc2626', 'orange-500': '#ea580c', 'green-600': '#15803d'
   };
 
   function optHex(o, idx) {
     if (o && o.hex) return o.hex;
     const m = o && o.bg && String(o.bg).match(/bg-([a-z]+-\d+)/);
     if (m && LEGACY_HEX[m[1]]) return LEGACY_HEX[m[1]];
-    return OPT_PALETTE[(idx || 0) % 10];
+    return OPT_DEFAULTS[(idx || 0) % OPT_DEFAULTS.length];
   }
   function textOn(hex) {
     const h = String(hex).replace('#', '');
     const r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
-    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#0f172a' : '#ffffff';
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 165 ? '#0f172a' : '#ffffff';
   }
   function pillHtml(field, label, small) {
     const opts = field.options || [];
@@ -86,7 +89,7 @@
     const i = Number(b.dataset.i);
     const k = b.dataset.fopt;
     if (k === 'alpha') FOPT.rows.sort((a, c) => a.label.localeCompare(c.label, undefined, { numeric: true, sensitivity: 'base' }));
-    else if (k === 'add') { FOPT.rows.push({ label: '', orig: '', hex: OPT_PALETTE[FOPT.rows.length % 10] }); }
+    else if (k === 'add') { FOPT.rows.push({ label: '', orig: '', hex: OPT_DEFAULTS[FOPT.rows.length % OPT_DEFAULTS.length] }); }
     else if (k === 'del') { FOPT.rows.splice(i, 1); FOPT.open = -1; }
     else if (k === 'swatch') FOPT.open = FOPT.open === i ? -1 : i;
     else if (k === 'pick') { FOPT.rows[i].hex = b.dataset.c; FOPT.open = -1; }
@@ -194,7 +197,7 @@
       ${canConfig ? `<div class="colm-sep"></div><div class="colm-sub">Column color</div>
         <div class="fopt-pal colm-pal">
           <button type="button" data-colm="color" data-field-id="${f.id}" data-c="" class="fopt-sw none ${f.colColor ? '' : 'on'}" aria-label="No color">∅</button>
-          ${OPT_PALETTE.slice(0, 10).map(c => `<button type="button" data-colm="color" data-field-id="${f.id}" data-c="${c}" class="fopt-sw ${f.colColor === c ? 'on' : ''}" style="background:${c}" aria-label="${c}"></button>`).join('')}
+          ${OPT_PALETTE.map(c => `<button type="button" data-colm="color" data-field-id="${f.id}" data-c="${c}" class="fopt-sw ${f.colColor === c ? 'on' : ''}" style="background:${c}" aria-label="${c}"></button>`).join('')}
         </div>` : ''}`;
     document.body.appendChild(el);
     const r = anchor.getBoundingClientRect();
