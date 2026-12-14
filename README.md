@@ -107,3 +107,13 @@ Kolom nomor baris punya tombol ⋮ (atau klik kanan baris) untuk menu opsi: sisi
 
 ## Toolbar tabel: Hide fields · Filter · Group · Sort · Color
 Menggantikan dropdown Group/Filter lama (`js/view-tools.js`). Search tetap. Pengaturan tampilan disimpan per perangkat (localStorage), berlaku untuk semua role, dan tidak mengubah data di cloud.
+
+## Google Drive backup (khusus Creator)
+Hanya **Creator** workspace yang melihat tombol backup dan dapat menghubungkan akun Google. Setiap base disimpan sebagai satu Google Sheet (satu tab per tabel) di folder Drive "Firetable Backup". Scope: `drive.file` (hanya file yang dibuat Firetable). Token Google hanya ada di memori browser; setelah refresh/1 jam, Creator klik "Connect Google" lagi.
+
+Pengaturan satu kali:
+1. https://console.cloud.google.com → buat project (atau pakai yang ada).
+2. APIs & Services → Library → aktifkan **Google Drive API** dan **Google Sheets API**.
+3. APIs & Services → OAuth consent screen → External → isi nama aplikasi & email. Tambahkan scope `.../auth/drive.file`. Selama status Testing, tambahkan email Creator di Test users (atau tekan Publish app).
+4. Credentials → Create credentials → OAuth client ID → Web application. Authorized JavaScript origins: `https://frogstudioku.github.io` (dan `http://localhost:8000` untuk uji lokal). Redirect URI tidak diperlukan.
+5. Salin Client ID ke `js/gdrive-config.js` (`clientId`), upload, refresh.
