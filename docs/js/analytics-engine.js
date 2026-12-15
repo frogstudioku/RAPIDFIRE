@@ -23,6 +23,7 @@
       '@keyframes an-in{from{opacity:0}to{opacity:1}}' +
       '@keyframes an-pop{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}' +
       '@keyframes an-sweep{from{stroke-dasharray:0 var(--C)}to{stroke-dasharray:var(--len) calc(var(--C) - var(--len))}}' +
+      '@keyframes an-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}' +
       '@keyframes an-w{from{transform:scaleX(0)}to{transform:scaleX(1)}}' +
       '@keyframes an-h{from{transform:scaleY(0)}to{transform:scaleY(1)}}' +
       '#analytics-dynamic .ad-donut,#analytics-dynamic .ad-gauge{overflow:visible}' +
@@ -36,6 +37,7 @@
       '#analytics-dynamic.an-play .ad-card{animation:an-up .55s cubic-bezier(.2,.7,.2,1) both}' +
       '#analytics-dynamic.an-play .ad-grid>.ad-card:nth-child(2){animation-delay:.05s}#analytics-dynamic.an-play .ad-grid>.ad-card:nth-child(3){animation-delay:.1s}#analytics-dynamic.an-play .ad-grid>.ad-card:nth-child(4){animation-delay:.15s}#analytics-dynamic.an-play .ad-grid>.ad-card:nth-child(n+5){animation-delay:.2s}' +
       '#analytics-dynamic.an-play .an-line{animation:an-draw 1.1s ease-out .15s both}' +
+      '#analytics-dynamic.an-play .an-sline{animation:an-wipe 1s ease-out .15s both}' +
       '#analytics-dynamic.an-play .an-area,#analytics-dynamic.an-play .an-fade{animation:an-in .9s ease-out .6s both}' +
       '#analytics-dynamic.an-play .an-dot{animation:an-pop .4s ease-out both}' +
       '#analytics-dynamic.an-play .an-arc{animation:an-sweep .9s cubic-bezier(.3,.7,.2,1) both}' +
@@ -326,7 +328,7 @@
     const pts = vals.map((v, i) => [i / (vals.length - 1) * w, h - 3 - (v - mn) / rg * (h - 8)]);
     const id = 'sg' + (++anUid);
     const d = smoothPath(pts);
-    return `<svg class="ad-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path class="an-area" d="${d}L${w},${h}L0,${h}Z" fill="url(#${id})"/><path class="an-line" pathLength="1" d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+    return `<svg class="ad-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path class="an-area" d="${d}L${w},${h}L0,${h}Z" fill="url(#${id})"/><path class="an-sline" d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   }
   // series: [{name,color,values,axis:'l'|'r',dashFrom?,fmt}]
   function lineChart(labels, series, opts = {}) {
