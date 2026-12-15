@@ -7,6 +7,19 @@
   const AN = { period: 'all', gran: 'auto', panel: '', filter: null, cum: false, listSort: 'new' };      // panel: '' | 'cols' | 'inds'
   const AN_COLORS = ['#2563eb', '#f59e0b', '#16a34a', '#dc2626', '#7c3aed', '#0891b2', '#ea580c', '#db2777', '#65a30d', '#475569'];
   const DAY_MS = 86400000;
+  // Tata letak kartu otomatis (flex-grow): kartu melebar mengisi sisa baris sehingga tidak ada ruang kosong.
+  // Disuntikkan dari JS agar tetap berlaku walau styles.css lama masih tersimpan di cache browser.
+  (function anLayoutCss() {
+    if (document.getElementById('an-layout-css')) return;
+    const st = document.createElement('style'); st.id = 'an-layout-css';
+    st.textContent = '#analytics-dynamic .ad-grid{display:flex!important;flex-wrap:wrap;gap:16px;align-items:stretch}' +
+      '#analytics-dynamic .ad-grid>.ad-card{box-sizing:border-box;max-width:100%;grid-column:auto!important}' +
+      '#analytics-dynamic .ad-s3{flex:1 1 210px!important}#analytics-dynamic .ad-s4{flex:1 1 290px!important}' +
+      '#analytics-dynamic .ad-s6{flex:1 1 380px!important}#analytics-dynamic .ad-s8{flex:2 1 540px!important}' +
+      '@media(max-width:560px){#analytics-dynamic .ad-grid>.ad-card{flex-basis:100%!important}}';
+    document.head.appendChild(st);
+  })();
+
   const T = (en, id) => (typeof LANG !== 'undefined' && LANG === 'id') ? id : en;
 
   // ------------------------------------------------------------ tanggal
