@@ -130,3 +130,9 @@ Di layar Analytics, pilih satu tabel: indikator muncul otomatis sesuai PERAN kol
 - Indikator baru: Masih terbuka, Dibatalkan (opsi status yang dihitung batal dapat diatur), Rata-rata durasi (hari kerja, tanggal mulai -> selesai), Total kolom Angka, Arus masuk vs selesai (per periode / kumulatif), Beban per orang ke-2, Daftar kategori (klik = filter silang), Pengerjaan terlama, Perlu ditindaklanjuti, Semua baris (urut Terbaru / Durasi / A-Z).
 - Filter periode kini mendukung bulan tertentu. Klik nama orang/kategori memfilter semua indikator tabel itu.
 - Perbaikan: teks seperti "Tiket 5" tidak lagi salah dibaca sebagai tanggal.
+
+
+## Chat: notifikasi & centang baca
+- Centang: ✓ abu-abu = terkirim, ✓✓ biru = sudah dibaca (grup/tim: biru bila semua anggota lain sudah membaca; tooltip menunjukkan "Read by n/m").
+- Status baca disimpan di dokumen chat (`reads`, satu kunci per orang). **Republish `firestore.rules`** (aturan update chat bertambah satu cabang).
+- Notifikasi pesan baru: badge angka di tombol Chat, toast (klik untuk membuka), judul tab "(n)", bunyi pendek, dan notifikasi browser saat tab tidak aktif (izin diminta saat tombol Chat diklik).
