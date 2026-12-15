@@ -4,7 +4,7 @@
    dan disimpan pada tabel (table.dashboard) sehingga dibagikan ke seluruh anggota workspace. */
 'use strict';
 
-  const AN = { period: 'all', gran: 'auto', panel: '' };      // panel: '' | 'cols' | 'inds'
+  const AN = { period: 'all', gran: 'auto', panel: '', filter: null, cum: false, listSort: 'new' };      // panel: '' | 'cols' | 'inds'
   const AN_COLORS = ['#2563eb', '#f59e0b', '#16a34a', '#dc2626', '#7c3aed', '#0891b2', '#ea580c', '#db2777', '#65a30d', '#475569'];
   const DAY_MS = 86400000;
   const T = (en, id) => (typeof LANG !== 'undefined' && LANG === 'id') ? id : en;
@@ -16,6 +16,8 @@
     const s = String(v).trim(); let m;
     if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
     if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) return new Date(+m[3], +m[2] - 1, +m[1]).getTime();
+    // Date.parse sangat longgar ("Tiket 5" dianggap tanggal): terima hanya yang tampak seperti tanggal.
+    if (!/\d{1,4}[\/.\-]\d{1,2}|\b(jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct|nov|des|dec)[a-z]*\b/i.test(s) || s.length > 40) return null;
     const t = Date.parse(s);
     if (isNaN(t)) return null;
     const d = new Date(t);
@@ -38,6 +40,7 @@
   }
   function anPeriodRange(p) {
     const now = Date.now();
+    if (p && p.startsWith('m:')) { const [y, m] = p.slice(2).split('-'); const s0 = new Date(+y, +m - 1, 1).getTime(); return [s0, anNextBucket(s0, 'month')]; }
     if (p === 'week') { const s = anWeekStart(now); return [s, anNextBucket(s, 'week')]; }
     if (p === 'month') { const s = anMonthStart(now); return [s, anNextBucket(s, 'month')]; }
     if (p === 'quarter') { const s = anQuarterStart(now); const e = new Date(s); e.setMonth(e.getMonth() + 3); return [s, e.getTime()]; }
@@ -45,6 +48,7 @@
   }
   function anPrevRange(r, p) {
     const a = new Date(r[0]);
+    if (p.startsWith('m:')) p = 'month';
     if (p === 'week') a.setDate(a.getDate() - 7); else if (p === 'month') a.setMonth(a.getMonth() - 1); else a.setMonth(a.getMonth() - 3);
     return [a.getTime(), r[0]];
   }
@@ -133,8 +137,40 @@
     return Array.isArray(v) ? v.some(one) : one(v);
   }
 
+  const AN_CANCEL_RE = /^(cancel(l?ed)?|batal|dibatalkan|void|rejected|ditolak)$/i;
+  function anCancelSet(f) {
+    if (!f || f.type === 'checkbox') return new Set();
+    if (Array.isArray(f.cancelOptions)) return new Set(f.cancelOptions);
+    return new Set((f.options || []).map(o => o.label).filter(l => AN_CANCEL_RE.test(String(l).trim())));
+  }
+  function anIsCancelled(rec, f) {
+    const s = anCancelSet(f); if (!s.size) return false;
+    const v = rec[f.id];
+    return Array.isArray(v) ? v.some(x => s.has(x)) : s.has(v);
+  }
+  const anIsOpen = (rec, f) => !rec._noStatus && !anIsDone(rec, f) && !anIsCancelled(rec, f);
+  // hari kerja (Senin-Jumat) yang berlalu dari a ke b; null jika b sebelum a
+  function anWorkdays(a, b) {
+    if (b < a) return null;
+    let n = 0; const d = new Date(a);
+    while (d.getTime() < b) { const w = d.getDay(); if (w !== 0 && w !== 6) n++; d.setDate(d.getDate() + 1); }
+    return n;
+  }
+  function anDurations(ctx, rows) {
+    const out = [];
+    if (!ctx.startF || !ctx.endF) return out;
+    rows.forEach(r => {
+      const a = anDateOf(r, ctx.startF, ctx.table), b = anDateOf(r, ctx.endF, ctx.table);
+      if (a === null || b === null) return;
+      const d = anWorkdays(a, b);
+      if (d !== null) out.push({ r, d });
+    });
+    return out;
+  }
+  const anTitleOf = (c, r) => anLabels(r, c.titleF, c.table)[0] || '#' + (c.table.records.indexOf(r) + 1);
+
   // ------------------------------------------------------------ konteks analisa
-  function anContext(base, table) {
+  function anContext(base, table, opts = {}) {
     const prof = profileColumns(table.records, table.fields, table);
     const byId = Object.fromEntries(prof.map(p => [p.id, p]));
     const roleOf = f => anRole(f, byId[f.id]);
@@ -152,29 +188,42 @@
     const scoreF = pick('score', f => roleOf(f) === 'score');
     const targetF = cfg.target && cfg.target !== 'none' ? table.fields.find(f => f.id === cfg.target) : null;
     const actualF = cfg.actual && cfg.actual !== 'none' ? table.fields.find(f => f.id === cfg.actual) : null;
+    const numberF = pick('number', f => roleOf(f) === 'metric_number' && f !== targetF && f !== actualF);
+    const person2F = pick('person2', f => roleOf(f) === 'person' && f !== personF);
+    const cat2Fs = table.fields.filter(f => roleOf(f) === 'category' && byId[f.id].kind === 'category' && ![catF, statusF, personF].includes(f)).slice(0, 2);
+    // Tanggal mulai & selesai (untuk durasi/arus): pilihan manual, atau otomatis bila hanya ada tepat dua kolom Date.
+    const dateFs = table.fields.filter(f => f.type === 'date' && roleOf(f) === 'date');
+    const auto2 = dateFs.length === 2 ? dateFs : null;
+    const byCfg = (k, autoF) => cfg[k] === 'none' ? null : cfg[k] ? (table.fields.find(f => f.id === cfg[k]) || null) : autoF;
+    const startF = byCfg('start', auto2 ? auto2[0] : null), endF = byCfg('end', auto2 ? auto2[1] : null);
     const relationFs = table.fields.filter(f => roleOf(f) === 'relation');
     const titleF = table.fields.find(f => f.type === 'text') || table.fields[0];
 
     const all = table.records;
     let rows = all, prevRows = null;
-    const range = dateF ? anPeriodRange(AN.period) : null;
+    const range = dateF && !opts.plain ? anPeriodRange(AN.period) : null;
     if (range) {
       const inR = (r, a) => { const d = anDateOf(r, dateF, table); return d !== null && d >= a[0] && d < a[1]; };
       rows = all.filter(r => inR(r, range));
       const pr = anPrevRange(range, AN.period);
       prevRows = all.filter(r => inR(r, pr));
     }
+    const xf = !opts.plain && AN.filter && AN.filter.tid === table.id ? table.fields.find(f => f.id === AN.filter.f) : null;
+    if (xf) {
+      const keep = r => anLabels(r, xf, table).includes(AN.filter.l);
+      rows = rows.filter(keep); if (prevRows) prevRows = prevRows.filter(keep);
+    }
     const dates = dateF ? rows.map(r => anDateOf(r, dateF, table)).filter(d => d !== null) : [];
     let gran = AN.gran;
     if (gran === 'auto') {
-      if (AN.period === 'week' || AN.period === 'month') gran = 'day';
+      if (AN.period === 'week' || AN.period === 'month' || AN.period.startsWith('m:')) gran = 'day';
       else if (AN.period === 'quarter') gran = 'week';
       else {
         const span = dates.length ? (Math.max(...dates) - Math.min(...dates)) / DAY_MS : 0;
         gran = span <= 45 ? 'day' : span <= 200 ? 'week' : 'month';
       }
     }
-    return { base, table, prof, byId, roleOf, cfg, dateF, deadlineF: dateF && dateF.type === 'date' ? dateF : null, statusF, personF, moneyF, catF, scoreF, targetF, actualF, relationFs, titleF, all, rows, prevRows, gran, range };
+    return { base, table, prof, byId, roleOf, cfg, dateF, deadlineF: dateF && dateF.type === 'date' ? dateF : null, statusF, personF, person2F, moneyF, catF, cat2Fs, scoreF, numberF, targetF, actualF, startF, endF, relationFs, titleF, all, rows, prevRows, gran, range, xf };
   }
 
   function anSeries(ctx, rows, g) {
@@ -296,7 +345,7 @@
     const t0 = anDay(Date.now());
     let overdue = 0, today = 0, week = 0;
     ctx.rows.forEach(r => {
-      if (anIsDone(r, ctx.statusF)) return;
+      if (r._nodl || !anIsOpen(r, ctx.statusF)) return;
       const d = anDateOf(r, ctx.deadlineF, ctx.table);
       if (d === null) return;
       if (d < t0) overdue++; else if (d === t0) { today++; week++; } else if (d <= t0 + 7 * DAY_MS) week++;
@@ -370,6 +419,93 @@
         return kpiBody(fmtP(pc), `<span class="ad-delta ${pc >= 100 ? 'good' : 'bad'}">${esc(st)}</span>`, T(`Gap ${fmtN(ac - tg)} (actual ${fmtN(ac)} / target ${fmtN(tg)})`, `Selisih ${fmtN(ac - tg)} (realisasi ${fmtN(ac)} / target ${fmtN(tg)})`), '');
       } },
 
+    { id: 'kpi_open', size: 'kpi', title: () => T('Still open', 'Masih terbuka'),
+      need: c => !!c.statusF, why: c => T(`Shown because column ${colN(c.statusF)} is Status (not completed, not cancelled)`, `Muncul karena kolom ${colN(c.statusF)} berperan Status (belum selesai, tidak dibatalkan)`),
+      miss: () => T('a Status column', 'kolom Status'),
+      render: c => {
+        const n = c.rows.filter(r => anIsOpen(r, c.statusF)).length;
+        return kpiBody(fmtN(n), '', T(`${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} of all rows`, `${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} dari seluruh baris`), '');
+      } },
+    { id: 'kpi_cancel', size: 'kpi', title: () => T('Cancelled', 'Dibatalkan'),
+      need: c => !!c.statusF && anCancelSet(c.statusF).size > 0, why: c => T(`Shown because ${colN(c.statusF)} has options counted as cancelled`, `Muncul karena ${colN(c.statusF)} punya opsi yang dihitung dibatalkan`),
+      miss: () => T('a Status option such as "Cancelled" / "Dibatalkan"', 'opsi Status seperti "Cancelled" / "Dibatalkan"'),
+      render: c => {
+        const n = c.rows.filter(r => anIsCancelled(r, c.statusF)).length;
+        return kpiBody(`<span style="color:${n ? '#dc2626' : '#16a34a'}">${fmtN(n)}</span>`, '', T(`${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} of all rows`, `${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} dari seluruh baris`), '');
+      } },
+    { id: 'kpi_duration', size: 'kpi', title: () => T('Average duration', 'Rata-rata durasi'),
+      need: c => !!(c.startF && c.endF) && anDurations(c, c.rows).length > 0, why: c => T(`Shown because there are two dates: start ${colN(c.startF)} and finish ${colN(c.endF)}`, `Muncul karena ada dua tanggal: mulai ${colN(c.startF)} dan selesai ${colN(c.endF)}`),
+      miss: () => T('two Date columns (start and finish), then pick them in Columns & settings', 'dua kolom Tanggal (mulai dan selesai), lalu pilih di Kolom & pengaturan'),
+      render: c => {
+        const d = anDurations(c, c.rows), avg = d.reduce((a, b) => a + b.d, 0) / d.length;
+        return kpiBody(fmtN(avg) + ' <small style="font-size:13px;font-weight:600">' + T('work days', 'hari kerja') + '</small>', '', T(`from ${d.length} finished rows (Mon–Fri)`, `dari ${d.length} baris selesai (Sen–Jum)`), '');
+      } },
+    { id: 'kpi_number', size: 'kpi', title: c => T('Total ', 'Total ') + c.numberF.name,
+      need: c => !!c.numberF, why: c => T(`Shown because column ${colN(c.numberF)} is a Number metric`, `Muncul karena kolom ${colN(c.numberF)} berperan Angka`),
+      miss: () => T('a Number column', 'kolom Number'),
+      render: c => {
+        const v = c.rows.map(r => anNum(r, c.numberF, c.table)).filter(x => x !== null), tot = v.reduce((a, b) => a + b, 0);
+        return kpiBody(fmtN(tot), '', T(`average ${fmtN(v.length ? tot / v.length : 0)} per row`, `rata-rata ${fmtN(v.length ? tot / v.length : 0)} per baris`), '');
+      } },
+    { id: 'flow', size: 'wide', title: () => T('Flow: incoming vs completed', 'Arus: masuk vs selesai'),
+      need: c => !!(c.startF && c.endF && c.statusF), why: c => T(`Shown because ${colN(c.startF)} (start) and ${colN(c.endF)} (finish) are set, and ${colN(c.statusF)} is Status`, `Muncul karena ${colN(c.startF)} (mulai) dan ${colN(c.endF)} (selesai) tersedia, dan ${colN(c.statusF)} berperan Status`),
+      miss: () => T('start and finish Date columns plus a Status column', 'kolom Tanggal mulai dan selesai plus kolom Status'),
+      render: c => {
+        const g = c.gran === 'month' ? 'week' : c.gran, m = new Map();
+        const add = (d, k) => { if (d === null) return; const b = anBucketStart(d, g); if (!m.has(b)) m.set(b, { i: 0, o: 0 }); m.get(b)[k]++; };
+        c.rows.forEach(r => { add(anDateOf(r, c.startF, c.table), 'i'); if (anIsDone(r, c.statusF)) add(anDateOf(r, c.endF, c.table), 'o'); });
+        const ks = [...m.keys()].sort((a, b) => a - b); if (ks.length < 1) return `<div class="ad-none">${T('No dates to plot', 'Belum ada tanggal untuk digambar')}</div>`;
+        const lab = [], a1 = [], a2 = []; let ci = 0, co = 0;
+        for (let t = ks[0], n = 0; t <= ks[ks.length - 1] && n < 200; t = anNextBucket(t, g), n++) {
+          const b = m.get(t) || { i: 0, o: 0 }; ci += b.i; co += b.o; lab.push(anBucketLabel(t, g));
+          a1.push(AN.cum ? ci : b.i); a2.push(AN.cum ? co : b.o);
+        }
+        const s = [{ name: T('Incoming', 'Masuk'), color: '#2563eb', values: a1, axis: 'l', fmt: fmtN, area: true }, { name: T('Completed', 'Selesai'), color: '#16a34a', values: a2, axis: 'l', fmt: fmtN }];
+        const sel = `<select class="ad-sel" data-an-sel="cum"><option value="0" ${AN.cum ? '' : 'selected'}>${T('Per period', 'Per periode')}</option><option value="1" ${AN.cum ? 'selected' : ''}>${T('Cumulative', 'Kumulatif')}</option></select>`;
+        return `<div class="ad-tools">${sel}<div class="ad-key" translate="no">${s.map(x => `<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join('')}</div></div>${lineChart(lab, s, { label: 'flow' })}`;
+      } },
+    { id: 'person2_workload', size: 'half', title: c => T('Workload per ', 'Beban per ') + c.person2F.name,
+      need: c => !!(c.person2F && c.statusF) && c.rows.length > 0, why: c => T(`Shown because there is a second Person column ${colN(c.person2F)} + ${colN(c.statusF)} (Status)`, `Muncul karena ada kolom Orang kedua ${colN(c.person2F)} + ${colN(c.statusF)} (Status)`),
+      miss: () => T('a second Collaborator column and a Status column', 'kolom Collaborator kedua dan kolom Status'),
+      render: c => anWorkBars(c, c.person2F) },
+    { id: 'cat_list', size: 'third', title: c => c.catF.name + ' ' + T('(click to filter)', '(klik untuk filter)'),
+      need: c => !!c.catF && c.rows.length > 0, why: c => T(`Shown because ${colN(c.catF)} is a Category. Click a name to filter this table's indicators`, `Muncul karena ${colN(c.catF)} berperan Kategori. Klik nama untuk memfilter indikator tabel ini`), miss: () => '',
+      render: c => {
+        const m = new Map();
+        c.rows.forEach(r => (anLabels(r, c.catF, c.table).length ? anLabels(r, c.catF, c.table) : [T('(empty)', '(kosong)')]).forEach(l => m.set(l, (m.get(l) || 0) + 1)));
+        const items = [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12), mx = items[0] ? items[0][1] : 1;
+        return `<ul class="ad-cl" translate="no">${items.map(([l, n]) => `<li><button type="button" class="ad-xf ${AN.filter && AN.filter.tid === c.table.id && AN.filter.l === l ? 'on' : ''}" data-an="xf" data-t="${c.table.id}" data-b="${c.base.id}" data-f="${c.catF.id}" data-l="${esc(l)}"><span>${esc(l)}</span><i style="width:${n / mx * 100}%"></i><b>${n}</b></button></li>`).join('')}</ul>`;
+      } },
+    { id: 'longest', size: 'half', title: () => T('Longest to finish', 'Pengerjaan terlama'),
+      need: c => !!(c.startF && c.endF) && anDurations(c, c.rows).length > 0, why: c => T(`Ranked by work days from ${colN(c.startF)} to ${colN(c.endF)}`, `Diurutkan menurut hari kerja dari ${colN(c.startF)} ke ${colN(c.endF)}`),
+      miss: () => T('start and finish Date columns', 'kolom Tanggal mulai dan selesai'),
+      render: c => {
+        const d = anDurations(c, c.rows).sort((a, b) => b.d - a.d).slice(0, 8);
+        return `<ol class="ad-rank" translate="no">${d.map((x, i) => `<li><span class="ad-rk">${i + 1}</span><span class="ad-rt">${esc(anTitleOf(c, x.r))}</span><b>${x.d} ${T('days', 'hari')}</b></li>`).join('')}</ol>`;
+      } },
+    { id: 'followup', size: 'half', title: () => T('Needs follow-up', 'Perlu ditindaklanjuti'),
+      need: c => !!(c.statusF && (c.startF || c.dateF)), why: c => T(`Open rows from ${colN(c.statusF)}, ranked by the longest wait since ${colN(c.startF || c.dateF)}`, `Baris terbuka dari ${colN(c.statusF)}, diurutkan menurut tunggu terlama sejak ${colN(c.startF || c.dateF)}`),
+      miss: () => T('a Status column and a Date column', 'kolom Status dan kolom Tanggal'),
+      render: c => {
+        const f = c.startF || c.dateF, t0 = anDay(Date.now());
+        const l = c.rows.filter(r => anIsOpen(r, c.statusF)).map(r => ({ r, w: anDateOf(r, f, c.table) })).filter(x => x.w !== null).map(x => ({ ...x, days: Math.max(0, Math.round((t0 - x.w) / DAY_MS)) })).sort((a, b) => b.days - a.days).slice(0, 8);
+        if (!l.length) return `<div class="ad-none">${T('Nothing waiting. All rows are completed or cancelled.', 'Tidak ada yang menunggu. Semua baris selesai atau dibatalkan.')}</div>`;
+        return `<ol class="ad-rank" translate="no">${l.map((x, i) => `<li><span class="ad-rk">${i + 1}</span><span class="ad-rt">${esc(anTitleOf(c, x.r))}</span><b class="${x.days > 14 ? 'bad' : ''}">${x.days} ${T('days', 'hari')}</b></li>`).join('')}</ol>`;
+      } },
+    { id: 'row_list', size: 'wide', title: () => T('All rows', 'Semua baris'),
+      need: c => !!(c.statusF || c.dateF) && c.rows.length > 0, why: () => T('A readable list of the rows in the current view', 'Daftar baris pada tampilan saat ini'), miss: () => '',
+      render: c => {
+        const f = c.startF || c.dateF, ds = new Map(anDurations(c, c.rows).map(x => [x.r, x.d]));
+        let l = c.rows.map(r => ({ r, d: f ? anDateOf(r, f, c.table) : null }));
+        if (AN.listSort === 'name') l.sort((a, b) => anTitleOf(c, a.r).localeCompare(anTitleOf(c, b.r)));
+        else if (AN.listSort === 'dur' && ds.size) l.sort((a, b) => (ds.get(b.r) || -1) - (ds.get(a.r) || -1));
+        else l.sort((a, b) => (b.d || 0) - (a.d || 0));
+        const total = l.length; l = l.slice(0, 15);
+        const sel = `<select class="ad-sel" data-an-sel="listSort"><option value="new" ${AN.listSort === 'new' ? 'selected' : ''}>${T('Newest first', 'Terbaru dulu')}</option>${ds.size ? `<option value="dur" ${AN.listSort === 'dur' ? 'selected' : ''}>${T('Longest duration', 'Durasi terlama')}</option>` : ''}<option value="name" ${AN.listSort === 'name' ? 'selected' : ''}>${T('Name A–Z', 'Nama A–Z')}</option></select>`;
+        const st = r => c.statusF ? (anIsDone(r, c.statusF) ? '✓' : anIsCancelled(r, c.statusF) ? '✕' : '…') : '';
+        return `<div class="ad-tools">${sel}<span class="ad-sub">${T(`Showing ${l.length} of ${total}`, `Menampilkan ${l.length} dari ${total}`)}</span></div><ul class="ad-rows" translate="no">${l.map(x => `<li><span class="ad-st2">${st(x.r)}</span><b>${esc(anTitleOf(c, x.r))}</b>${c.personF ? `<em>${esc(anLabels(x.r, c.personF, c.table).join(', '))}</em>` : ''}<small>${x.d ? new Date(x.d).toLocaleDateString(LANG === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}${ds.has(x.r) ? ' · ' + ds.get(x.r) + ' ' + T('days', 'hari') : ''}</small></li>`).join('')}</ul>`;
+      } },
+
     { id: 'trend', size: 'wide', title: c => c.moneyF ? T('Performance trend', 'Tren kinerja') : T('Rows over time', 'Baris dari waktu ke waktu'),
       need: c => !!c.dateF && anSeries(c, c.rows).length >= 2, why: c => T(`Shown because there is a date column ${colN(c.dateF)}`, `Muncul karena ada kolom tanggal ${colN(c.dateF)}`) + (c.moneyF ? T(` and money column ${colN(c.moneyF)}`, ` dan kolom uang ${colN(c.moneyF)}`) : ''),
       miss: () => T('a Date column with at least two different periods of data', 'kolom Tanggal dengan data minimal dua periode berbeda'),
@@ -434,20 +570,7 @@
     { id: 'person_workload', size: 'half', title: () => T('Workload per person', 'Beban kerja per orang'),
       need: c => !!(c.personF && c.statusF) && c.rows.length > 0, why: c => T(`Shown because there is ${colN(c.personF)} (Person) + ${colN(c.statusF)} (Status)`, `Muncul karena ada kolom ${colN(c.personF)} (Orang) + ${colN(c.statusF)} (Status)`),
       miss: () => T('a Collaborator (person) column and a Status column', 'kolom Collaborator (orang) dan kolom Status'),
-      render: c => {
-        const m = new Map(), t0 = anDay(Date.now());
-        c.rows.forEach(r => {
-          const names = anLabels(r, c.personF, c.table); (names.length ? names : [T('Unassigned', 'Belum ditentukan')]).forEach(nm => {
-            if (!m.has(nm)) m.set(nm, { total: 0, done: 0, over: 0 });
-            const x = m.get(nm); x.total++;
-            if (anIsDone(r, c.statusF)) x.done++;
-            else if (c.deadlineF) { const d = anDateOf(r, c.deadlineF, c.table); if (d !== null && d < t0) x.over++; }
-          });
-        });
-        const rows = [...m.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 8), mx = Math.max(...rows.map(r => r[1].total), 1);
-        return `<div class="ad-bars" translate="no">${rows.map(([n, x]) => `<div class="ad-bar"><span class="ad-bn">${esc(n)}</span><div class="ad-track"><i style="width:${x.done / mx * 100}%;background:#16a34a"></i><i style="width:${x.over / mx * 100}%;background:#dc2626"></i><i style="width:${(x.total - x.done - x.over) / mx * 100}%;background:#2563eb"></i></div><span class="ad-bv">${x.total} · ✓${x.done}${c.deadlineF ? ' · ⚠' + x.over : ''}</span></div>`).join('')}</div>` +
-          `<div class="ad-key"><span><i style="background:#16a34a"></i>${T('Completed', 'Selesai')}</span>${c.deadlineF ? `<span><i style="background:#dc2626"></i>${T('Overdue', 'Terlambat')}</span>` : ''}<span><i style="background:#2563eb"></i>${T('Open', 'Berjalan')}</span></div>`;
-      } },
+      render: c => anWorkBars(c, c.personF) },
     { id: 'person_money', size: 'half', title: c => T('Amount per person', 'Nominal per orang'),
       need: c => !!(c.personF && c.moneyF) && c.rows.length > 0, why: c => T(`Shown because there is ${colN(c.personF)} (Person) + ${colN(c.moneyF)} (Money)`, `Muncul karena ada kolom ${colN(c.personF)} (Orang) + ${colN(c.moneyF)} (Uang)`),
       miss: () => T('a Collaborator (person) column and a Currency column', 'kolom Collaborator (orang) dan kolom Currency'),
@@ -504,6 +627,23 @@
         return `<div class="ad-donutrow">${g}<ul class="ad-qual">${row(T('Completeness', 'Kelengkapan'), comp)}${row(T('Validity', 'Validitas'), valid)}${row(T('Consistency', 'Konsistensi'), cons)}</ul></div><button type="button" class="ad-link" data-an="panel" data-v="cols">${T('Review detected columns', 'Tinjau kolom terdeteksi')} →</button>`;
       } }
   ];
+
+  function anWorkBars(c, pf) {
+    const m = new Map(), t0 = anDay(Date.now());
+    c.rows.forEach(r => {
+      const names = anLabels(r, pf, c.table); (names.length ? names : [T('Unassigned', 'Belum ditentukan')]).forEach(nm => {
+        if (!m.has(nm)) m.set(nm, { total: 0, done: 0, over: 0, cancel: 0 });
+        const x = m.get(nm); x.total++;
+        if (anIsDone(r, c.statusF)) x.done++;
+        else if (anIsCancelled(r, c.statusF)) x.cancel++;
+        else if (c.deadlineF && !r._nodl) { const d = anDateOf(r, c.deadlineF, c.table); if (d !== null && d < t0) x.over++; }
+      });
+    });
+    const rows = [...m.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 8), mx = Math.max(...rows.map(r => r[1].total), 1);
+    const on = n => AN.filter && AN.filter.tid === c.table.id && AN.filter.f === pf.id && AN.filter.l === n ? ' on' : '';
+    return `<div class="ad-bars" translate="no">${rows.map(([n, x]) => `<button type="button" class="ad-bar ad-xf${on(n)}" data-an="xf" data-t="${c.table.id}" data-b="${c.base.id}" data-f="${pf.id}" data-l="${esc(n)}"><span class="ad-bn">${esc(n)}</span><div class="ad-track"><i style="width:${x.done / mx * 100}%;background:#16a34a"></i><i style="width:${x.over / mx * 100}%;background:#dc2626"></i><i style="width:${(x.total - x.done - x.over - x.cancel) / mx * 100}%;background:#2563eb"></i><i style="width:${x.cancel / mx * 100}%;background:#94a3b8"></i></div><span class="ad-bv">${x.done}/${x.total}${c.deadlineF ? ' · ⚠' + x.over : ''}</span></button>`).join('')}</div>` +
+      `<div class="ad-key"><span><i style="background:#16a34a"></i>${T('Completed', 'Selesai')}</span>${c.deadlineF ? `<span><i style="background:#dc2626"></i>${T('Overdue', 'Terlambat')}</span>` : ''}<span><i style="background:#2563eb"></i>${T('Open', 'Berjalan')}</span></div><div class="ad-foot">${T('Click a name to filter', 'Klik nama untuk memfilter')}</div>`;
+  }
   function heatDim(c) {
     if (c.catF && c.catF !== c.statusF) return c.catF;
     return c.statusF || c.personF || c.catF || null;
@@ -538,7 +678,7 @@
   function anCard(w, ctx, manage) {
     let body = '';
     try { body = w.render(ctx); } catch (e) { body = `<div class="ad-none">${T('This indicator could not be calculated.', 'Indikator ini tidak dapat dihitung.')}</div>`; }
-    const x = manage ? `<button type="button" class="ad-x" data-an="hide" data-w="${w.id}" title="${T('Remove this indicator', 'Hapus indikator ini')}" aria-label="${T('Remove this indicator', 'Hapus indikator ini')}">✕</button>` : '';
+    const x = manage ? `<button type="button" class="ad-x" data-an="hide" data-w="${w.id}" data-b="${ctx.base.id}" data-t="${ctx.table.id}" title="${T('Remove this indicator', 'Hapus indikator ini')}" aria-label="${T('Remove this indicator', 'Hapus indikator ini')}">✕</button>` : '';
     const why = `<p class="ad-why" translate="no">ⓘ ${w.why(ctx)}</p>`;
     if (w.size === 'kpi') return `<section class="ad-card ad-s3 ad-kpi" data-wid="${w.id}">${x}<div class="ad-klabel" translate="no">${esc(w.title(ctx))}</div>${body}${why}</section>`;
     const span = { wide: 'ad-s8', third: 'ad-s4', half: 'ad-s6' }[w.size];
@@ -564,12 +704,14 @@
     };
     const done = ctx.statusF && ctx.statusF.type !== 'checkbox' && (ctx.statusF.options || []).length
       ? `<div class="ad-done"><b>${T('Options counted as completed', 'Opsi yang dihitung selesai')} <span translate="no">(${esc(ctx.statusF.name)})</span></b>${ctx.statusF.options.map(o => `<label><input type="checkbox" data-an-done="${ctx.statusF.id}" data-l="${esc(o.label)}" ${anDoneSet(ctx.statusF).has(o.label) ? 'checked' : ''} ${dis}><span translate="no">${esc(o.label)}</span></label>`).join('')}</div>` : '';
+    const canc = ctx.statusF && ctx.statusF.type !== 'checkbox' && (ctx.statusF.options || []).length
+      ? `<div class="ad-done"><b>${T('Options counted as cancelled', 'Opsi yang dihitung dibatalkan')} <span translate="no">(${esc(ctx.statusF.name)})</span></b>${ctx.statusF.options.map(o => `<label><input type="checkbox" data-an-cancel="${ctx.statusF.id}" data-l="${esc(o.label)}" ${anCancelSet(ctx.statusF).has(o.label) ? 'checked' : ''} ${dis}><span translate="no">${esc(o.label)}</span></label>`).join('')}</div>` : '';
     return `<div class="ad-panel"><h4>${T('Detected columns & roles', 'Kolom terdeteksi & peran')}</h4>
       <p class="ad-note">${T('Roles are detected from the column type and the real data in the first 50 rows, never from the column name. Correct them here if something is off.', 'Peran dideteksi dari tipe kolom dan isi data 50 baris pertama, tidak dari nama kolom. Koreksi di sini bila ada yang kurang tepat.')}${manage ? '' : ' ' + T('Only the Creator can change roles.', 'Hanya Creator yang dapat mengubah peran.')}</p>
       <div class="ad-scroll"><table class="ad-tbl"><thead><tr><th>${T('Column', 'Kolom')}</th><th>${T('Type', 'Tipe')}</th><th>${T('Detected as', 'Terdeteksi sebagai')}</th><th>${T('Role', 'Peran')}</th></tr></thead><tbody>${rows}</tbody></table></div>
       <h4>${T('Columns used by the indicators', 'Kolom yang dipakai indikator')}</h4>
-      <div class="ad-srcgrid">${src('date', T('Date', 'Tanggal'), ['date'])}${src('money', T('Money', 'Uang'), ['metric_money'])}${src('status', 'Status', ['status'])}${src('person', T('Person', 'Orang'), ['person'])}${src('category', T('Category', 'Kategori'), ['category'])}${src('score', T('Score', 'Skor'), ['score'])}${src('target', T('Target', 'Target'), [])}${src('actual', T('Actual', 'Realisasi'), [])}</div>
-      ${done}</div>`;
+      <div class="ad-srcgrid">${src('date', T('Date', 'Tanggal'), ['date'])}${src('money', T('Money', 'Uang'), ['metric_money'])}${src('status', 'Status', ['status'])}${src('person', T('Person', 'Orang'), ['person'])}${src('category', T('Category', 'Kategori'), ['category'])}${src('score', T('Score', 'Skor'), ['score'])}${src('start', T('Start date', 'Tanggal mulai'), ['date'])}${src('end', T('Finish date', 'Tanggal selesai'), ['date'])}${src('number', T('Number', 'Angka'), ['metric_number'])}${src('person2', T('2nd person', 'Orang ke-2'), ['person'])}${src('target', T('Target', 'Target'), [])}${src('actual', T('Actual', 'Realisasi'), [])}</div>
+      ${done}${canc}</div>`;
   }
 
   const AN_LABELS = () => ({
@@ -578,7 +720,7 @@
     kpi_attain: T('Target achievement', 'Pencapaian target'), trend: T('Performance trend', 'Tren kinerja'), forecast: T('Forecast', 'Perkiraan'),
     status_dist: T('Status breakdown', 'Rincian status'), category_donut: T('Top categories', 'Kategori teratas'), anomalies: T('Alerts', 'Peringatan'),
     person_workload: T('Workload per person', 'Beban kerja per orang'), person_money: T('Amount per person', 'Nominal per orang'),
-    score_dist: T('Score distribution', 'Distribusi skor'), heatmap: T('Trend heatmap', 'Peta panas tren'), quality: T('Data quality', 'Kualitas data')
+    score_dist: T('Score distribution', 'Distribusi skor'), kpi_open: T('Still open', 'Masih terbuka'), kpi_cancel: T('Cancelled', 'Dibatalkan'), kpi_duration: T('Average duration', 'Rata-rata durasi'), kpi_number: T('Total of Number column', 'Total kolom Angka'), flow: T('Flow: incoming vs completed', 'Arus: masuk vs selesai'), person2_workload: T('Workload per 2nd person', 'Beban per orang ke-2'), cat_list: T('Category list (filter)', 'Daftar kategori (filter)'), longest: T('Longest to finish', 'Pengerjaan terlama'), followup: T('Needs follow-up', 'Perlu ditindaklanjuti'), row_list: T('All rows', 'Semua baris'), heatmap: T('Trend heatmap', 'Peta panas tren'), quality: T('Data quality', 'Kualitas data')
   });
   function anPanelInds(res, table, manage) {
     const LB = AN_LABELS();
@@ -589,6 +731,15 @@
       ${res.unavailable.map(w => row(w, 'off')).join('')}</ul></div>`;
   }
 
+  function anMonthOpts(tables) {
+    const set = new Set();
+    tables.forEach(t => { const c = anContext({ id: '' }, t, { plain: true }); if (!c.dateF) return; t.records.forEach(r => { const d = anDateOf(r, c.dateF, t); if (d !== null) { const x = new Date(d); set.add(x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0')); } }); });
+    return [...set].sort().reverse().slice(0, 18).map(k => { const [y, m] = k.split('-'); const nm = new Date(+y, +m - 1, 1).toLocaleString(LANG === 'id' ? 'id-ID' : 'en-US', { month: 'long', year: 'numeric' }); return `<option value="m:${k}" ${AN.period === 'm:' + k ? 'selected' : ''}>${nm}</option>`; }).join('');
+  }
+  function anFilterChip() {
+    if (!AN.filter) return '';
+    return `<div class="ad-note ad-chip">${T('Filtered by', 'Difilter menurut')}: <b translate="no">${esc(AN.filter.l)}</b> <button type="button" class="ad-mini" data-an="clear-xf">${T('Clear filter', 'Hapus filter')}</button></div>`;
+  }
   function anRender(base, table) {
     const manage = anCanManage(base);
     if (!table.records.length) {
@@ -598,7 +749,7 @@
     const bar = `<div class="ad-bar-top">
       <div class="ad-title"><b translate="no">${esc(table.name)}</b><span>${T(`${res.active.length} active indicators`, `${res.active.length} indikator aktif`)}${res.hidden.length ? T(` · ${res.hidden.length} removed`, ` · ${res.hidden.length} dihapus`) : ''}</span></div>
       <div class="ad-ctl">
-        ${ctx.dateF ? `<select class="ad-sel" data-an-sel="period" aria-label="${T('Period', 'Periode')}"><option value="all" ${AN.period === 'all' ? 'selected' : ''}>${T('All time', 'Semua waktu')}</option><option value="week" ${AN.period === 'week' ? 'selected' : ''}>${T('This week', 'Minggu ini')}</option><option value="month" ${AN.period === 'month' ? 'selected' : ''}>${T('This month', 'Bulan ini')}</option><option value="quarter" ${AN.period === 'quarter' ? 'selected' : ''}>${T('This quarter', 'Kuartal ini')}</option></select>` : ''}
+        ${ctx.dateF ? `<select class="ad-sel" data-an-sel="period" aria-label="${T('Period', 'Periode')}"><option value="all" ${AN.period === 'all' ? 'selected' : ''}>${T('All time', 'Semua waktu')}</option><option value="week" ${AN.period === 'week' ? 'selected' : ''}>${T('This week', 'Minggu ini')}</option><option value="month" ${AN.period === 'month' ? 'selected' : ''}>${T('This month', 'Bulan ini')}</option><option value="quarter" ${AN.period === 'quarter' ? 'selected' : ''}>${T('This quarter', 'Kuartal ini')}</option>${anMonthOpts([table])}</select>` : ''}
         <button type="button" class="ad-btn ${AN.panel === 'inds' ? 'on' : ''}" data-an="panel" data-v="inds">${T('Indicators', 'Indikator')}${res.hidden.length ? ` (${res.hidden.length})` : ''}</button>
         <button type="button" class="ad-btn ${AN.panel === 'cols' ? 'on' : ''}" data-an="panel" data-v="cols">${T('Columns & roles', 'Kolom & peran')}</button>
       </div></div>`;
@@ -616,10 +767,48 @@
       const noRows = ctx.rows.length === 0 && AN.period !== 'all' ? `<div class="ad-note ad-warn">${T('No rows fall in this period. Choose "All time" to see everything.', 'Tidak ada baris pada periode ini. Pilih "Semua waktu" untuk melihat semuanya.')}</div>` : '';
       body = noRows + `<div class="ad-grid">${kpis.map(w => anCard(w, ctx, manage)).join('')}${rest.map(w => anCard(w, ctx, manage)).join('')}</div>`;
     }
-    return bar + panel + body;
+    return bar + anFilterChip() + panel + body;
   }
 
   // ------------------------------------------------------------ pemasangan ke layar Analytics
+  function anScopeTables() {
+    const g = id => document.getElementById(id)?.value || 'ALL';
+    const wsV = g('analytics-ws-select'), bV = g('analytics-base-select');
+    let bases = wsV === 'ALL' ? state.bases : state.bases.filter(b => b.workspaceId === wsV);
+    if (bV !== 'ALL') bases = bases.filter(b => b.id === bV);
+    const out = []; bases.forEach(b => b.tables.forEach(t => out.push({ base: b, table: t })));
+    return out;
+  }
+  function anRenderAll() {
+    const list = anScopeTables().filter(x => x.table.records.length);
+    if (!list.length) return `<div class="ad-empty"><h4>${T('No rows to analyze yet', 'Belum ada baris untuk dianalisa')}</h4><p>${T('Add rows to your tables and the dashboard will appear automatically.', 'Tambahkan baris ke tabel Anda dan dashboard akan muncul otomatis.')}</p></div>`;
+    const res = list.map(x => ({ ...x, ctx: anContext(x.base, x.table) }));
+    const hid = x => (x.table.dashboard && x.table.dashboard.hidden) || [];
+    let rows = 0, money = 0, withStatus = 0, done = 0, open = 0, over = 0, cancel = 0;
+    res.forEach(({ ctx: c, table }) => {
+      rows += c.rows.length;
+      if (c.moneyF) money += sumMoney(c, c.rows);
+      if (c.statusF) { withStatus += c.rows.length; c.rows.forEach(r => { if (anIsDone(r, c.statusF)) done++; else if (anIsCancelled(r, c.statusF)) cancel++; else open++; }); }
+      if (c.statusF && c.deadlineF) over += overdueInfo(c).overdue;
+    });
+    const hasDate = res.some(x => x.ctx.dateF);
+    const bar = `<div class="ad-bar-top"><div class="ad-title"><b>${T('All tables', 'Semua tabel')}</b><span>${T(`${res.length} tables with data`, `${res.length} tabel berisi data`)}</span></div><div class="ad-ctl">${hasDate ? `<select class="ad-sel" data-an-sel="period" aria-label="${T('Period', 'Periode')}"><option value="all" ${AN.period === 'all' ? 'selected' : ''}>${T('All time', 'Semua waktu')}</option><option value="week" ${AN.period === 'week' ? 'selected' : ''}>${T('This week', 'Minggu ini')}</option><option value="month" ${AN.period === 'month' ? 'selected' : ''}>${T('This month', 'Bulan ini')}</option><option value="quarter" ${AN.period === 'quarter' ? 'selected' : ''}>${T('This quarter', 'Kuartal ini')}</option>${anMonthOpts(res.map(x => x.table))}</select>` : ''}</div></div>`;
+    const k = (t, v, sub) => `<section class="ad-card ad-s3 ad-kpi"><div class="ad-klabel">${t}</div>${kpiBody(v, '', sub, '')}</section>`;
+    const sum = [k(T('Total rows', 'Total baris'), fmtN(rows), T(`across ${res.length} tables`, `di ${res.length} tabel`)),
+      res.some(x => x.ctx.moneyF) ? k(T('Total amount', 'Total nominal'), fmtRp(money), T('Currency columns only', 'hanya kolom Currency')) : '',
+      withStatus ? k(T('% Completed', '% Selesai'), fmtP(done / withStatus * 100), T(`${done} of ${withStatus} rows that have a Status`, `${done} dari ${withStatus} baris ber-Status`)) : '',
+      withStatus ? k(T('Still open', 'Masih terbuka'), fmtN(open), cancel ? T(`${cancel} cancelled`, `${cancel} dibatalkan`) : T('not completed', 'belum selesai')) : '',
+      over ? k(T('Overdue', 'Terlambat'), `<span style="color:#dc2626">${fmtN(over)}</span>`, T('across all tables', 'di semua tabel')) : ''].join('');
+    const sections = res.map(x => {
+      const ind = getIndicatorsForTable(x.ctx, x.table), manage = anCanManage(x.base);
+      const meaningful = ind.active.filter(w => w.id !== 'kpi_rows' && w.id !== 'quality');
+      const head = `<div class="ad-sec"><div><b translate="no">${esc(x.table.name)}</b><small translate="no">${esc(x.base.name)}</small></div><button type="button" class="ad-btn" data-an="open-table" data-b="${x.base.id}" data-t="${x.table.id}">${T('Open table analytics', 'Buka analitik tabel')} →</button></div>`;
+      if (!meaningful.length) return `<div class="ad-secwrap" data-b="${x.base.id}" data-t="${x.table.id}">${head}<div class="ad-note">${T('Not enough column combinations for automatic analysis yet.', 'Belum ada kombinasi kolom yang cukup untuk analisa otomatis.')}</div></div>`;
+      const ord = ind.active.filter(w => w.id !== 'quality'), ks = ord.filter(w => w.size === 'kpi'), rest = ord.filter(w => w.size !== 'kpi');
+      return `<div class="ad-secwrap" data-b="${x.base.id}" data-t="${x.table.id}">${head}<div class="ad-grid">${ks.map(w => anCard(w, x.ctx, manage)).join('')}${rest.map(w => anCard(w, x.ctx, manage)).join('')}</div></div>`;
+    }).join('');
+    return bar + anFilterChip() + `<div class="ad-grid">${sum}</div>` + sections;
+  }
   function anSelected() {
     const v = document.getElementById('analytics-table-select')?.value;
     if (!v || v === 'ALL') return null;
@@ -633,8 +822,8 @@
     const kpi = document.getElementById('analytics-kpi-row'), pan = document.getElementById('analytics-panels');
     const sel = anSelected();
     if (!sel) {
-      dyn.innerHTML = `<div class="ad-hint"><b>${T('Dynamic dashboard', 'Dashboard dinamis')}</b> — ${T('choose one table in the filter above to see indicators that fit its columns.', 'pilih satu tabel pada filter di atas untuk melihat indikator yang sesuai kolomnya.')}</div>`;
-      kpi && kpi.classList.remove('hidden'); pan && pan.classList.remove('hidden');
+      dyn.innerHTML = anRenderAll();
+      kpi && kpi.classList.add('hidden'); pan && pan.classList.add('hidden');
       return;
     }
     dyn.innerHTML = anRender(sel.base, sel.table);
@@ -645,8 +834,13 @@
     if (home && !home.classList.contains('hidden') && state.homeFilter === 'analytics' && typeof renderAnalyticsDashboard === 'function') renderAnalyticsDashboard();
   }
 
-  function anMutate(fn, label) {
-    const sel = anSelected();
+  function anTarget(el) {
+    const h = el && el.closest && el.closest('[data-b][data-t]');
+    if (h) { const base = state.bases.find(b => b.id === h.dataset.b), table = base && base.tables.find(t => t.id === h.dataset.t); if (base && table) return { base, table }; }
+    return anSelected();
+  }
+  function anMutate(fn, label, el) {
+    const sel = anTarget(el);
     if (!sel || !anCanManage(sel.base)) { showToast(T('Only the Creator can change the analytics setup', 'Hanya Creator yang dapat mengubah pengaturan analitik')); return; }
     pushUndo();
     if (!sel.table.dashboard) sel.table.dashboard = { hidden: [], settings: {} };
@@ -661,8 +855,11 @@
     const b = e.target.closest && e.target.closest('[data-an]');
     if (!b) return;
     const k = b.dataset.an;
-    if (k === 'panel') { AN.panel = AN.panel === b.dataset.v ? '' : b.dataset.v; anApplyDynamic(); }
-    else if (k === 'hide') anMutate(t => { if (!t.dashboard.hidden.includes(b.dataset.w)) t.dashboard.hidden.push(b.dataset.w); });
+    if (k === 'xf') { const o = AN.filter, same = o && o.tid === b.dataset.t && o.f === b.dataset.f && o.l === b.dataset.l; AN.filter = same ? null : { tid: b.dataset.t, f: b.dataset.f, l: b.dataset.l }; anApplyDynamic(); }
+    else if (k === 'clear-xf') { AN.filter = null; anApplyDynamic(); }
+    else if (k === 'open-table') { const sel = document.getElementById('analytics-table-select'); if (sel) { sel.value = b.dataset.b + '::' + b.dataset.t; if (typeof syncAnalyticsPivotOptions === 'function') syncAnalyticsPivotOptions(); renderAnalyticsDashboard(); } }
+    else if (k === 'panel') { AN.panel = AN.panel === b.dataset.v ? '' : b.dataset.v; anApplyDynamic(); }
+    else if (k === 'hide') anMutate(t => { if (!t.dashboard.hidden.includes(b.dataset.w)) t.dashboard.hidden.push(b.dataset.w); }, '', b);
     else if (k === 'restore') anMutate(t => { t.dashboard.hidden = t.dashboard.hidden.filter(x => x !== b.dataset.w); });
     else if (k === 'suggest-status') anMutate(t => { const f = t.fields.find(x => x.id === b.dataset.f); if (f) stampFieldRole(f, 'status'); });
   });
@@ -670,9 +867,16 @@
     const t = e.target;
     if (!t.dataset) return;
     if (t.dataset.anSel === 'period') { AN.period = t.value; anApplyDynamic(); }
+    else if (t.dataset.anSel === 'cum') { AN.cum = t.value === '1'; anApplyDynamic(); }
+    else if (t.dataset.anSel === 'listSort') { AN.listSort = t.value; anApplyDynamic(); }
     else if (t.dataset.anSel === 'gran') { AN.gran = t.value; anApplyDynamic(); }
     else if (t.dataset.anRole) anMutate(tb => { const f = tb.fields.find(x => x.id === t.dataset.anRole); if (f) stampFieldRole(f, t.value); });
     else if (t.dataset.anSet) anMutate(tb => { if (t.value) tb.dashboard.settings[t.dataset.anSet] = t.value; else delete tb.dashboard.settings[t.dataset.anSet]; });
+    else if (t.dataset.anCancel) anMutate(tb => {
+      const f = tb.fields.find(x => x.id === t.dataset.anCancel); if (!f) return;
+      const cur = new Set(anCancelSet(f)); if (t.checked) cur.add(t.dataset.l); else cur.delete(t.dataset.l);
+      f.cancelOptions = [...cur];
+    });
     else if (t.dataset.anDone) anMutate(tb => {
       const f = tb.fields.find(x => x.id === t.dataset.anDone); if (!f) return;
       const cur = new Set(anDoneSet(f)); if (t.checked) cur.add(t.dataset.l); else cur.delete(t.dataset.l);
