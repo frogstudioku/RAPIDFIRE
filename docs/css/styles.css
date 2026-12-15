@@ -299,10 +299,10 @@ thead th:first-child .row-check-all{opacity:1;vertical-align:middle}
 .vt-seg button.on{background:#166ee1;color:#fff}
 
 /* ---- Dashboard analitik dinamis ---- */
-.ad-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.ad-s3{grid-column:span 3}.ad-s4{grid-column:span 4}.ad-s6{grid-column:span 6}.ad-s8{grid-column:span 8}
-@media(max-width:1100px){.ad-s3{grid-column:span 6}.ad-s4,.ad-s6,.ad-s8{grid-column:span 12}}
-@media(max-width:560px){.ad-s3{grid-column:span 12}}
+.ad-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.ad-grid>.ad-card{box-sizing:border-box;max-width:100%}
+.ad-s3{flex:1 1 210px}.ad-s4{flex:1 1 290px}.ad-s6{flex:1 1 380px}.ad-s8{flex:2 1 540px}
+@media(max-width:560px){.ad-grid>.ad-card{flex-basis:100%}}
 .ad-card{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.04);min-width:0}
 .ad-card header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ad-card h4{font-size:13px;font-weight:700;color:#0f172a;margin:0}
