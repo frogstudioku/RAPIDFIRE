@@ -105,7 +105,7 @@
     if (action === 'open-analytics') return openAnalyticsScreen('ALL', 'ALL');
     if (action === 'open-analytics-from-base') {
       const b = getActiveBase();
-      return openAnalyticsScreen(b.workspaceId, b.id);
+      return openAnalyticsScreen(b.workspaceId, b.id, getActiveTable() && getActiveTable().id);
     }
 
     if (action === 'set-home-filter') {

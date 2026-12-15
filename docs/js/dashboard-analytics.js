@@ -264,7 +264,7 @@
     `);
   }
 
-  function openAnalyticsScreen(preselectWorkspaceId = 'ALL', preselectBaseId = 'ALL') {
+  function openAnalyticsScreen(preselectWorkspaceId = 'ALL', preselectBaseId = 'ALL', preselectTableId = '') {
     if (!firebaseAuth?.currentUser || !state.isAuthenticated) {
       openAuthModal('signin');
       return;
@@ -286,6 +286,11 @@
     if (baseSel && preselectBaseId !== 'ALL') {
       baseSel.value = preselectBaseId;
       syncAnalyticsTableSelector();
+    }
+    const tblSel = document.getElementById('analytics-table-select');
+    if (tblSel && preselectTableId && preselectBaseId !== 'ALL') {
+      tblSel.value = `${preselectBaseId}::${preselectTableId}`;
+      syncAnalyticsPivotOptions();
     }
     renderAnalyticsDashboard();
   }
@@ -360,6 +365,7 @@
     const baseVal = document.getElementById('analytics-base-select').value;
     const tblVal = document.getElementById('analytics-table-select').value;
     const pivotGroup = document.getElementById('analytics-pivot-group').value;
+    if (typeof anApplyDynamic === 'function') anApplyDynamic();
 
     let bases = wsVal === 'ALL' ? state.bases : state.bases.filter(b => b.workspaceId === wsVal);
     if (baseVal !== 'ALL') bases = bases.filter(b => b.id === baseVal);

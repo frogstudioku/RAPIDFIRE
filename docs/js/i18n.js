@@ -101,6 +101,7 @@
     document.title = tr(document.title);
     translateDom(document.body);
     updateLangSwitchers();
+    if (typeof anOnLang === 'function') anOnLang();
   }
 
   function initI18n() {
