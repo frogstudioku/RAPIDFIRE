@@ -120,3 +120,6 @@ Pengaturan satu kali:
 
 ## Peran kolom (Column role) - dasar Universal Analytics
 Setiap kolom punya `role` yang diturunkan dari TIPE kolom (bukan dari nama): metric_money, metric_number, person, date, status, score, relation, category, general. Creator dapat mengoreksinya di Edit Kolom → "Column role" (disimpan pada field di dokumen base, jadi per tabel/base). Kode: `js/field-roles.js`.
+
+## Dashboard analitik dinamis (per tabel)
+Di layar Analytics, pilih satu tabel: indikator muncul otomatis sesuai PERAN kolom (js/field-roles.js) dan isi data (js/analytics-engine.js: `profileColumns`, `getIndicatorsForTable`, `analyzeTable`). Setiap kartu menjelaskan "muncul karena kolom apa". Creator dapat menghapus indikator (✕), memulihkannya (tombol Indicators), mengoreksi peran kolom dan memilih kolom sumber (Columns & roles). Pengaturan tersimpan pada tabel (`table.dashboard`) sehingga dibagikan ke anggota workspace. Pemilih tabel "Semua Tabel" tetap memakai tampilan lama.
