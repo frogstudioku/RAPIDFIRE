@@ -17,6 +17,32 @@
       '#analytics-dynamic .ad-s3{flex:1 1 210px!important}#analytics-dynamic .ad-s4{flex:1 1 290px!important}' +
       '#analytics-dynamic .ad-s6{flex:1 1 380px!important}#analytics-dynamic .ad-s8{flex:2 1 540px!important}' +
       '@media(max-width:560px){#analytics-dynamic .ad-grid>.ad-card{flex-basis:100%!important}}';
+
+    st.textContent += '@keyframes an-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}' +
+      '@keyframes an-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}' +
+      '@keyframes an-in{from{opacity:0}to{opacity:1}}' +
+      '@keyframes an-pop{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}' +
+      '@keyframes an-sweep{from{stroke-dasharray:0 var(--C)}to{stroke-dasharray:var(--len) calc(var(--C) - var(--len))}}' +
+      '@keyframes an-w{from{transform:scaleX(0)}to{transform:scaleX(1)}}' +
+      '@keyframes an-h{from{transform:scaleY(0)}to{transform:scaleY(1)}}' +
+      '#analytics-dynamic .ad-donut,#analytics-dynamic .ad-gauge{overflow:visible}' +
+      '#analytics-dynamic .an-line{stroke-dasharray:1;stroke-dashoffset:0}' +
+      '#analytics-dynamic .an-dot{transform-box:fill-box;transform-origin:center}' +
+      '#analytics-dynamic .ad-donut:hover .an-arc{opacity:.55}#analytics-dynamic .ad-donut .an-arc:hover{opacity:1;stroke-width:19}' +
+      '#analytics-dynamic .an-arc{transition:stroke-width .2s,opacity .2s}' +
+      '#analytics-dynamic .an-hist i{transform-origin:bottom;transition:height .2s}' +
+      '#analytics-dynamic .ad-heat td{transition:transform .15s}#analytics-dynamic .ad-heat td:hover{transform:scale(1.08)}' +
+      '@media(prefers-reduced-motion:no-preference){' +
+      '#analytics-dynamic.an-play .ad-card{animation:an-up .55s cubic-bezier(.2,.7,.2,1) both}' +
+      '#analytics-dynamic.an-play .ad-grid>.ad-card:nth-child(2){animation-delay:.05s}#analytics-dynamic.an-play .ad-grid>.ad-card:nth-child(3){animation-delay:.1s}#analytics-dynamic.an-play .ad-grid>.ad-card:nth-child(4){animation-delay:.15s}#analytics-dynamic.an-play .ad-grid>.ad-card:nth-child(n+5){animation-delay:.2s}' +
+      '#analytics-dynamic.an-play .an-line{animation:an-draw 1.1s ease-out .15s both}' +
+      '#analytics-dynamic.an-play .an-area,#analytics-dynamic.an-play .an-fade{animation:an-in .9s ease-out .6s both}' +
+      '#analytics-dynamic.an-play .an-dot{animation:an-pop .4s ease-out both}' +
+      '#analytics-dynamic.an-play .an-arc{animation:an-sweep .9s cubic-bezier(.3,.7,.2,1) both}' +
+      '#analytics-dynamic.an-play .an-grow>i{transform-origin:left;animation:an-w .8s cubic-bezier(.2,.7,.2,1) .2s both}' +
+      '#analytics-dynamic.an-play .an-hist i{animation:an-h .7s cubic-bezier(.2,.7,.2,1) .2s both}' +
+      '#analytics-dynamic.an-play .ad-heat td{animation:an-in .6s ease-out .3s both}' +
+      '#analytics-dynamic.an-play .ad-kval{animation:an-up .7s ease-out .1s both}}';
     document.head.appendChild(st);
   })();
 
@@ -274,13 +300,33 @@
     return s + 'Rp ' + Math.round(a);
   }
   let anUid = 0;
+
+  // Kurva halus (monotone cubic) agar garis tidak bergerigi dan tidak "melampaui" data.
+  function smoothPath(pts) {
+    const n = pts.length; if (n < 2) return '';
+    const f = v => Math.round(v * 10) / 10;
+    if (n === 2) return `M${f(pts[0][0])},${f(pts[0][1])}L${f(pts[1][0])},${f(pts[1][1])}`;
+    const dx = [], dy = [], m = [];
+    for (let i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0] || 1e-6); dy.push(pts[i + 1][1] - pts[i][1]); m.push(dy[i] / dx[i]); }
+    const t = [m[0]];
+    for (let i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2);
+    t.push(m[n - 2]);
+    for (let i = 0; i < n - 1; i++) {
+      if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+      const a = t[i] / m[i], b = t[i + 1] / m[i], h = Math.hypot(a, b);
+      if (h > 3) { t[i] = 3 * a / h * m[i]; t[i + 1] = 3 * b / h * m[i]; }
+    }
+    let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+    for (let i = 0; i < n - 1; i++) { const x1 = pts[i][0] + dx[i] / 3, x2 = pts[i + 1][0] - dx[i] / 3; d += `C${f(x1)},${f(pts[i][1] + t[i] * dx[i] / 3)} ${f(x2)},${f(pts[i + 1][1] - t[i + 1] * dx[i] / 3)} ${f(pts[i + 1][0])},${f(pts[i + 1][1])}`; }
+    return d;
+  }
   function spark(vals, color) {
     if (!vals || vals.length < 2) return '';
     const w = 120, h = 34, mx = Math.max(...vals), mn = Math.min(...vals), rg = (mx - mn) || 1;
     const pts = vals.map((v, i) => [i / (vals.length - 1) * w, h - 3 - (v - mn) / rg * (h - 8)]);
     const id = 'sg' + (++anUid);
-    const line = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-    return `<svg class="ad-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="0,${h} ${line} ${w},${h}" fill="url(#${id})"/><polyline points="${line}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+    const d = smoothPath(pts);
+    return `<svg class="ad-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path class="an-area" d="${d}L${w},${h}L0,${h}Z" fill="url(#${id})"/><path class="an-line" pathLength="1" d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   }
   // series: [{name,color,values,axis:'l'|'r',dashFrom?,fmt}]
   function lineChart(labels, series, opts = {}) {
@@ -311,11 +357,11 @@
       const solid = pts.slice(0, cut).filter(Boolean), dash = pts.slice(Math.max(0, cut - 1)).filter(Boolean);
       if (s.area && solid.length > 1) {
         const id = 'lg' + (++anUid);
-        g += `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".22"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient></defs><polygon points="${solid[0][0]},${Tp + ih} ${solid.map(p => p.join(',')).join(' ')} ${solid[solid.length - 1][0]},${Tp + ih}" fill="url(#${id})"/>`;
+        g += `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".22"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient></defs><path class="an-area" d="${smoothPath(solid)}L${solid[solid.length - 1][0]},${Tp + ih}L${solid[0][0]},${Tp + ih}Z" fill="url(#${id})"/>`;
       }
-      if (solid.length) g += `<polyline points="${solid.map(p => p.join(',')).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-      if (dash.length > 1 && s.dashFrom !== undefined) g += `<polyline points="${dash.map(p => p.join(',')).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>`;
-      pts.forEach((p, i) => { if (p) g += `<circle cx="${p[0]}" cy="${p[1]}" r="${n > 30 ? 2.5 : 3.5}" fill="${i >= cut ? '#fff' : s.color}" stroke="${s.color}" stroke-width="1.5"><title>${esc(labels[i])} · ${esc(s.name)}: ${esc((s.fmt || fmtN)(s.values[i]))}</title></circle>`; });
+      if (solid.length > 1) g += `<path class="an-line" pathLength="1" d="${smoothPath(solid)}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (dash.length > 1 && s.dashFrom !== undefined) g += `<path class="an-fade" d="${smoothPath(dash)}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>`;
+      pts.forEach((p, i) => { if (p) g += `<circle class="an-dot" style="animation-delay:${(0.5 + i / Math.max(1, pts.length) * 0.6).toFixed(2)}s" cx="${p[0]}" cy="${p[1]}" r="${n > 30 ? 2 : 3.5}" fill="${i >= cut ? '#fff' : s.color}" stroke="${s.color}" stroke-width="1.5"><title>${esc(labels[i])} · ${esc(s.name)}: ${esc((s.fmt || fmtN)(s.values[i]))}</title></circle>`; });
     });
     return `<svg class="ad-line" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">${g}</svg>`;
   }
@@ -323,12 +369,13 @@
     const tot = items.reduce((a, b) => a + b.value, 0) || 1;
     let off = 0;
     const R = 46, C = 2 * Math.PI * R;
-    const arcs = items.map(it => {
-      const len = it.value / tot * C;
-      const a = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${it.color}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(it.label)}: ${esc(it.text || fmtN(it.value))}</title></circle>`;
-      off += len; return a;
+    const gap = items.length > 1 ? Math.min(2.5, C / 60) : 0;
+    const arcs = items.map((it, i) => {
+      const len = Math.max(0.5, it.value / tot * C - gap);
+      const a = `<circle class="an-arc" style="animation-delay:${(i * 0.12).toFixed(2)}s;--len:${len.toFixed(2)};--C:${C.toFixed(2)}" cx="60" cy="60" r="${R}" fill="none" stroke="${it.color}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 60 60)"><title>${esc(it.label)}: ${esc(it.text || fmtN(it.value))}</title></circle>`;
+      off += len + gap; return a;
     }).join('');
-    return `<svg class="ad-donut" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="16"/>${arcs}<text x="60" y="${sub ? 58 : 64}" text-anchor="middle" font-size="${String(center).length > 9 ? 11 : 15}" font-weight="800" fill="#0f172a">${esc(center)}</text>${sub ? `<text x="60" y="73" text-anchor="middle" font-size="8" fill="#94a3b8">${esc(sub)}</text>` : ''}</svg>`;
+    return `<svg class="ad-donut" viewBox="-4 -4 128 128" overflow="visible"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="16"/>${arcs}<text x="60" y="${sub ? 58 : 64}" text-anchor="middle" font-size="${String(center).length > 9 ? 11 : 15}" font-weight="800" fill="#0f172a">${esc(center)}</text>${sub ? `<text x="60" y="73" text-anchor="middle" font-size="8" fill="#94a3b8">${esc(sub)}</text>` : ''}</svg>`;
   }
   function legend(items, tot, valFmt) {
     return `<ul class="ad-legend" translate="no">${items.map(it => `<li><i style="background:${it.color}"></i><span class="ad-lg-n">${esc(it.label)}</span><b>${tot ? fmtP(it.value / tot * 100) : ''}</b>${valFmt ? `<em>${esc(valFmt(it.value))}</em>` : ''}</li>`).join('')}</ul>`;
@@ -591,7 +638,7 @@
         const m = new Map();
         c.rows.forEach(r => { const v = anNum(r, c.moneyF, c.table) || 0; const names = anLabels(r, c.personF, c.table); (names.length ? names : [T('Unassigned', 'Belum ditentukan')]).forEach(n => m.set(n, (m.get(n) || 0) + v)); });
         const rows = [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8), mx = Math.max(...rows.map(r => r[1]), 1);
-        return `<div class="ad-bars" translate="no">${rows.map(([n, v]) => `<div class="ad-bar"><span class="ad-bn">${esc(n)}</span><div class="ad-track"><i style="width:${v / mx * 100}%;background:#7c3aed"></i></div><span class="ad-bv">${esc(fmtRp(v))}</span></div>`).join('')}</div>`;
+        return `<div class="ad-bars" translate="no">${rows.map(([n, v]) => `<div class="ad-bar"><span class="ad-bn">${esc(n)}</span><div class="ad-track an-grow"><i style="width:${v / mx * 100}%;background:#7c3aed"></i></div><span class="ad-bv">${esc(fmtRp(v))}</span></div>`).join('')}</div>`;
       } },
     { id: 'score_dist', size: 'half', title: c => T('Score distribution', 'Distribusi skor'),
       need: c => !!c.scoreF && c.rows.some(r => anNum(r, c.scoreF, c.table) !== null), why: c => T(`Shown because column ${colN(c.scoreF)} is a Score`, `Muncul karena kolom ${colN(c.scoreF)} berperan Skor`), miss: () => '',
@@ -604,7 +651,7 @@
         const top = Math.max(...bins.map(b => b.n), 1);
         const sorted = [...items].sort((a, b) => b.v - a.v), nm = x => anLabels(x.r, c.titleF, c.table)[0] || '#' + (c.table.records.indexOf(x.r) + 1);
         const li = (x) => `<li><span translate="no">${esc(nm(x))}</span><b>${fmtN(x.v)}</b></li>`;
-        return `<div class="ad-hist">${bins.map(b => `<div><i style="height:${Math.max(3, b.n / top * 70)}px"></i><b>${b.n}</b><span>${esc(b.l)}</span></div>`).join('')}</div>` +
+        return `<div class="ad-hist an-hist">${bins.map(b => `<div><i style="height:${Math.max(3, b.n / top * 70)}px"></i><b>${b.n}</b><span>${esc(b.l)}</span></div>`).join('')}</div>` +
           (items.length >= 4 ? `<div class="ad-two"><div><h5>Top 3</h5><ul>${sorted.slice(0, 3).map(li).join('')}</ul></div><div><h5>Bottom 3</h5><ul>${sorted.slice(-3).reverse().map(li).join('')}</ul></div></div>` : '');
       } },
     { id: 'heatmap', size: 'wide', title: c => T('Trend heatmap by ', 'Peta panas tren menurut ') + heatDim(c).name,
@@ -635,7 +682,7 @@
         }
         const score = Math.round((comp + valid + cons) / 3), col = score >= 85 ? '#16a34a' : score >= 60 ? '#f59e0b' : '#dc2626';
         const R = 44, C = 2 * Math.PI * R;
-        const g = `<svg class="ad-gauge" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="11"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${score / 100 * C} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${score}%</text></svg>`;
+        const g = `<svg class="ad-gauge" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="11"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${score / 100 * C} ${C}" transform="rotate(-90 60 60)" class="an-arc" style="--len:${(score / 100 * C).toFixed(2)};--C:${C.toFixed(2)}"/><text x="60" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${score}%</text></svg>`;
         const row = (l, v) => `<li><span>✓ ${l}</span><b>${Math.round(v)}%</b></li>`;
         return `<div class="ad-donutrow">${g}<ul class="ad-qual">${row(T('Completeness', 'Kelengkapan'), comp)}${row(T('Validity', 'Validitas'), valid)}${row(T('Consistency', 'Konsistensi'), cons)}</ul></div><button type="button" class="ad-link" data-an="panel" data-v="cols">${T('Review detected columns', 'Tinjau kolom terdeteksi')} →</button>`;
       } }
@@ -654,7 +701,7 @@
     });
     const rows = [...m.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 8), mx = Math.max(...rows.map(r => r[1].total), 1);
     const on = n => AN.filter && AN.filter.tid === c.table.id && AN.filter.f === pf.id && AN.filter.l === n ? ' on' : '';
-    return `<div class="ad-bars" translate="no">${rows.map(([n, x]) => `<button type="button" class="ad-bar ad-xf${on(n)}" data-an="xf" data-t="${c.table.id}" data-b="${c.base.id}" data-f="${pf.id}" data-l="${esc(n)}"><span class="ad-bn">${esc(n)}</span><div class="ad-track"><i style="width:${x.done / mx * 100}%;background:#16a34a"></i><i style="width:${x.over / mx * 100}%;background:#dc2626"></i><i style="width:${(x.total - x.done - x.over - x.cancel) / mx * 100}%;background:#2563eb"></i><i style="width:${x.cancel / mx * 100}%;background:#94a3b8"></i></div><span class="ad-bv">${x.done}/${x.total}${c.deadlineF ? ' · ⚠' + x.over : ''}</span></button>`).join('')}</div>` +
+    return `<div class="ad-bars" translate="no">${rows.map(([n, x]) => `<button type="button" class="ad-bar ad-xf${on(n)}" data-an="xf" data-t="${c.table.id}" data-b="${c.base.id}" data-f="${pf.id}" data-l="${esc(n)}"><span class="ad-bn">${esc(n)}</span><div class="ad-track an-grow"><i style="width:${x.done / mx * 100}%;background:#16a34a"></i><i style="width:${x.over / mx * 100}%;background:#dc2626"></i><i style="width:${(x.total - x.done - x.over - x.cancel) / mx * 100}%;background:#2563eb"></i><i style="width:${x.cancel / mx * 100}%;background:#94a3b8"></i></div><span class="ad-bv">${x.done}/${x.total}${c.deadlineF ? ' · ⚠' + x.over : ''}</span></button>`).join('')}</div>` +
       `<div class="ad-key"><span><i style="background:#16a34a"></i>${T('Completed', 'Selesai')}</span>${c.deadlineF ? `<span><i style="background:#dc2626"></i>${T('Overdue', 'Terlambat')}</span>` : ''}<span><i style="background:#2563eb"></i>${T('Open', 'Berjalan')}</span></div><div class="ad-foot">${T('Click a name to filter', 'Klik nama untuk memfilter')}</div>`;
   }
   function heatDim(c) {
@@ -829,9 +876,12 @@
     const base = state.bases.find(b => b.id === bid), table = base && base.tables.find(t => t.id === tid);
     return base && table ? { base, table } : null;
   }
+  let anLastKey = '';
   function anApplyDynamic() {
     const dyn = document.getElementById('analytics-dynamic');
     if (!dyn) return;
+    const key = (document.getElementById('analytics-ws-select')?.value || '') + '|' + (document.getElementById('analytics-base-select')?.value || '') + '|' + (document.getElementById('analytics-table-select')?.value || '') + '|' + AN.period;
+    dyn.classList.toggle('an-play', key !== anLastKey); anLastKey = key;
     const kpi = document.getElementById('analytics-kpi-row'), pan = document.getElementById('analytics-panels');
     const sel = anSelected();
     if (!sel) {
