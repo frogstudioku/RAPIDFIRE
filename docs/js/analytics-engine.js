@@ -486,28 +486,33 @@
       miss: () => T('a Status column', 'kolom Status'),
       render: c => {
         const n = c.rows.filter(r => anIsOpen(r, c.statusF)).length;
-        return kpiBody(fmtN(n), '', T(`${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} of all rows`, `${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} dari seluruh baris`), '');
+        const f = c.startF || c.dateF, t0 = anDay(Date.now());
+        const ages = f ? c.rows.filter(r => anIsOpen(r, c.statusF)).map(r => anDateOf(r, f, c.table)).filter(x => x !== null).map(x => Math.max(0, Math.round((t0 - x) / DAY_MS))) : [];
+        const old = ages.length ? Math.max(...ages) : null;
+        return kpiBody(fmtN(n), c.prevRows ? delta(n, c.prevRows.filter(r => anIsOpen(r, c.statusF)).length, false) : '', T(`${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} backlog`, `${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} backlog`) + (old !== null ? T(` · oldest ${old} days`, ` · tertua ${old} hari`) : ''), '');
       } },
     { id: 'kpi_cancel', size: 'kpi', title: () => T('Cancelled', 'Dibatalkan'),
       need: c => !!c.statusF && anCancelSet(c.statusF).size > 0, why: c => T(`Shown because ${colN(c.statusF)} has options counted as cancelled`, `Muncul karena ${colN(c.statusF)} punya opsi yang dihitung dibatalkan`),
       miss: () => T('a Status option such as "Cancelled" / "Dibatalkan"', 'opsi Status seperti "Cancelled" / "Dibatalkan"'),
       render: c => {
         const n = c.rows.filter(r => anIsCancelled(r, c.statusF)).length;
-        return kpiBody(`<span style="color:${n ? '#dc2626' : '#16a34a'}">${fmtN(n)}</span>`, '', T(`${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} of all rows`, `${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'} dari seluruh baris`), '');
+        return kpiBody(`<span style="color:${n ? '#dc2626' : '#16a34a'}">${fmtN(n)}</span>`, c.prevRows ? delta(n, c.prevRows.filter(r => anIsCancelled(r, c.statusF)).length, false) : '', T(`cancellation rate ${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'}`, `tingkat pembatalan ${c.rows.length ? fmtP(n / c.rows.length * 100) : '0%'}`), '');
       } },
     { id: 'kpi_duration', size: 'kpi', title: () => T('Average duration', 'Rata-rata durasi'),
       need: c => !!(c.startF && c.endF) && anDurations(c, c.rows).length > 0, why: c => T(`Shown because there are two dates: start ${colN(c.startF)} and finish ${colN(c.endF)}`, `Muncul karena ada dua tanggal: mulai ${colN(c.startF)} dan selesai ${colN(c.endF)}`),
       miss: () => T('two Date columns (start and finish), then pick them in Columns & settings', 'dua kolom Tanggal (mulai dan selesai), lalu pilih di Kolom & pengaturan'),
       render: c => {
         const d = anDurations(c, c.rows), avg = d.reduce((a, b) => a + b.d, 0) / d.length;
-        return kpiBody(fmtN(avg) + ' <small style="font-size:13px;font-weight:600">' + T('work days', 'hari kerja') + '</small>', '', T(`from ${d.length} finished rows (Mon–Fri)`, `dari ${d.length} baris selesai (Sen–Jum)`), '');
+        const pd = c.prevRows ? anDurations(c, c.prevRows) : [], pavg = pd.length ? pd.reduce((a, b) => a + b.d, 0) / pd.length : null;
+        return kpiBody(fmtN(avg) + ' <small style="font-size:13px;font-weight:600">' + T('work days', 'hari kerja') + '</small>', pavg !== null ? delta(avg, pavg, false) : '', T(`from ${d.length} finished rows (Mon–Fri)`, `dari ${d.length} baris selesai (Sen–Jum)`), '');
       } },
     { id: 'kpi_number', size: 'kpi', title: c => T('Total ', 'Total ') + c.numberF.name,
       need: c => !!c.numberF, why: c => T(`Shown because column ${colN(c.numberF)} is a Number metric`, `Muncul karena kolom ${colN(c.numberF)} berperan Angka`),
       miss: () => T('a Number column', 'kolom Number'),
       render: c => {
         const v = c.rows.map(r => anNum(r, c.numberF, c.table)).filter(x => x !== null), tot = v.reduce((a, b) => a + b, 0);
-        return kpiBody(fmtN(tot), '', T(`average ${fmtN(v.length ? tot / v.length : 0)} per row`, `rata-rata ${fmtN(v.length ? tot / v.length : 0)} per baris`), '');
+        const withX = v.filter(x => x > 0).length, pv = c.prevRows ? c.prevRows.map(r => anNum(r, c.numberF, c.table)).filter(x => x !== null).reduce((a, b) => a + b, 0) : null;
+        return kpiBody(fmtN(tot), pv !== null ? delta(tot, pv) : '', T(`avg ${fmtN(v.length ? tot / v.length : 0)} per row · ${withX} rows have extra work`, `rata-rata ${fmtN(v.length ? tot / v.length : 0)} per baris · ${withX} baris punya tambahan`), '');
       } },
     { id: 'flow', size: 'wide', title: () => T('Flow: incoming vs completed', 'Arus: masuk vs selesai'),
       need: c => !!(c.startF && c.endF && c.statusF), why: c => T(`Shown because ${colN(c.startF)} (start) and ${colN(c.endF)} (finish) are set, and ${colN(c.statusF)} is Status`, `Muncul karena ${colN(c.startF)} (mulai) dan ${colN(c.endF)} (selesai) tersedia, dan ${colN(c.statusF)} berperan Status`),
@@ -566,6 +571,43 @@
         const sel = `<select class="ad-sel" data-an-sel="listSort"><option value="new" ${AN.listSort === 'new' ? 'selected' : ''}>${T('Newest first', 'Terbaru dulu')}</option>${ds.size ? `<option value="dur" ${AN.listSort === 'dur' ? 'selected' : ''}>${T('Longest duration', 'Durasi terlama')}</option>` : ''}<option value="name" ${AN.listSort === 'name' ? 'selected' : ''}>${T('Name A–Z', 'Nama A–Z')}</option></select>`;
         const st = r => c.statusF ? (anIsDone(r, c.statusF) ? '✓' : anIsCancelled(r, c.statusF) ? '✕' : '…') : '';
         return `<div class="ad-tools">${sel}<span class="ad-sub">${T(`Showing ${l.length} of ${total}`, `Menampilkan ${l.length} dari ${total}`)}</span></div><ul class="ad-rows" translate="no">${l.map(x => `<li><span class="ad-st2">${st(x.r)}</span><b>${esc(anTitleOf(c, x.r))}</b>${c.personF ? `<em>${esc(anLabels(x.r, c.personF, c.table).join(', '))}</em>` : ''}<small>${x.d ? new Date(x.d).toLocaleDateString(LANG === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}${ds.has(x.r) ? ' · ' + ds.get(x.r) + ' ' + T('days', 'hari') : ''}</small></li>`).join('')}</ul>`;
+      } },
+
+    { id: 'kpi_finished', size: 'kpi', title: () => T('Completed (FA)', 'Selesai (FA)'),
+      need: c => !!c.statusF, why: c => T(`Count of rows done in ${colN(c.statusF)}; the completion rate is shown below`, `Jumlah baris selesai pada ${colN(c.statusF)}; completion rate tampil di bawahnya`),
+      miss: () => T('a Status column', 'kolom Status'),
+      render: c => {
+        const n = c.rows.filter(r => anIsDone(r, c.statusF)).length, pc = c.rows.length ? n / c.rows.length * 100 : 0;
+        const pv = c.prevRows ? delta(n, c.prevRows.filter(r => anIsDone(r, c.statusF)).length) : '';
+        return kpiBody(`<span style="color:#16a34a">${fmtN(n)}</span>`, pv, T(`completion rate ${fmtP(pc)}`, `completion rate ${fmtP(pc)}`), '');
+      } },
+    { id: 'volume_month', size: 'half', title: () => T('Volume per month', 'Volume per bulan'),
+      need: c => !!(c.startF || c.dateF) && c.all.length > 0, why: c => T(`Counts rows by month of ${colN(c.startF || c.dateF)}, with change vs the previous month`, `Menghitung baris per bulan dari ${colN(c.startF || c.dateF)}, beserta perubahan terhadap bulan sebelumnya`),
+      miss: () => T('a Date column', 'kolom Tanggal'),
+      render: c => {
+        const f = c.startF || c.dateF, m = new Map();
+        c.all.forEach(r => { const d = anDateOf(r, f, c.table); if (d === null) return; const x = new Date(d), k = x.getFullYear() * 12 + x.getMonth(); m.set(k, (m.get(k) || 0) + 1); });
+        const ks = [...m.keys()].sort((a, b) => a - b).slice(-6);
+        if (!ks.length) return `<div class="ad-none">${T('No dates yet', 'Belum ada tanggal')}</div>`;
+        const mx = Math.max(...ks.map(k => m.get(k)), 1);
+        const name = k => new Date(Math.floor(k / 12), k % 12, 1).toLocaleString(LANG === 'id' ? 'id-ID' : 'en-US', { month: 'short', year: '2-digit' });
+        return `<div class="ad-hist an-hist" translate="no">${ks.map((k, i) => { const v = m.get(k), pv = i ? m.get(ks[i - 1]) : null, ch = pv ? Math.round((v - pv) / pv * 100) : null;
+          return `<div title="${name(k)}: ${v}"><small style="font-weight:700;color:#0f172a">${v}</small><i style="height:${Math.max(4, v / mx * 74)}px"></i><span>${name(k)}</span>${ch === null ? '' : `<small style="color:${ch >= 0 ? '#16a34a' : '#dc2626'}">${ch >= 0 ? '▲' : '▼'}${Math.abs(ch)}%</small>`}</div>`; }).join('')}</div>`;
+      } },
+    { id: 'duration_person', size: 'half', title: c => T('Average duration per ', 'Rata-rata durasi per ') + c.person2F.name,
+      need: c => !!(c.person2F && c.startF && c.endF) && anDurations(c, c.rows).length > 0, why: c => T(`Compares work days from ${colN(c.startF)} to ${colN(c.endF)} between people in ${colN(c.person2F)}`, `Membandingkan hari kerja ${colN(c.startF)} ke ${colN(c.endF)} antar orang di ${colN(c.person2F)}`),
+      miss: () => T('a Person column plus start and finish dates', 'kolom Orang plus tanggal mulai dan selesai'),
+      render: c => anDurBars(c, c.person2F) },
+    { id: 'duration_person1', size: 'half', title: c => T('Average duration per ', 'Rata-rata durasi per ') + c.personF.name,
+      need: c => !!(c.personF && !c.person2F && c.startF && c.endF) && anDurations(c, c.rows).length > 0, why: c => T(`Compares work days from ${colN(c.startF)} to ${colN(c.endF)} between people in ${colN(c.personF)}`, `Membandingkan hari kerja ${colN(c.startF)} ke ${colN(c.endF)} antar orang di ${colN(c.personF)}`),
+      miss: () => '', render: c => anDurBars(c, c.personF) },
+    { id: 'top_derivs', size: 'half', title: c => T('Most derivatives: ', 'Turunan terbanyak: ') + c.numberF.name,
+      need: c => !!c.numberF && c.rows.some(r => (anNum(r, c.numberF, c.table) || 0) > 0), why: c => T(`Ranks rows by ${colN(c.numberF)} to spot complex or heavily revised work`, `Mengurutkan baris menurut ${colN(c.numberF)} untuk melihat pekerjaan kompleks atau banyak revisi`),
+      miss: () => T('a Number column', 'kolom Number'),
+      render: c => {
+        const l = c.rows.map(r => ({ r, v: anNum(r, c.numberF, c.table) || 0 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+        const share = c.rows.length ? Math.round(l.length / c.rows.length * 100) : 0;
+        return `<div class="ad-sub" style="margin-bottom:8px">${T(`${l.length} of ${c.rows.length} rows (${share}%) have extra work`, `${l.length} dari ${c.rows.length} baris (${share}%) punya pekerjaan tambahan`)}</div><ol class="ad-rank" translate="no">${l.slice(0, 8).map((x, i) => `<li><span class="ad-rk">${i + 1}</span><span class="ad-rt">${esc(anTitleOf(c, x.r))}</span><b>${fmtN(x.v)}</b></li>`).join('')}</ol>`;
       } },
 
     { id: 'trend', size: 'wide', title: c => c.moneyF ? T('Performance trend', 'Tren kinerja') : T('Rows over time', 'Baris dari waktu ke waktu'),
@@ -689,7 +731,22 @@
         return `<div class="ad-donutrow">${g}<ul class="ad-qual">${row(T('Completeness', 'Kelengkapan'), comp)}${row(T('Validity', 'Validitas'), valid)}${row(T('Consistency', 'Konsistensi'), cons)}</ul></div><button type="button" class="ad-link" data-an="panel" data-v="cols">${T('Review detected columns', 'Tinjau kolom terdeteksi')} →</button>`;
       } }
   ];
+  // Urutan kartu angka: volume, selesai, backlog, batal, durasi, turunan; sisanya mengikuti urutan semula.
+  (function () {
+    const rank = ['kpi_rows', 'kpi_finished', 'kpi_open', 'kpi_cancel', 'kpi_duration', 'kpi_number'];
+    const first = rank.map(id => AN_WIDGETS.find(w => w.id === id)).filter(Boolean);
+    const rest = AN_WIDGETS.filter(w => !first.includes(w));
+    AN_WIDGETS.length = 0; AN_WIDGETS.push(...first, ...rest);
+  })();
 
+
+  function anDurBars(c, pf) {
+    const m = new Map();
+    anDurations(c, c.rows).forEach(x => { const ns = anLabels(x.r, pf, c.table); (ns.length ? ns : [T('Unassigned', 'Belum ditentukan')]).forEach(n => { if (!m.has(n)) m.set(n, []); m.get(n).push(x.d); }); });
+    const rows = [...m.entries()].map(([n, a]) => ({ n, avg: a.reduce((x, y) => x + y, 0) / a.length, cnt: a.length })).sort((a, b) => b.avg - a.avg).slice(0, 8);
+    const mx = Math.max(...rows.map(r => r.avg), 1), slow = rows[0] && rows.length > 1 ? rows[0].n : null;
+    return `<div class="ad-bars" translate="no">${rows.map(r => `<button type="button" class="ad-bar ad-xf" data-an="xf" data-t="${c.table.id}" data-b="${c.base.id}" data-f="${pf.id}" data-l="${esc(r.n)}"><span class="ad-bn">${esc(r.n)}</span><div class="ad-track an-grow"><i style="width:${r.avg / mx * 100}%;background:${r.n === slow ? '#f59e0b' : '#2563eb'}"></i></div><span class="ad-bv">${fmtN(r.avg)} ${T('d', 'hr')} · ${r.cnt}</span></button>`).join('')}</div><div class="ad-foot">${T('Average work days per finished row · n = rows. Slowest is highlighted.', 'Rata-rata hari kerja per baris selesai · n = jumlah baris. Yang paling lama disorot.')}</div>`;
+  }
   function anWorkBars(c, pf) {
     const m = new Map(), t0 = anDay(Date.now());
     c.rows.forEach(r => {
@@ -782,7 +839,7 @@
     kpi_attain: T('Target achievement', 'Pencapaian target'), trend: T('Performance trend', 'Tren kinerja'), forecast: T('Forecast', 'Perkiraan'),
     status_dist: T('Status breakdown', 'Rincian status'), category_donut: T('Top categories', 'Kategori teratas'), anomalies: T('Alerts', 'Peringatan'),
     person_workload: T('Workload per person', 'Beban kerja per orang'), person_money: T('Amount per person', 'Nominal per orang'),
-    score_dist: T('Score distribution', 'Distribusi skor'), kpi_open: T('Still open', 'Masih terbuka'), kpi_cancel: T('Cancelled', 'Dibatalkan'), kpi_duration: T('Average duration', 'Rata-rata durasi'), kpi_number: T('Total of Number column', 'Total kolom Angka'), flow: T('Flow: incoming vs completed', 'Arus: masuk vs selesai'), person2_workload: T('Workload per 2nd person', 'Beban per orang ke-2'), cat_list: T('Category list (filter)', 'Daftar kategori (filter)'), longest: T('Longest to finish', 'Pengerjaan terlama'), followup: T('Needs follow-up', 'Perlu ditindaklanjuti'), row_list: T('All rows', 'Semua baris'), heatmap: T('Trend heatmap', 'Peta panas tren'), quality: T('Data quality', 'Kualitas data')
+    score_dist: T('Score distribution', 'Distribusi skor'), kpi_finished: T('Completed (FA)', 'Selesai (FA)'), volume_month: T('Volume per month', 'Volume per bulan'), duration_person: T('Average duration per person', 'Rata-rata durasi per orang'), duration_person1: T('Average duration per person (1st)', 'Rata-rata durasi per orang (pertama)'), top_derivs: T('Most derivatives', 'Turunan terbanyak'), kpi_open: T('Still open', 'Masih terbuka'), kpi_cancel: T('Cancelled', 'Dibatalkan'), kpi_duration: T('Average duration', 'Rata-rata durasi'), kpi_number: T('Total of Number column', 'Total kolom Angka'), flow: T('Flow: incoming vs completed', 'Arus: masuk vs selesai'), person2_workload: T('Workload per 2nd person', 'Beban per orang ke-2'), cat_list: T('Category list (filter)', 'Daftar kategori (filter)'), longest: T('Longest to finish', 'Pengerjaan terlama'), followup: T('Needs follow-up', 'Perlu ditindaklanjuti'), row_list: T('All rows', 'Semua baris'), heatmap: T('Trend heatmap', 'Peta panas tren'), quality: T('Data quality', 'Kualitas data')
   });
   function anPanelInds(res, table, manage) {
     const LB = AN_LABELS();
