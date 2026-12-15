@@ -123,3 +123,10 @@ Setiap kolom punya `role` yang diturunkan dari TIPE kolom (bukan dari nama): met
 
 ## Dashboard analitik dinamis (per tabel)
 Di layar Analytics, pilih satu tabel: indikator muncul otomatis sesuai PERAN kolom (js/field-roles.js) dan isi data (js/analytics-engine.js: `profileColumns`, `getIndicatorsForTable`, `analyzeTable`). Setiap kartu menjelaskan "muncul karena kolom apa". Creator dapat menghapus indikator (✕), memulihkannya (tombol Indicators), mengoreksi peran kolom dan memilih kolom sumber (Columns & roles). Pengaturan tersimpan pada tabel (`table.dashboard`) sehingga dibagikan ke anggota workspace. Pemilih tabel "Semua Tabel" tetap memakai tampilan lama.
+
+
+## Dashboard dinamis: Semua Tabel + indikator tiket
+- "Semua Tabel" kini memakai dashboard dinamis yang sama: ringkasan gabungan + satu bagian per tabel (tombol "Buka analitik tabel").
+- Indikator baru: Masih terbuka, Dibatalkan (opsi status yang dihitung batal dapat diatur), Rata-rata durasi (hari kerja, tanggal mulai -> selesai), Total kolom Angka, Arus masuk vs selesai (per periode / kumulatif), Beban per orang ke-2, Daftar kategori (klik = filter silang), Pengerjaan terlama, Perlu ditindaklanjuti, Semua baris (urut Terbaru / Durasi / A-Z).
+- Filter periode kini mendukung bulan tertentu. Klik nama orang/kategori memfilter semua indikator tabel itu.
+- Perbaikan: teks seperti "Tiket 5" tidak lagi salah dibaca sebagai tanggal.
