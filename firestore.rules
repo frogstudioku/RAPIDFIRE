@@ -106,6 +106,9 @@ service cloud.firestore {
         // Anggota hanya boleh memperbarui pesan terakhir; Creator boleh mengubah grup.
         allow update: if chatOk() && (chatId == 'all' || myEmail() in resource.data.members) && (
           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastAt'])
+          // Status baca: setiap orang hanya boleh menulis kuncinya sendiri pada map "reads".
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reads'])
+              && request.resource.data.reads.diff(resource.data.get('reads', {})).affectedKeys().hasOnly([myEmail().replace('.', ',')]))
           || (isCreator(wsId) && resource.data.type == 'group')
         );
 
