@@ -422,20 +422,90 @@
     }, 0);
   }
 
+  // ---- warna kolom kanban: Creator/Editor dibagikan ke tim, lainnya tersimpan lokal.
+  const KB_PALETTE = ['#dc2626', '#ea580c', '#f59e0b', '#eab308', '#84cc16', '#16a34a', '#059669', '#0d9488', '#0891b2', '#0ea5e9',
+    '#2563eb', '#4f46e5', '#7c3aed', '#9333ea', '#c026d3', '#db2777', '#e11d48', '#92400e', '#475569', '#0f172a'];
+  function kbCanShare() { try { const b = getActiveBase(); return canEditRecords(getCurrentUserRole(getWorkspaceForBase(b))); } catch (e) { return false; } }
+  function kbGetColors(table) {
+    let loc = {};
+    try { loc = JSON.parse(localStorage.getItem('ft_kb_' + table.id) || '{}') || {}; } catch (e) {}
+    return Object.assign({}, table.kanbanColors || {}, kbCanShare() ? {} : loc);
+  }
+  function kbSetColor(col, hex) {
+    const table = getActiveTable(); if (!table) return;
+    if (kbCanShare()) {
+      pushUndo();
+      table.kanbanColors = Object.assign({}, table.kanbanColors || {});
+      if (hex) table.kanbanColors[col] = hex; else delete table.kanbanColors[col];
+      saveState();
+    } else {
+      let loc = {};
+      try { loc = JSON.parse(localStorage.getItem('ft_kb_' + table.id) || '{}') || {}; } catch (e) {}
+      if (hex) loc[col] = hex; else delete loc[col];
+      try { localStorage.setItem('ft_kb_' + table.id, JSON.stringify(loc)); } catch (e) {}
+    }
+    renderBaseEditor();
+  }
+  function kbClosePalette() { const o = document.getElementById('kb-palette'); if (o) o.remove(); }
+  function kbPlacePalette() {
+    const pop = document.getElementById('kb-palette'); if (!pop) return;
+    if (!pop._btn || !pop._btn.isConnected) return kbClosePalette();
+    const r = pop._btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    if (r.bottom < 0 || r.top > innerHeight) return kbClosePalette();
+    pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px';
+    pop.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-kb="color"]');
+    if (!b) { if (!e.target.closest || !e.target.closest('#kb-palette')) kbClosePalette(); return; }
+    e.preventDefault();
+    const had = document.getElementById('kb-palette'); kbClosePalette();
+    if (had && had.dataset.col === b.dataset.col) return;
+    const col = b.dataset.col;
+    const pop = document.createElement('div');
+    pop.id = 'kb-palette'; pop.dataset.col = col; pop.setAttribute('role', 'dialog');
+    pop.innerHTML = `<div class="anp-title">Warna kolom</div><div class="anp-grid">${KB_PALETTE.map(h => `<button type="button" class="anp-sw" data-hex="${h}" style="background:${h}" title="${h}" aria-label="${h}"></button>`).join('')}</div><button type="button" class="anp-none" data-hex="">Tanpa warna</button>`;
+    document.body.appendChild(pop);
+    pop._btn = b; kbPlacePalette();
+    pop.addEventListener('click', (ev) => {
+      const sw = ev.target.closest('[data-hex]'); if (!sw) return;
+      kbClosePalette(); kbSetColor(col, sw.dataset.hex);
+    });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') kbClosePalette(); });
+  window.addEventListener('scroll', kbPlacePalette, { passive: true, capture: true });
+  window.addEventListener('resize', kbPlacePalette);
+  (function kbCss() {
+    const st = document.createElement('style');
+    st.textContent = '#kb-palette{position:fixed;z-index:100002;width:224px;background:#fff;color:#334155;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.22);padding:12px}' +
+      '#kb-palette .anp-title{font-size:12px;font-weight:700;margin-bottom:8px}' +
+      '#kb-palette .anp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}' +
+      '#kb-palette .anp-sw{width:32px;height:32px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;transition:transform .12s}' +
+      '#kb-palette .anp-sw:hover{transform:scale(1.15)}' +
+      '#kb-palette .anp-none{margin-top:10px;width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;font-size:12px;font-weight:600;color:#475569;cursor:pointer}' +
+      '.kb-clr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;cursor:pointer}.kb-clr:hover{background:rgba(100,116,139,.18)}' +
+      '.kb-clr-dot{display:block;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #cbd5e1;background:conic-gradient(#dc2626,#f59e0b,#16a34a,#0ea5e9,#7c3aed,#dc2626)}';
+    document.head.appendChild(st);
+  })();
+
   function renderKanbanView(canvas, table, records, canEdit) {
     const statusField = table.fields.find(f => f.type === 'select');
     const cols = statusField && statusField.options ? statusField.options.map(o => o.label) : ['To do', 'In progress', 'Done'];
     const titleField = table.fields.find(f => f.type === 'text') || table.fields[0];
 
+    const kbColors = kbGetColors(table);
     canvas.innerHTML = `
       <div class="p-4 flex gap-4 overflow-x-auto min-h-full items-start">
         ${cols.map(colName => {
           const cards = records.filter(r => (r[statusField?.id] || cols[0]) === colName);
+          const hx = kbColors[colName];
+          const tint = hx ? `style="background:${hx}1f;border-color:${hx};border-top:5px solid ${hx}"` : '';
           return `
-            <div class="w-72 shrink-0 rounded-2xl border ${state.darkMode ? 'border-white/10 bg-[#222630]' : 'border-slate-200 bg-slate-100/80'} p-3 space-y-2.5">
-              <div class="flex items-center justify-between text-xs font-bold px-1">
-                <span>${esc(colName)}</span>
+            <div class="w-72 shrink-0 rounded-2xl border ${state.darkMode ? 'border-white/10 bg-[#222630]' : 'border-slate-200 bg-slate-100/80'} p-3 space-y-2.5" ${tint}>
+              <div class="flex items-center justify-between text-xs font-bold px-1 gap-2">
+                <span class="flex-1 truncate">${esc(colName)}</span>
                 <span class="px-2 py-0.5 rounded-full bg-[#166ee1]/15 text-[#166ee1] text-[10px]">${cards.length}</span>
+                <button type="button" data-kb="color" data-col="${esc(colName)}" title="Warna kolom" aria-label="Warna kolom" class="kb-clr"><span class="kb-clr-dot" style="${hx ? 'background:' + hx : ''}"></span></button>
               </div>
               <div class="space-y-2">
                 ${cards.map(c => `

@@ -942,18 +942,7 @@
       return;
     }
 
-    if (action === 'kanban-move') {
-      const base = getActiveBase();
-      const rec = getActiveTable().records.find(r => r.id === target.dataset.recId);
-      if (rec) {
-        pushUndo();
-        rec[target.dataset.fieldId] = target.value;
-        saveState();
-        syncBaseToGoogleDrive(base.id, 'Pindah status Kanban');
-        renderBaseEditor();
-      }
-      return;
-    }
+    if (action === 'kanban-move') return;   // klik hanya membuka dropdown; pindah diproses di event 'change'
 
     if (action === 'remove-attachment') {
       const base = getActiveBase();
@@ -1082,6 +1071,18 @@
   });
   document.addEventListener('change', (e) => {
     const t = e.target;
+    if (t.dataset && t.dataset.action === 'kanban-move') {
+      const base = getActiveBase();
+      const rec = getActiveTable().records.find(r => r.id === t.dataset.recId);
+      if (rec && rec[t.dataset.fieldId] !== t.value) {
+        pushUndo();
+        rec[t.dataset.fieldId] = t.value;
+        saveState();
+        syncBaseToGoogleDrive(base.id, 'Pindah status Kanban');
+        renderBaseEditor();
+      }
+      return;
+    }
     if (t.id === 'field-modal-type') {
       document.getElementById('field-extra-select')?.classList.toggle('hidden', !['select', 'multiselect'].includes(t.value));
       document.getElementById('field-extra-formula')?.classList.toggle('hidden', t.value !== 'formula');
