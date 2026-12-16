@@ -4,7 +4,7 @@
   // Hash dipakai (bukan /path) karena GitHub Pages tidak punya aturan pengalihan: memuat ulang /starred akan 404.
   const ROUTER = { enabled: false, applying: false, pending: '' };
   const ROUTE_TO_FILTER = { home: 'all', starred: 'starred', shared: 'shared', templates: 'templates', analisis: 'analytics' };
-  const FILTER_TO_ROUTE = { all: 'home', starred: 'starred', shared: 'shared', templates: 'templates', analytics: 'analisis' };
+  const FILTER_TO_ROUTE = { all: 'home', starred: 'starred', shared: 'shared', templates: 'templates', analytics: 'analytics' };
   const enc = encodeURIComponent;
   const dec = v => { try { return decodeURIComponent(v); } catch { return v; } };
 
@@ -69,7 +69,7 @@
           if (table) { state.activeTableId = table.id; renderBaseEditor(); }
           if (parts[3]) focusRecord(parts[3]);
         }
-      } else if (head === 'analisis') {
+      } else if (head === 'analisis' || head === 'analytics') {
         openAnalyticsScreen();
       } else if (head === 'workspace') {
         const ws = state.workspaces.find(w => w.id === parts[1]);

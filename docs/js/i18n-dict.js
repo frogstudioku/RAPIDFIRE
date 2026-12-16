@@ -2755,6 +2755,10 @@
 "Umum"
 ],
 [
+"Analytics",
+"Analisis"
+],
+[
 "Language",
 "Bahasa"
 ],
