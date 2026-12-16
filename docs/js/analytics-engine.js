@@ -222,7 +222,10 @@
       return table.fields.find(pred) || null;
     };
     const dateF = pick('date', f => roleOf(f) === 'date' && f.type === 'date') || pick('date', f => roleOf(f) === 'date');
-    const statusF = pick('status', f => roleOf(f) === 'status');
+    // Status otomatis: kolom Single select yang pilihannya jelas berupa status kerja (FA, To Do, On Progress, Done, Batal...).
+    const AN_STATUS_RE = /^(to ?do|todo|on ?progress|in ?progress|progress|proses|diproses|berjalan|doing|open|new|baru|pending|waiting|menunggu|review|backlog|draft|hold|blocked|revisi|revision|antri|queue|qa|testing)$/i;
+    const statusLike = f => f.type === 'select' && !f.roleManual && (f.options || []).filter(o => AN_STATUS_RE.test(String(o.label).trim()) || AN_DONE_RE.test(String(o.label).trim()) || AN_CANCEL_RE.test(String(o.label).trim())).length >= 2;
+    const statusF = pick('status', f => roleOf(f) === 'status') || (cfg.status === 'none' ? null : table.fields.find(statusLike) || null);
     const personF = pick('person', f => roleOf(f) === 'person');
     const moneyF = pick('money', f => roleOf(f) === 'metric_money');
     const catF = pick('category', f => roleOf(f) === 'category' && f !== statusF && f !== personF);
@@ -898,10 +901,13 @@
     const groups = {};
     res.available.forEach(w => { (groups[w.g || 'chart'] = groups[w.g || 'chart'] || []).push(w); });
     const cat = Object.keys(groups).map(g => `<h5 class="ad-gh">${esc(GR[g] || g)} <small>${groups[g].length}</small></h5><ul class="ad-inds">${groups[g].map(w => row(w, 'add', addBtn(w))).join('')}</ul>`).join('');
+    const cand = !res.ctx.statusF && manage ? table.fields.find(f => f.type === 'select' && (f.options || []).length >= 2 && (f.options || []).length <= 8 && !f.roleManual) : null;
+    const hint = !res.ctx.statusF ? `<div class="ad-note ad-warn">${T('No Status column detected, so status-based indicators (Completed, Still open, Cancelled, Status cards, Overdue…) are unavailable. A Status column is a Single select whose options are work states (To Do, On Progress, Done…), or a Checkbox.', 'Belum ada kolom Status yang dikenali, sehingga indikator berbasis status (Selesai, Masih terbuka, Dibatalkan, Kartu per status, Terlambat…) belum tersedia. Kolom Status adalah Single select yang pilihannya berupa tahap kerja (To Do, On Progress, Done…), atau Checkbox.')}${cand ? ` <button type="button" class="ad-mini" data-an="suggest-status" data-f="${cand.id}">${T('Use', 'Jadikan')} “${esc(cand.name)}” ${T('as Status', 'sebagai Status')}</button>` : ''}</div>` : '';
     const lay = anLayout(table, manage), hasLay = (lay.order && lay.order.length) || Object.keys(lay.sizes || {}).length;
     return `<div class="ad-panel"><h4>${T('Indicators', 'Indikator')} <small>${T(`${res.active.length} active · ${res.available.length} more available`, `${res.active.length} aktif · ${res.available.length} tersedia lagi`)}</small></h4>
       <input type="search" class="ad-search" data-an-search placeholder="${T('Search indicators…', 'Cari indikator…')}" aria-label="${T('Search indicators', 'Cari indikator')}">
       ${hasLay ? `<button type="button" class="ad-mini" data-an="reset-layout">${T('Reset layout', 'Reset tata letak')}</button>` : ''}
+      ${hint}
       <h5 class="ad-gh">${T('Active', 'Aktif')}</h5><ul class="ad-inds">${res.active.map(w => row(w, 'on')).join('')}</ul>
       ${res.hidden.length ? `<h5 class="ad-gh">${T('Removed', 'Dihapus')}</h5><ul class="ad-inds">${res.hidden.map(w => row(w, 'hid', manage ? `<button type="button" class="ad-mini" data-an="restore" data-w="${w.id}">${T('Restore', 'Pulihkan')}</button>` : `<small>${T('Hidden', 'Disembunyikan')}</small>`)).join('')}</ul>` : ''}
       ${cat ? `<h5 class="ad-gh ad-gh-big">${T('Indicator catalog', 'Katalog indikator')}</h5>${cat}` : ''}
