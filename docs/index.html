@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="js/tailwind-config.js?v=202612151731"></script>
-  <link rel="stylesheet" href="css/styles.css?v=202612151731">
+  <script src="js/tailwind-config.js?v=202612160855"></script>
+  <link rel="stylesheet" href="css/styles.css?v=202612160855">
 </head>
 <body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
 <div id="boot-splash" aria-live="polite"><img src="img/logo-light.svg" alt="Firetable" style="height:38px"><i></i><span>Loading…</span></div>
@@ -668,9 +668,23 @@
       <button type="button" data-action="open-footer-page" data-slug="help-center" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Help Center">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9.5 9a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 3.5m0 3h.01"/></svg>
       </button>
-      <button type="button" data-action="logout" class="w-7 h-7 rounded-full bg-[#166ee1] text-white text-[11px] font-bold flex items-center justify-center cursor-pointer" title="James Carter (Klik untuk Log out)">
-        AF
-      </button>
+      <div class="relative">
+        <button type="button" id="base-user-avatar" data-action="toggle-dropdown" data-target="base-user-dropdown" class="w-7 h-7 rounded-full bg-[#166ee1] text-white text-[11px] font-bold flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-[#166ee1] transition" title="Profile" aria-label="Profile menu" translate="no"></button>
+        <div id="base-user-dropdown" class="dropdown-panel hidden absolute left-full bottom-0 ml-2 w-64 bg-white text-slate-800 rounded-2xl border border-slate-200 shadow-xl py-1.5 z-50 text-xs" style="text-align:left">
+          <div class="px-3.5 py-2 border-b border-slate-100">
+            <div id="base-dropdown-name" translate="no" class="font-bold text-slate-900"></div>
+            <div id="base-dropdown-email" translate="no" class="text-slate-500 truncate"></div>
+            <div id="base-dropdown-role" translate="no" class="hidden text-slate-600 truncate mt-0.5"></div>
+            <button type="button" data-action="open-profile" class="mt-1.5 text-[#166ee1] hover:underline font-semibold cursor-pointer">Edit profile</button>
+          </div>
+          <button type="button" data-action="enter-workspace" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 block cursor-pointer">Beranda Firetable</button>
+          <div class="border-t border-slate-100 my-1"></div>
+          <button type="button" data-action="logout" class="w-full text-left px-3.5 py-2 hover:bg-rose-50 text-rose-600 font-semibold flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -841,40 +855,42 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="js/data.js?v=202612151731"></script>
-  <script src="js/state.js?v=202612151731"></script>
-  <script src="js/footer-pages.js?v=202612151731"></script>
-  <script src="js/i18n.js?v=202612151731"></script>
-  <script src="js/i18n-dict.js?v=202612151731"></script>
-  <script src="js/i18n-footer.js?v=202612151731"></script>
-  <script src="js/email-config.js?v=202612151731"></script>
-  <script src="js/firebase.js?v=202612151731"></script>
-  <script src="js/sharing.js?v=202612151731"></script>
-  <script src="js/editing.js?v=202612151731"></script>
-  <script src="js/routing.js?v=202612151731"></script>
-  <script src="js/auth.js?v=202612151731"></script>
-  <script src="js/utils.js?v=202612151731"></script>
-  <script src="js/date-engine.js?v=202612151731"></script>
-  <script src="js/gdrive-config.js?v=202612151731"></script>
-  <script src="js/gdrive-backup.js?v=202612151731"></script>
-  <script src="js/workspaces.js?v=202612151731"></script>
-  <script src="js/base-customization.js?v=202612151731"></script>
-  <script src="js/templates.js?v=202612151731"></script>
-  <script src="js/landing.js?v=202612151731"></script>
-  <script src="js/dashboard-analytics.js?v=202612151731"></script>
-  <script src="js/base-editor.js?v=202612151731"></script>
-  <script src="js/longtext-editor.js?v=202612151731"></script>
-  <script src="js/field-roles.js?v=202612151731"></script>
-  <script src="js/analytics-engine.js?v=202612151731"></script>
-  <script src="js/field-options.js?v=202612151731"></script>
-  <script src="js/view-tools.js?v=202612151731"></script>
-  <script src="js/field-modal.js?v=202612151731"></script>
-  <script src="js/row-menu.js?v=202612151731"></script>
-  <script src="js/profile.js?v=202612151731"></script>
-  <script src="js/teams.js?v=202612151731"></script>
-  <script src="js/chat.js?v=202612151731"></script>
-  <script src="js/ai.js?v=202612151731"></script>
-  <script src="js/events.js?v=202612151731"></script>
-  <script src="js/main.js?v=202612151731"></script>
+  <script src="js/data.js?v=202612160855"></script>
+  <script src="js/state.js?v=202612160855"></script>
+  <script src="js/footer-pages.js?v=202612160855"></script>
+  <script src="js/i18n.js?v=202612160855"></script>
+  <script src="js/i18n-dict.js?v=202612160855"></script>
+  <script src="js/i18n-footer.js?v=202612160855"></script>
+  <script src="js/email-config.js?v=202612160855"></script>
+  <script src="js/firebase.js?v=202612160855"></script>
+  <script src="js/sharing.js?v=202612160855"></script>
+  <script src="js/editing.js?v=202612160855"></script>
+  <script src="js/routing.js?v=202612160855"></script>
+  <script src="js/auth.js?v=202612160855"></script>
+  <script src="js/utils.js?v=202612160855"></script>
+  <script src="js/date-engine.js?v=202612160855"></script>
+  <script src="js/gdrive-config.js?v=202612160855"></script>
+  <script src="js/gdrive-backup.js?v=202612160855"></script>
+  <script src="js/workspaces.js?v=202612160855"></script>
+  <script src="js/base-customization.js?v=202612160855"></script>
+  <script src="js/templates.js?v=202612160855"></script>
+  <script src="js/landing.js?v=202612160855"></script>
+  <script src="js/dashboard-analytics.js?v=202612160855"></script>
+  <script src="js/base-editor.js?v=202612160855"></script>
+  <script src="js/longtext-editor.js?v=202612160855"></script>
+  <script src="js/field-roles.js?v=202612160855"></script>
+  <script src="js/analytics-engine.js?v=202612160855"></script>
+  <script src="js/analytics-catalog.js?v=202612160855"></script>
+  <script src="js/analytics-dnd.js?v=202612160855"></script>
+  <script src="js/field-options.js?v=202612160855"></script>
+  <script src="js/view-tools.js?v=202612160855"></script>
+  <script src="js/field-modal.js?v=202612160855"></script>
+  <script src="js/row-menu.js?v=202612160855"></script>
+  <script src="js/profile.js?v=202612160855"></script>
+  <script src="js/teams.js?v=202612160855"></script>
+  <script src="js/chat.js?v=202612160855"></script>
+  <script src="js/ai.js?v=202612160855"></script>
+  <script src="js/events.js?v=202612160855"></script>
+  <script src="js/main.js?v=202612160855"></script>
 </body>
 </html>
