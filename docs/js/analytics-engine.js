@@ -444,7 +444,7 @@
         return kpiBody(fmtRp(tot), c.prevRows ? delta(tot, sumMoney(c, c.prevRows)) : '', T('sum of all rows', 'jumlah seluruh baris'), spark(ser.map(b => b.money), '#06b6d4'));
       } },
     { id: 'kpi_money_avg', size: 'kpi', title: c => c.dateF ? T('Average per period', 'Rata-rata per periode') : T('Average per row', 'Rata-rata per baris'),
-      need: c => !!c.moneyF, why: c => T(`Shown because column ${colN(c.moneyF)} is Money`, `Muncul karena kolom ${colN(c.moneyF)} berperan Uang`), miss: () => '',
+      need: c => !!c.moneyF, why: c => T(`Shown because column ${colN(c.moneyF)} is Money`, `Muncul karena kolom ${colN(c.moneyF)} berperan Uang`), miss: () => T('a Currency (money) column', 'kolom Currency (uang)'),
       render: c => {
         const ser = anSeries(c, c.rows);
         const avg = c.dateF && ser.length ? sumMoney(c, c.rows) / ser.length : (c.rows.length ? sumMoney(c, c.rows) / c.rows.length : 0);
@@ -603,7 +603,7 @@
       render: c => anDurBars(c, c.person2F) },
     { id: 'duration_person1', size: 'half', title: c => T('Average duration per ', 'Rata-rata durasi per ') + c.personF.name,
       need: c => !!(c.personF && !c.person2F && c.startF && c.endF) && anDurations(c, c.rows).length > 0, why: c => T(`Compares work days from ${colN(c.startF)} to ${colN(c.endF)} between people in ${colN(c.personF)}`, `Membandingkan hari kerja ${colN(c.startF)} ke ${colN(c.endF)} antar orang di ${colN(c.personF)}`),
-      miss: () => '', render: c => anDurBars(c, c.personF) },
+      miss: () => T('a Person column (only one) plus start and finish Date columns', 'satu kolom Orang plus kolom Tanggal mulai dan selesai'), render: c => anDurBars(c, c.personF) },
     { id: 'top_derivs', size: 'half', title: c => T('Most derivatives: ', 'Turunan terbanyak: ') + c.numberF.name,
       need: c => !!c.numberF && c.rows.some(r => (anNum(r, c.numberF, c.table) || 0) > 0), why: c => T(`Ranks rows by ${colN(c.numberF)} to spot complex or heavily revised work`, `Mengurutkan baris menurut ${colN(c.numberF)} untuk melihat pekerjaan kompleks atau banyak revisi`),
       miss: () => T('a Number column', 'kolom Number'),
@@ -705,7 +705,7 @@
         return `<div class="ad-bars" translate="no">${rows.map(([n, v]) => `<div class="ad-bar"><span class="ad-bn">${esc(n)}</span><div class="ad-track an-grow"><i style="width:${v / mx * 100}%;background:#7c3aed"></i></div><span class="ad-bv">${esc(fmtRp(v))}</span></div>`).join('')}</div>`;
       } },
     { id: 'score_dist', size: 'half', title: c => T('Score distribution', 'Distribusi skor'),
-      need: c => !!c.scoreF && c.rows.some(r => anNum(r, c.scoreF, c.table) !== null), why: c => T(`Shown because column ${colN(c.scoreF)} is a Score`, `Muncul karena kolom ${colN(c.scoreF)} berperan Skor`), miss: () => '',
+      need: c => !!c.scoreF && c.rows.some(r => anNum(r, c.scoreF, c.table) !== null), why: c => T(`Shown because column ${colN(c.scoreF)} is a Score`, `Muncul karena kolom ${colN(c.scoreF)} berperan Skor`), miss: () => T('a Rating or Score column', 'kolom Rating atau Skor'),
       render: c => {
         const items = c.rows.map(r => ({ r, v: anNum(r, c.scoreF, c.table) })).filter(x => x.v !== null);
         const vals = items.map(x => x.v), mx = Math.max(...vals), mn = Math.min(...vals);
