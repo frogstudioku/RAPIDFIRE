@@ -795,8 +795,8 @@
   const anLayoutKey = t => 'ft_an_layout_' + t.id;
   function anLayout(table, manage) {
     const sh = (table.dashboard && table.dashboard.layout) || {};
-    let l = { order: sh.order || [], sizes: sh.sizes || {} };
-    if (!manage) { try { const x = JSON.parse(localStorage.getItem(anLayoutKey(table)) || 'null'); if (x) l = { order: x.order || [], sizes: Object.assign({}, l.sizes, x.sizes || {}) }; } catch {} }
+    let l = { order: [...(sh.order || [])], sizes: Object.assign({}, sh.sizes), colors: Object.assign({}, sh.colors) };   // salinan: perubahan lokal tidak boleh bocor ke data tim
+    if (!manage) { try { const x = JSON.parse(localStorage.getItem(anLayoutKey(table)) || 'null'); if (x) l = { order: x.order || [], sizes: Object.assign({}, l.sizes, x.sizes || {}), colors: Object.assign({}, l.colors, x.colors || {}) }; } catch {} }
     return l;
   }
   function anOrdered(active, table, manage) {
@@ -849,10 +849,11 @@
     const ref = `data-b="${ctx.base.id}" data-t="${ctx.table.id}"`;
     const x = manage ? `<button type="button" class="ad-x" data-an="hide" data-w="${w.id}" ${ref} title="${T('Remove this indicator', 'Hapus indikator ini')}" aria-label="${T('Remove this indicator', 'Hapus indikator ini')}">✕</button>` : '';
     const lay = anLayout(ctx.table, manage), si = lay.sizes[w.id] !== undefined ? lay.sizes[w.id] : anBaseSize(w);
-    const ctrls = `<div class="ad-ctrls"><button type="button" class="ad-drag" data-an-drag title="${T('Drag to move', 'Seret untuk memindah')}" aria-label="${T('Drag to move', 'Seret untuk memindah')}">⠿</button><button type="button" class="ad-sz" data-an="size" data-w="${w.id}" ${ref} title="${T('Change size', 'Ubah ukuran')}" aria-label="${T('Change size', 'Ubah ukuran')}">⇔</button>${x}</div>`;
+    const hex = lay.colors && lay.colors[w.id], tint = hex ? ` style="background:${hex}1f;border-color:${hex};border-top:5px solid ${hex}"` : '';
+    const ctrls = `<div class="ad-ctrls"><button type="button" class="ad-drag" data-an-drag title="${T('Drag to move', 'Seret untuk memindah')}" aria-label="${T('Drag to move', 'Seret untuk memindah')}">⠿</button> <button type="button" class="ad-clr" data-an="color" data-w="${w.id}" ${ref} title="${T('Card color', 'Warna kartu')}" aria-label="${T('Card color', 'Warna kartu')}"><span class="ad-clr-dot" style="background:${hex || 'conic-gradient(#dc2626,#f59e0b,#16a34a,#2563eb,#9333ea,#dc2626)'}"></span></button><button type="button" class="ad-sz" data-an="size" data-w="${w.id}" ${ref} title="${T('Change size', 'Ubah ukuran')}" aria-label="${T('Change size', 'Ubah ukuran')}">⇔</button>${x}</div>`;
     const why = `<p class="ad-why" translate="no">ⓘ ${w.why(ctx)}</p>`;
-    if (w.size === 'kpi') return `<section class="ad-card ${AN_SIZES[si]} ad-kpi" data-wid="${w.id}">${ctrls}<div class="ad-klabel" translate="no">${esc(w.title(ctx))}</div>${body}${why}</section>`;
-    return `<section class="ad-card ${AN_SIZES[si]}" data-wid="${w.id}"><header><h4 translate="no">${esc(w.title(ctx))}</h4></header>${ctrls}${why}${body}</section>`;
+    if (w.size === 'kpi') return `<section class="ad-card ${AN_SIZES[si]} ad-kpi" data-wid="${w.id}"${tint}>${ctrls}<div class="ad-klabel" translate="no">${esc(w.title(ctx))}</div>${body}${why}</section>`;
+    return `<section class="ad-card ${AN_SIZES[si]}" data-wid="${w.id}"${tint}><header><h4 translate="no">${esc(w.title(ctx))}</h4></header>${ctrls}${why}${body}</section>`;
   }
 
   function anPanelCols(ctx, base, table, manage) {
@@ -903,7 +904,7 @@
     const cat = Object.keys(groups).map(g => `<h5 class="ad-gh">${esc(GR[g] || g)} <small>${groups[g].length}</small></h5><ul class="ad-inds">${groups[g].map(w => row(w, 'add', addBtn(w))).join('')}</ul>`).join('');
     const cand = !res.ctx.statusF && manage ? table.fields.find(f => f.type === 'select' && (f.options || []).length >= 2 && (f.options || []).length <= 8 && !f.roleManual) : null;
     const hint = !res.ctx.statusF ? `<div class="ad-note ad-warn">${T('No Status column detected, so status-based indicators (Completed, Still open, Cancelled, Status cards, Overdue…) are unavailable. A Status column is a Single select whose options are work states (To Do, On Progress, Done…), or a Checkbox.', 'Belum ada kolom Status yang dikenali, sehingga indikator berbasis status (Selesai, Masih terbuka, Dibatalkan, Kartu per status, Terlambat…) belum tersedia. Kolom Status adalah Single select yang pilihannya berupa tahap kerja (To Do, On Progress, Done…), atau Checkbox.')}${cand ? ` <button type="button" class="ad-mini" data-an="suggest-status" data-f="${cand.id}">${T('Use', 'Jadikan')} “${esc(cand.name)}” ${T('as Status', 'sebagai Status')}</button>` : ''}</div>` : '';
-    const lay = anLayout(table, manage), hasLay = (lay.order && lay.order.length) || Object.keys(lay.sizes || {}).length;
+    const lay = anLayout(table, manage), hasLay = (lay.order && lay.order.length) || Object.keys(lay.sizes || {}).length || Object.keys(lay.colors || {}).length;
     return `<div class="ad-panel"><h4>${T('Indicators', 'Indikator')} <small>${T(`${res.active.length} active · ${res.available.length} more available`, `${res.active.length} aktif · ${res.available.length} tersedia lagi`)}</small></h4>
       <input type="search" class="ad-search" data-an-search placeholder="${T('Search indicators…', 'Cari indikator…')}" aria-label="${T('Search indicators', 'Cari indikator')}">
       ${hasLay ? `<button type="button" class="ad-mini" data-an="reset-layout">${T('Reset layout', 'Reset tata letak')}</button>` : ''}

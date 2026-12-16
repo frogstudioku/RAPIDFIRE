@@ -11,7 +11,7 @@
       '.ad-ctrls button:hover{background:#eef2ff;color:#166ee1}.ad-ctrls .ad-x:hover{background:#fee2e2;color:#dc2626}' +
       '.ad-drag{cursor:grab!important;touch-action:none}' +
       '#analytics-dynamic .ad-s12{flex:1 1 100%!important}' +
-      '.ad-card header h4{padding-right:96px}.ad-kpi .ad-klabel{padding-right:96px}' +
+      '.ad-card header h4{padding-right:124px}.ad-kpi .ad-klabel{padding-right:124px}' +
       '.ad-ph{border:2px dashed #166ee1;background:rgba(22,110,225,.06);border-radius:16px;box-sizing:border-box}' +
       '.ad-ghost{position:fixed!important;z-index:100001;pointer-events:none;margin:0!important;opacity:.92;box-shadow:0 18px 40px rgba(15,23,42,.28);transform:rotate(1.2deg) scale(1.02);transition:none!important;animation:none!important}' +
       'body.ad-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}' +
@@ -89,3 +89,51 @@
     grid.insertBefore(card, prev ? sib : sib.nextSibling);
     anSaveLayout(card, l => { l.order = [...grid.children].filter(x => x.dataset.wid).map(x => x.dataset.wid); });
   });
+
+
+  // ------------------------------------------------------------ warna kartu
+  const AN_PALETTE = ['#dc2626', '#ea580c', '#f59e0b', '#eab308', '#84cc16', '#16a34a', '#059669', '#0d9488', '#0891b2', '#0ea5e9',
+    '#2563eb', '#4f46e5', '#7c3aed', '#9333ea', '#c026d3', '#db2777', '#e11d48', '#92400e', '#475569', '#0f172a'];
+  function anPlacePalette() {
+    const pop = document.getElementById('an-palette'); if (!pop || !pop._btn || !pop._btn.isConnected) return anClosePalette();
+    const r = pop._btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    if (r.bottom < 0 || r.top > innerHeight) return anClosePalette();                 // tombol sudah di luar layar
+    pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px';
+    pop.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+  }
+  function anClosePalette() { const o = document.getElementById('an-palette'); if (o) o.remove(); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-an="color"]');
+    if (!b) { if (!e.target.closest || !e.target.closest('#an-palette')) anClosePalette(); return; }
+    e.preventDefault();
+    const had = document.getElementById('an-palette'); anClosePalette();
+    if (had && had.dataset.w === b.dataset.w) return;
+    const card = b.closest('.ad-card'), cur = (card.style.borderColor && card.style.borderTopColor) ? card.style.borderTopColor : '';
+    const pop = document.createElement('div');
+    pop.id = 'an-palette'; pop.dataset.w = b.dataset.w; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Card color');
+    pop.innerHTML = `<div class="anp-title">${T('Card color', 'Warna kartu')}</div><div class="anp-grid">${AN_PALETTE.map(h => `<button type="button" class="anp-sw" data-hex="${h}" style="background:${h}" title="${h}" aria-label="${h}"></button>`).join('')}</div><button type="button" class="anp-none" data-hex="">${T('No color', 'Tanpa warna')}</button>`;
+    document.body.appendChild(pop);
+    pop._btn = b; anPlacePalette();
+    pop.addEventListener('click', (ev) => {
+      const sw = ev.target.closest('[data-hex]'); if (!sw) return;
+      const hex = sw.dataset.hex, id = b.dataset.w;
+      anClosePalette();
+      anSaveLayout(b, l => { if (!l.colors) l.colors = {}; if (hex) l.colors[id] = hex; else delete l.colors[id]; });
+    });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') anClosePalette(); });
+  window.addEventListener('scroll', anPlacePalette, { passive: true });
+  window.addEventListener('resize', anPlacePalette);
+
+  (function anPaletteCss() {
+    const st = document.createElement('style');
+    st.textContent = '#an-palette{position:fixed;z-index:100002;width:224px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.22);padding:12px;animation:anp .15s ease-out}' +
+      '@keyframes anp{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}' +
+      '.anp-title{font-size:12px;font-weight:700;color:#334155;margin-bottom:8px}' +
+      '.anp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}' +
+      '.anp-sw{width:32px;height:32px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer;transition:transform .12s}' +
+      '.anp-sw:hover{transform:scale(1.15)}.anp-sw:focus-visible{outline:2px solid #166ee1;outline-offset:2px}' +
+      '.anp-none{margin-top:10px;width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;font-size:12px;font-weight:600;color:#475569;cursor:pointer}.anp-none:hover{background:#eef2ff}' +
+      '.ad-clr-dot{display:block;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #cbd5e1}';
+    document.head.appendChild(st);
+  })();
