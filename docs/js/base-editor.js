@@ -65,6 +65,7 @@
     const canConfig = canConfigureBase(role);
 
     const badge = document.getElementById('base-color-badge');
+    if (typeof renderUserChip === 'function') renderUserChip();
     const titleLabel = document.getElementById('base-title-label');
     const rolePill = document.getElementById('base-role-pill');
     const gdriveLabel = document.getElementById('base-gdrive-label');

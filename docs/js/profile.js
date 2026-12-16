@@ -18,6 +18,18 @@
       chip.style.backgroundSize = 'cover';
       chip.style.backgroundPosition = 'center';
     }
+    // Avatar & menu profil di rail samping editor base
+    const av = document.getElementById('base-user-avatar');
+    if (av) {
+      av.textContent = u.photo ? '' : (u.initials || userInitials(u.name));
+      av.style.backgroundImage = u.photo ? `url("${u.photo}")` : '';
+      av.style.backgroundSize = 'cover'; av.style.backgroundPosition = 'center';
+      av.title = (u.name || '') + (u.email ? ' · ' + u.email : '');
+    }
+    const bn = document.getElementById('base-dropdown-name'), be = document.getElementById('base-dropdown-email'), br = document.getElementById('base-dropdown-role');
+    if (bn) bn.textContent = u.name || '';
+    if (be) be.textContent = u.email || '';
+    if (br) { const l = [u.title, u.team].filter(Boolean).join(' · '); br.textContent = l; br.classList.toggle('hidden', !l); }
     const sub = document.getElementById('dropdown-user-role');
     if (sub) {
       const line = [u.title, u.team].filter(Boolean).join(' · ');
