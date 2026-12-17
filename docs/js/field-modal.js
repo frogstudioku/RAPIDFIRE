@@ -298,8 +298,11 @@
         </form>
         <div class="auth-right">
           <img src="img/icon.svg" alt="" class="auth-flame" draggable="false" aria-hidden="true">
-          <h2 class="auth-welcome">Welcome Back to <span>Firetable</span></h2>
-          <p class="auth-welcome-sub">Your teams, projects, and connected workflows are just one sign-in away.</p>
+          ${signup
+            ? `<h2 class="auth-welcome">Start Building <span>Something Great</span></h2>
+          <p class="auth-welcome-sub">Create your Firetable account and turn the way your team works into a more connected experience.</p>`
+            : `<h2 class="auth-welcome">Welcome Back to <span>Firetable</span></h2>
+          <p class="auth-welcome-sub">Your teams, projects, and connected workflows are just one sign-in away.</p>`}
         </div>
       </div>
     `);

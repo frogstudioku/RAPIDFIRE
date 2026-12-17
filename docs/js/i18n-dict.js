@@ -2759,6 +2759,18 @@
 "Analisis"
 ],
 [
+"Start Building",
+"Mulai Membangun"
+],
+[
+"Something Great",
+"Sesuatu yang Hebat"
+],
+[
+"Create your Firetable account and turn the way your team works into a more connected experience.",
+"Buat akun Firetable Anda dan ubah cara tim Anda bekerja menjadi pengalaman yang lebih terhubung."
+],
+[
 "Language",
 "Bahasa"
 ],
