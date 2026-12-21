@@ -23,10 +23,17 @@
 
   function omniFriendlyError(err) {
     const m = String(err && err.message || err || '');
-    if (/403|PERMISSION_DENIED|Permission denied/i.test(m)) return aiL('Gemini is not enabled for this project yet (403). The owner needs to enable Firebase AI Logic.', 'Gemini belum aktif untuk project ini (error 403). Pemilik project perlu mengaktifkan Firebase AI Logic.');
-    if (/429|quota|RESOURCE_EXHAUSTED/i.test(m)) return aiL('Free Gemini quota is used up for now.', 'Kuota gratis Gemini sedang habis.');
     if (/Batas \d+ pertanyaan|verifikasi email/i.test(m)) return m;
-    return m.replace(/\[.*$/s, '').slice(0, 140) || aiL('error', 'kesalahan');
+    const code = (/\[\s*(\d{3})\s*[^\]]*\]/.exec(m) || [])[1] || (/\b(4\d\d|5\d\d)\b/.exec(m) || [])[1] || '';
+    const detail = ((/\]\s*([^\[{]{3,200})/.exec(m) || [])[1] || '').trim();
+    const sdk = (/\((AI\/[a-z-]+)\)/i.exec(m) || [])[1] || '';
+    let hint = '';
+    if (code === '403') hint = aiL('Access to Gemini was refused. Check that the browser API key allows this website (Application restrictions) and Firebase AI Logic API.', 'Akses ke Gemini ditolak. Cek apakah API key browser mengizinkan situs ini (Application restrictions) dan Firebase AI Logic API.');
+    else if (code === '400') hint = aiL('The API key or request was rejected (400). Check the API key in firebase.js and its restrictions.', 'API key atau permintaan ditolak (400). Cek API key di firebase.js dan pembatasannya.');
+    else if (code === '404') hint = aiL('The model name was not found (404). Change AI_MODEL in js/ai.js.', 'Nama model tidak ditemukan (404). Ganti AI_MODEL di js/ai.js.');
+    else if (code === '429' || /quota|RESOURCE_EXHAUSTED/i.test(m)) hint = aiL('Free Gemini quota is used up for now.', 'Kuota gratis Gemini sedang habis.');
+    else if (/fetch-error|Failed to fetch|NetworkError/i.test(m)) hint = aiL('The browser could not reach Gemini (network, ad-blocker or key referrer restriction).', 'Browser tidak dapat menjangkau Gemini (jaringan, ad-blocker, atau pembatasan referrer pada API key).');
+    return [code && ('HTTP ' + code), sdk, hint || detail || m.slice(0, 120)].filter(Boolean).join(' · ');
   }
 
   function getAiModel() {
@@ -188,11 +195,12 @@
     const code = t => `<code class="px-1.5 py-0.5 rounded bg-black/10 font-mono text-[11px]">${esc(t)}</code>`;
     const ph = (a, b) => [a, b];
     let title, formula, note = '';
-    if (/hari kerja|durasi|networkdays|workdays|tanggal|date|lama/i.test(prompt) && dates.length >= 1) {
-      const end = dates[1] || dates[0], start = dates[0] === end ? { name: 'Tanggal Mulai' } : dates[0];
+    if (/\bhari\b|hari kerja|durasi|networkdays|workdays|tanggal|\bdates?\b|\bdays?\b|lama/i.test(prompt)) {
+      const end = dates[1] || dates[0] || { name: 'Tanggal Selesai' }, start = dates.length < 2 ? { name: 'Tanggal Mulai' } : dates[0];
       title = aiL('Working days between two dates', 'Selisih hari kerja antara dua tanggal');
       formula = `${tk(end)} - ${tk(start)}`;
-      note = aiL('Result is counted in working days (Mon-Fri). Alternative: ', 'Hasil dihitung dalam hari kerja (Senin-Jumat). Alternatif: ') + code(`NETWORKDAYS(${tk(start)}, ${tk(end)})`);
+      note = aiL('Result is counted in working days (Mon-Fri). Alternative: ', 'Hasil dihitung dalam hari kerja (Senin-Jumat). Alternatif: ') + code(`NETWORKDAYS(${tk(start)}, ${tk(end)})`) +
+        (dates.length < 2 ? ' ' + aiL('(This table needs two Date columns; replace the names with yours.)', '(Tabel ini perlu dua kolom Tanggal; ganti nama di rumus dengan nama kolom Anda.)') : '');
     } else if (/diskon/i.test(prompt)) {
       const a = num[0]; title = aiL('Discount 10%', 'Harga setelah diskon 10%');
       formula = `${a ? tk(a) : '{Harga}'} * 0.9`; note = aiL('Change 0.9 for another discount (0.8 = 20% off).', 'Ubah 0.9 untuk diskon lain (0.8 = diskon 20%).');
