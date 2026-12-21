@@ -2771,6 +2771,14 @@
 "Buat akun Firetable Anda dan ubah cara tim Anda bekerja menjadi pengalaman yang lebih terhubung."
 ],
 [
+"Privacy Policy",
+"Kebijakan Privasi"
+],
+[
+"Terms of Service",
+"Ketentuan Layanan"
+],
+[
 "Language",
 "Bahasa"
 ],
