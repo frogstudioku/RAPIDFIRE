@@ -352,7 +352,10 @@
       }
       state.bases = state.bases.filter(b => b.id !== targetId);
       if (!state.bases.length) {
-        state.bases.push(JSON.parse(JSON.stringify(DEFAULT_DATA.bases[0])));
+        const nb = JSON.parse(JSON.stringify(DEFAULT_DATA.bases[0]));
+        // Basis contoh tidak boleh membawa status backup Google Drive palsu.
+        nb.googleDriveBackup = { enabled: false, email: '', sheetName: '', sheetId: '', lastSyncedAt: '', syncCount: 0, logs: [] };
+        state.bases.push(nb);
       }
       if (state.activeBaseId === targetId) {
         state.activeBaseId = state.bases[0].id;
