@@ -2779,6 +2779,10 @@
 "Ketentuan Layanan"
 ],
 [
+"Edit column…",
+"Edit kolom…"
+],
+[
 "Language",
 "Bahasa"
 ],
