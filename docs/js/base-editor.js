@@ -294,9 +294,7 @@
       return `<span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#166ee1] text-white text-[10px] font-bold inline-flex items-center justify-center">${esc(init)}</span><span>${esc(val)}</span></span>`;
     }
     if (field.type === 'attachment') {
-      const files = Array.isArray(val) ? val : [];
-      if (!files.length) return `<span class="opacity-45 text-[11px]">+ Upload file</span>`;
-      return `<div class="flex items-center gap-1.5 overflow-hidden">${files.map(f => `<span class="px-2 py-0.5 rounded bg-[#166ee1]/15 text-[#166ee1] text-[10px] font-semibold truncate">${esc(f.name)}</span>`).join('')}</div>`;
+      return attCellHtml(rec, field, Array.isArray(val) ? val : []);
     }
     if (field.type === 'link') {
       const linked = Array.isArray(val) ? val : [];
