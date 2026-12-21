@@ -194,7 +194,6 @@
     el.className = 'col-menu';
     el.innerHTML = `
       <div class="colm-title" translate="no">${esc(f.name)}</div>
-      ${canConfig ? `${item('edit', 'Edit column…')}<div class="colm-sep"></div>` : ''}
       ${sortable ? `${item('asc', 'Sort ' + a, cur === 'asc')}${item('desc', 'Sort ' + d, cur === 'desc')}${cur ? item('unsort', 'Clear sort') : ''}` : '<div class="colm-note">This column type cannot be sorted.</div>'}
       ${canConfig ? `<div class="colm-sep"></div><div class="colm-sub">Column color</div>
         <div class="fopt-pal colm-pal">
@@ -218,12 +217,6 @@
       const table = getActiveTable();
       const fid = it.dataset.fieldId;
       const k = it.dataset.colm;
-      if (k === 'edit') {
-        closeColMenu();
-        const ef = table.fields.find(x => x.id === fid);
-        if (ef) openFieldModal(ef);
-        return;
-      }
       if (k === 'asc' || k === 'desc') SORT[table.id] = { fieldId: fid, dir: k };
       else if (k === 'unsort') delete SORT[table.id];
       else if (k === 'color') {
