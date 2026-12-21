@@ -231,8 +231,7 @@
                         ${iconHint}${esc(field.name)}
                       </button>
                       ${SORT[table.id] && SORT[table.id].fieldId === field.id ? `<span class="col-sort-ind" title="Sorted">${SORT[table.id].dir === 'desc' ? '↓' : '↑'}</span>` : ''}
-                      <button type="button" data-action="col-menu" data-field-id="${field.id}" title="Sort & color" aria-label="Column menu" class="opacity-70 group-hover:opacity-100 px-1 py-0.5 rounded hover:bg-[#166ee1]/15 text-[10px] shrink-0 cursor-pointer">▾</button>
-                      <button type="button" data-action="edit-field" data-field-id="${field.id}" title="Pengaturan & Tipe Kolom" class="opacity-70 group-hover:opacity-100 px-1 py-0.5 rounded hover:bg-[#166ee1]/15 hover:text-[#166ee1] text-[11px] shrink-0 cursor-pointer">✎</button>
+                      <button type="button" data-action="col-menu" data-field-id="${field.id}" title="Sort & color" aria-label="Column menu" class="col-chev px-1 py-1 rounded hover:bg-[#166ee1]/15 shrink-0 cursor-pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><polyline points="3,7 12,17 21,7"/></svg></button>
                     </div>
                     <div data-action="resize-col" data-field-id="${field.id}" title="Geser untuk mengubah lebar kolom" class="absolute top-0 right-0 w-1.5 h-full cursor-col-resize hover:bg-[#166ee1]"></div>
                   </th>
