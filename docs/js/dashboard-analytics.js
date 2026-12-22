@@ -86,7 +86,7 @@
           id: 'tpl-marcom-tracker',
           badge: '12 Kolom · Hari Kerja Otomatis',
           name: 'Campaign & Marcom Ticket Tracker (12 Kolom)',
-          desc: 'Campaign Name, Brand, Brief (pop-up teks lengkap), Marcom, Status, Nomor Tiket, Turunan, Ticket Accepted, Tanggal, Ticket FA, Komentar & Work Duration (hari kerja dihitung otomatis tanpa Sabtu/Minggu & tanpa angka negatif).',
+          desc: 'Pantau tiket campaign & marcom, status pengerjaan, dan durasi hari kerja otomatis.',
           color: '#ea580c',
           icon: 'ticket'
         },
@@ -103,22 +103,22 @@
           badge: 'Product Ops',
           name: 'Product Launch & Roadmap OKRs',
           desc: 'Pelacakan milestone rilis, pemilik tugas, dan prioritas bintang.',
-          color: '#166ee1',
+          color: '#4f46e5',
           icon: 'rocket'
         }
       ];
       if (typeof INDUSTRY_TEMPLATES !== 'undefined') INDUSTRY_TEMPLATES.forEach(t => templates.push({ id: t.id, badge: t.badge + ' · ' + t.cols.length + ' Kolom', name: t.name, desc: t.desc, color: t.color, icon: t.icon }));
       basesGridEl.innerHTML = templates.map(tpl => `
-        <div class="tpl-card rounded-2xl bg-white border border-slate-200 hover:border-[#166ee1] shadow-2xs flex flex-col justify-between overflow-hidden">
+        <div class="tpl-card rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-col justify-between overflow-hidden" style="--tc:${tpl.color}">
           <div>
-            <div class="tpl-head">
+            <div class="tpl-head" style="background:${tpl.color}">
               <span class="tpl-badge">${esc(tpl.badge)}</span>
               <h3 class="tpl-title">${esc(tpl.name)}</h3>
             </div>
             <p class="text-xs text-slate-500 leading-relaxed p-5 pb-4">${esc(tpl.desc)}</p>
           </div>
           <div class="px-5 pb-5">
-          <button type="button" data-action="use-template" data-tpl-id="${tpl.id}" data-tpl-name="${esc(tpl.name)}" data-tpl-color="${tpl.color}" data-tpl-icon="${tpl.icon}" class="w-full py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-action="use-template" data-tpl-id="${tpl.id}" data-tpl-name="${esc(tpl.name)}" data-tpl-color="${tpl.color}" data-tpl-icon="${tpl.icon}" style="background:${tpl.color}" class="tpl-btn w-full py-2 rounded-xl text-white text-xs font-semibold transition cursor-pointer">
             Gunakan Template Ini →
           </button>
           </div>

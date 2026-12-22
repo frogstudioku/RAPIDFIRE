@@ -11,7 +11,7 @@
   const IND_TONES = ['bg-blue-200 text-blue-900', 'bg-emerald-200 text-emerald-900', 'bg-amber-200 text-amber-900', 'bg-purple-200 text-purple-900', 'bg-rose-200 text-rose-900', 'bg-slate-200 text-slate-800', 'bg-orange-500 text-white', 'bg-green-600 text-white'];
 
   const INDUSTRY_TEMPLATES = [
-    { id: 'tpl-sales', badge: 'Sales', name: 'Sales Pipeline Management', tableName: 'Sales Management', color: '#059669', icon: 'target',
+    { id: 'tpl-sales', badge: 'Sales', name: 'Sales Pipeline Management', tableName: 'Sales Management', color: '#16a34a', icon: 'target',
       desc: 'Lead, nilai deal, tahapan pipeline, jadwal follow-up & peluang closing.', idPrefix: 'LD',
       cols: [
         'Lead Name|t|Nama calon pelanggan', 'Lead ID|an|Identitas lead', 'Company Name|t|Nama perusahaan pelanggan', 'Contact Person|t|Nama kontak pelanggan',
@@ -90,7 +90,7 @@
         'Request Date|d|Tanggal permintaan', 'Required Date|d|Tanggal barang dibutuhkan', 'Approval Status|ss|Status persetujuan|Pending,Approved,Rejected', 'Delivery Status|ss|Status pengiriman|Not Ordered,Ordered,In Transit,Delivered',
         'Purchase Order|att|Dokumen purchase order (file atau link)', 'Comment|lt|Catatan pembelian'
       ] },
-    { id: 'tpl-legal', badge: 'Legal', name: 'Contract & Compliance Management', tableName: 'Legal Management', color: '#334155', icon: 'shield',
+    { id: 'tpl-legal', badge: 'Legal', name: 'Contract & Compliance Management', tableName: 'Legal Management', color: '#1e3a5f', icon: 'shield',
       desc: 'Kontrak, pihak terkait, masa berlaku, perpanjangan, review & kepatuhan.', idPrefix: 'CTR',
       cols: [
         'Contract Name|t|Nama kontrak', 'Contract ID|an|Identitas kontrak', 'Contract Type|ss|Jenis kontrak|Vendor,Client,Employment,NDA,Partnership,Lease', 'Counterparty|t|Pihak yang bekerja sama',
@@ -98,21 +98,21 @@
         'Renewal Date|d|Jadwal perpanjangan', 'Review Status|ss|Status pemeriksaan|Draft,In Review,Reviewed,Revision Needed', 'Compliance Status|ss|Status kepatuhan|Compliant,Non-Compliant,Under Audit',
         'Contract Document|att|Dokumen kontrak', 'Approval Status|ss|Status persetujuan|Pending,Approved,Rejected', 'Comment|lt|Catatan legal'
       ] },
-    { id: 'tpl-logistics', badge: 'Logistics', name: 'Shipment & Inventory Management', tableName: 'Logistics Management', color: '#ea580c', icon: 'truck',
+    { id: 'tpl-logistics', badge: 'Logistics', name: 'Shipment & Inventory Management', tableName: 'Logistics Management', color: '#84cc16', icon: 'truck',
       desc: 'Pengiriman, kurir, estimasi & aktual kedatangan, biaya & nomor pelacakan.', idPrefix: 'SHP',
       cols: [
         'Shipment Name|t|Nama pengiriman', 'Shipment ID|an|Identitas pengiriman', 'Order ID|t|Nomor pesanan', 'Product Name|t|Nama produk', 'Quantity|n|Jumlah barang', 'Origin|t|Lokasi asal', 'Destination|t|Lokasi tujuan',
         'Courier|t|Nama jasa pengiriman', 'Shipping Date|d|Tanggal pengiriman', 'Estimated Arrival|d|Estimasi kedatangan', 'Actual Arrival|d|Tanggal kedatangan aktual', 'Shipping Cost|cur|Biaya pengiriman',
         'Delivery Status|ss|Status pengiriman|Preparing,Shipped,In Transit,Delivered,Returned', 'Tracking Number|t|Nomor pelacakan', 'Comment|lt|Catatan pengiriman'
       ] },
-    { id: 'tpl-admin', badge: 'Administration', name: 'Document & Office Management', tableName: 'Administration Management', color: '#6366f1', icon: 'book',
+    { id: 'tpl-admin', badge: 'Administration', name: 'Document & Office Management', tableName: 'Administration Management', color: '#0ea5e9', icon: 'book',
       desc: 'Arsip dokumen, pemilik, kedaluwarsa, persetujuan & pengarsipan.', idPrefix: 'DOC',
       cols: [
         'Document Name|t|Nama dokumen', 'Document ID|an|Identitas dokumen', 'Document Type|ss|Jenis dokumen|Letter,Invoice,Contract,Report,Policy,Other', 'Department|ss|Divisi pemilik dokumen|Marketing,Sales,Finance,HR,IT,Operations',
         'Document Owner|co|PIC dokumen', 'Description|lt|Deskripsi dokumen', 'Created Date|ct|Tanggal pembuatan', 'Expiry Date|d|Tanggal kedaluwarsa', 'Document Link|url|Link dokumen', 'Attachment|att|File dokumen',
         'Approval Status|ss|Status persetujuan|Pending,Approved,Rejected', 'Archive Status|ss|Status pengarsipan|Active,Archived', 'Last Updated|mt|Tanggal pembaruan terakhir', 'Comment|lt|Catatan administrasi'
       ] },
-    { id: 'tpl-management', badge: 'Management', name: 'Executive & KPI Dashboard', tableName: 'Management Dashboard', color: '#1d4ed8', icon: 'trophy',
+    { id: 'tpl-management', badge: 'Management', name: 'Executive & KPI Dashboard', tableName: 'Management Dashboard', color: '#1e293b', icon: 'trophy',
       desc: 'Objective & key result, target vs aktual, persentase pencapaian otomatis.', idPrefix: 'OBJ',
       cols: [
         'Objective Name|t|Nama tujuan perusahaan', 'Objective ID|an|Identitas objective', 'Department|ss|Divisi terkait|Marketing,Sales,Finance,HR,IT,Operations', 'Key Result|lt|Hasil utama yang ditargetkan',
@@ -120,7 +120,7 @@
         'Achievement|f|Persentase pencapaian (Actual Result ÷ KPI Target × 100)|percent|{Actual Result} / {KPI Target} * 100', 'Reporting Period|ss|Periode pelaporan|Monthly,Quarterly,Semester,Yearly',
         'Start Date|d|Tanggal awal pengukuran', 'End Date|d|Tanggal akhir pengukuran', 'Progress|pct|Progress pencapaian', 'Status|ss|Status objective|On Track,At Risk,Off Track,Achieved', 'Management Notes|lt|Catatan manajemen'
       ] },
-    { id: 'tpl-bizdev', badge: 'Business Development', name: 'Partnership & Growth Management', tableName: 'Business Development Management', color: '#9333ea', icon: 'compass',
+    { id: 'tpl-bizdev', badge: 'Business Development', name: 'Partnership & Growth Management', tableName: 'Business Development Management', color: '#c026d3', icon: 'compass',
       desc: 'Peluang bisnis, calon mitra, tahapan kerja sama, estimasi nilai & follow-up.', idPrefix: 'OPP',
       cols: [
         'Opportunity Name|t|Nama peluang bisnis', 'Opportunity ID|an|Identitas peluang', 'Partner Name|t|Nama calon mitra', 'Company Name|t|Nama perusahaan mitra', 'Contact Person|t|Nama kontak mitra', 'Email|em|Email kontak mitra',
