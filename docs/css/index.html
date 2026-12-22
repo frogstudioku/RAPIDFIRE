@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<script>try{if(localStorage.getItem('firetable.session')==='1')document.documentElement.classList.add('session-pending')}catch(e){}</script>
+<style>#boot-splash{display:none}html.session-pending #boot-splash{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#fff;color:#64748b;font:500 13px Inter,system-ui,sans-serif}html.session-pending #screen-landing{display:none!important}#boot-splash i{width:26px;height:26px;border:3px solid #dbe4f3;border-top-color:#166ee1;border-radius:50%;animation:bootspin .8s linear infinite}@keyframes bootspin{to{transform:rotate(360deg)}}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firetable: Build Enterprise-ready AI Workflows, Apps &amp; Agents</title>
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/tailwind-config.js?v=202612220958"></script>
+  <link rel="stylesheet" href="css/styles.css?v=202612220958">
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+<div id="boot-splash" aria-live="polite"><img src="img/logo-light.svg" alt="Firetable" style="height:38px"><i></i><span>Loading…</span></div>
+
+<!-- ===================================================================== -->
+<!-- GLOBAL TOAST NOTIFICATION (NON-BLOCKING)                              -->
+<!-- ===================================================================== -->
+<div id="toast-container" class="fixed bottom-5 right-5 z-[140] flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- ===================================================================== -->
+<!-- SCREEN 1: FIRETABLER / SPREADSHEET-DATABASE STYLE LANDING HOMEPAGE               -->
+<!-- ===================================================================== -->
+<div id="screen-landing" class="min-h-screen flex flex-col bg-white">
+  <!-- Top Announcement Banner -->
+  <div class="bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#166ee1] text-white text-xs sm:text-sm py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold tracking-wide uppercase">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+        MCP Ready
+      </span>
+      <span class="font-medium">Bring your Firetable data into your AI assistant.</span>
+      <button type="button" data-action="open-footer-page" data-slug="mcp-integrations" class="underline underline-offset-4 font-semibold hover:text-blue-200 inline-flex items-center gap-1 cursor-pointer">
+        <span>Try it now</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Header with Mega-Menus -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-7">
+        <button type="button" data-action="go-landing" class="flex items-center gap-2.5 text-slate-950 font-bold text-xl tracking-tight cursor-pointer" aria-label="Firetable Home">
+          <img src="img/logo-light.svg" alt="Firetable" class="h-9 w-auto" draggable="false" />
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-700">
+          <div class="relative">
+            <button type="button" data-action="toggle-mega" data-menu="mega-platform" class="px-3 py-2 rounded-lg hover:bg-slate-100 inline-flex items-center gap-1.5 cursor-pointer">
+              <span>Platform</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="mega-platform" class="mega-menu-panel hidden absolute left-0 top-full mt-2 w-80 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2.5 z-50">
+              <button type="button" data-action="open-footer-page" data-slug="firetable-platform" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 block">
+                <div class="font-semibold text-slate-900 text-xs">Firetable Platform</div>
+                <div class="text-[11px] text-slate-500">Database relasional &amp; multi-view terpadu</div>
+              </button>
+              <button type="button" data-action="open-footer-page" data-slug="ai-app-building" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 block">
+                <div class="font-semibold text-slate-900 text-xs">AI App Building</div>
+                <div class="text-[11px] text-slate-500">Bangun aplikasi internal instan tanpa coding</div>
+              </button>
+              <button type="button" data-action="open-footer-page" data-slug="ai-agents" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 block">
+                <div class="font-semibold text-slate-900 text-xs">AI Agents</div>
+                <div class="text-[11px] text-slate-500">Otomatiskan brief &amp; analisis di setiap baris</div>
+              </button>
+              <button type="button" data-action="open-footer-page" data-slug="mcp-integrations" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 block">
+                <div class="font-semibold text-slate-900 text-xs">MCP Integrations &amp; HyperDB</div>
+                <div class="text-[11px] text-slate-500">Koneksi MCP &amp; skala jutaan record</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <button type="button" data-action="toggle-mega" data-menu="mega-solutions" class="px-3 py-2 rounded-lg hover:bg-slate-100 inline-flex items-center gap-1.5 cursor-pointer">
+              <span>Solutions</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="mega-solutions" class="mega-menu-panel hidden absolute left-0 top-full mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2.5 z-50">
+              <button type="button" data-action="open-footer-page" data-slug="product" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">Product &amp; Roadmap</button>
+              <button type="button" data-action="open-footer-page" data-slug="marketing" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">Marketing &amp; Kampanye</button>
+              <button type="button" data-action="open-footer-page" data-slug="project-management" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">Project Management</button>
+              <button type="button" data-action="open-footer-page" data-slug="operations" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">Operations</button>
+              <button type="button" data-action="open-footer-page" data-slug="ecommerce" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">Ecommerce &amp; Fair 2026</button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <button type="button" data-action="toggle-mega" data-menu="mega-resources" class="px-3 py-2 rounded-lg hover:bg-slate-100 inline-flex items-center gap-1.5 cursor-pointer">
+              <span>Resources</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="mega-resources" class="mega-menu-panel hidden absolute left-0 top-full mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2.5 z-50">
+              <button type="button" data-action="open-footer-page" data-slug="ai-plays" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">AI Plays</button>
+              <button type="button" data-action="open-footer-page" data-slug="templates" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">Templates</button>
+              <button type="button" data-action="open-footer-page" data-slug="firetable-academy" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">Firetable Academy</button>
+              <button type="button" data-action="open-footer-page" data-slug="api-docs" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-800 block">API Docs &amp; Help Center</button>
+            </div>
+          </div>
+
+          <button type="button" data-action="open-footer-page" data-slug="enterprise" class="px-3 py-2 rounded-lg hover:bg-slate-100 cursor-pointer">Enterprise</button>
+          <button type="button" data-action="open-footer-page" data-slug="pricing" class="px-3 py-2 rounded-lg hover:bg-slate-100 cursor-pointer">Pricing</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="lang-switch " role="group" aria-label="Language"><button type="button" data-action="set-lang" data-lang="en" class="lang-btn" title="English">EN</button><button type="button" data-action="set-lang" data-lang="id" class="lang-btn" title="Bahasa Indonesia">ID</button></div>
+        <button type="button" id="landing-signin-btn" data-action="open-auth-modal" data-mode="signin" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Sign in
+        </button>
+        <button type="button" id="landing-cta-btn" data-action="enter-workspace" class="px-4 py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Get started for free
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-12 sm:pt-20 pb-14 px-4 sm:px-6 bg-gradient-to-b from-slate-50/90 via-white to-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-[#166ee1] text-xs font-semibold mb-5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1"/></svg>
+          <span>AI-Native Connected Apps Platform</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-950 leading-[1.08] mb-6">
+          All Your Workflows Connected in One Workspace
+        </h1>
+        <p class="text-base sm:text-xl text-slate-600 leading-relaxed mb-8">
+          Bring your teams, tools, data, and processes together in one unified platform designed to simplify work and boost productivity.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3.5">
+          <button type="button" data-action="enter-workspace" class="px-6 py-3.5 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-blue-600/20 transition cursor-pointer">
+            Get started for free
+          </button>
+          <button type="button" data-action="open-base" data-base-id="base-ecommerce" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-semibold text-sm sm:text-base transition inline-flex items-center gap-2 cursor-pointer">
+            <span>Buka Live Base (Ecommerce Fair)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ANIMATED SHOWCASE CARD -->
+      <div id="hero-showcase-card" class="relative max-w-5xl mx-auto rounded-2xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/10 overflow-hidden">
+        <div id="hero-sim-cursor" class="sim-cursor absolute z-30 top-20 left-1/3 flex items-start gap-1">
+          <svg class="w-5 h-5 text-slate-950 drop-shadow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l7.5 16 2.8-6.2L20.5 11 4 4z"/>
+          </svg>
+          <span class="px-2 py-0.5 rounded-full bg-[#166ee1] text-white text-[10px] font-semibold shadow">James Carter</span>
+        </div>
+
+        <div class="bg-[#166ee1] text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </div>
+            <div>
+              <div class="font-bold text-sm sm:text-base leading-tight">Q4 Product Launch &amp; Ops</div>
+              <div class="text-[11px] text-blue-100">Connected Base · Live Sync &amp; Core AI</div>
+            </div>
+          </div>
+
+          <div class="flex items-center bg-blue-900/35 p-1 rounded-xl text-xs font-semibold">
+            <button type="button" data-action="hero-tab" data-tab="grid" class="hero-tab-btn px-3 py-1.5 rounded-lg bg-white text-[#166ee1] shadow-sm transition cursor-pointer">Grid</button>
+            <button type="button" data-action="hero-tab" data-tab="kanban" class="hero-tab-btn px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition cursor-pointer">Kanban</button>
+            <button type="button" data-action="hero-tab" data-tab="interface" class="hero-tab-btn px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition cursor-pointer">Interface</button>
+            <button type="button" data-action="hero-tab" data-tab="omni" class="hero-tab-btn px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition cursor-pointer">Core AI</button>
+          </div>
+
+          <button type="button" data-action="open-base" data-base-id="base-q4" class="px-3.5 py-1.5 rounded-lg bg-white text-[#166ee1] hover:bg-blue-50 text-xs font-bold shadow-sm transition cursor-pointer">
+            Open Live Base
+          </button>
+        </div>
+
+        <div id="hero-showcase-body" class="p-4 sm:p-6 bg-slate-50/70 min-h-[270px]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFINITE MARQUEE -->
+  <section class="py-10 border-y border-slate-200/80 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-6 text-center">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-slate-400">TRUSTED BY LEADING TEAMS</p>
+      </div>
+      <div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <div class="marquee-track items-center gap-12 text-slate-400">
+          <div class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-10 4 6 6-8"/></svg><span>veloce</span></div>
+          <div class="flex items-center gap-2.5 font-bold tracking-widest text-sm uppercase"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></svg><span>NORTHSTAR</span></div>
+          <div class="flex items-center gap-2.5 font-extrabold tracking-wider text-base"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M9 8v8m6-8l-6 4 6 4"/></svg><span>KINETIX</span></div>
+          <div class="flex items-center gap-2.5 font-semibold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path stroke-linecap="round" d="M8 14c1.5-3 6.5-3 8 0"/></svg><span>Aeris</span></div>
+          <div class="flex items-center gap-2.5 font-extrabold tracking-widest text-base"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19V5l14 14V5"/></svg><span>NEXA</span></div>
+          <div class="flex items-center gap-2.5 font-bold tracking-widest text-sm uppercase"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 3v2m0 14v2M3 12h2m14 0h2"/></svg><span>SOLARIS</span></div>
+          <div class="flex items-center gap-2.5 font-semibold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 9-8 9-8-9 8-9z"/></svg><span>Lumina</span></div>
+          <div class="flex items-center gap-2.5 font-extrabold tracking-wider text-sm uppercase"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 12h12M4 16h8"/></svg><span>STRATOS</span></div>
+          <div class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17l6-10 4 6 6-8"/></svg><span>veloce</span></div>
+          <div class="flex items-center gap-2.5 font-bold tracking-widest text-sm uppercase"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></svg><span>NORTHSTAR</span></div>
+          <div class="flex items-center gap-2.5 font-extrabold tracking-wider text-base"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M9 8v8m6-8l-6 4 6 4"/></svg><span>KINETIX</span></div>
+          <div class="flex items-center gap-2.5 font-semibold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path stroke-linecap="round" d="M8 14c1.5-3 6.5-3 8 0"/></svg><span>Aeris</span></div>
+          <div class="flex items-center gap-2.5 font-extrabold tracking-widest text-base"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19V5l14 14V5"/></svg><span>NEXA</span></div>
+          <div class="flex items-center gap-2.5 font-bold tracking-widest text-sm uppercase"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 3v2m0 14v2M3 12h2m14 0h2"/></svg><span>SOLARIS</span></div>
+          <div class="flex items-center gap-2.5 font-semibold tracking-tight text-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 9-8 9-8-9 8-9z"/></svg><span>Lumina</span></div>
+          <div class="flex items-center gap-2.5 font-extrabold tracking-wider text-sm uppercase"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 12h12M4 16h8"/></svg><span>STRATOS</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Workflow Pillars + AI Plays -->
+  <section class="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="max-w-2xl mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#166ee1] mb-2">Platform Architecture</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">Empat pilar utama untuk menggerakkan seluruh operasional tim Anda</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+      <div class="p-7 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-lg transition flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono font-bold text-[#166ee1]">01 · AI APP BUILDING</span>
+          <h3 class="text-xl font-bold text-slate-950 mt-2 mb-3">Bangun aplikasi bisnis tanpa menulis kode</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">Ubah spreadsheet statis menjadi database relasional dengan tampilan Grid, Kanban, Kalender, dan Galeri serta 21 tipe kolom fungsional.</p>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button type="button" data-action="open-create-base" class="text-sm font-semibold text-[#166ee1] hover:underline inline-flex items-center gap-1.5 cursor-pointer">
+            <span>Buat Base Instan</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </button>
+          <span class="text-xs text-slate-400">21 Field Types</span>
+        </div>
+      </div>
+
+      <div class="p-7 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-lg transition flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono font-bold text-[#166ee1]">02 · AGENTS AT SCALE</span>
+          <h3 class="text-xl font-bold text-slate-950 mt-2 mb-3">Agen AI yang berjalan langsung di setiap baris</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Simulasikan eksekusi agen AI untuk meringkas status kampanye, mengecek tenggat waktu, dan menghitung alokasi anggaran Rupiah.</p>
+          <div id="landing-agent-status" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-medium mb-4">
+            Status Agen: Siap menganalisis seluruh Base &amp; tabel aktif Anda.
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button type="button" data-action="run-landing-agent" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+            Jalankan Simulasi Agen AI
+          </button>
+          <button type="button" data-action="open-footer-page" data-slug="ai-agents" class="text-xs font-semibold text-[#166ee1] hover:underline cursor-pointer">Pelajari AI Agents</button>
+        </div>
+      </div>
+
+      <div class="p-7 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-lg transition flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono font-bold text-[#166ee1]">03 · MEET CORE AI</span>
+          <h3 class="text-xl font-bold text-slate-950 mt-2 mb-3">Asisten AI kontekstual di dalam ruang kerja Anda</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">Ketik ide aplikasi atau perintah analisis, dan Core AI akan membuatkan Base lengkap atau merangkum data tabel Anda secara langsung.</p>
+          <div class="flex gap-2 mb-4">
+            <input id="landing-omni-prompt" type="text" placeholder="Contoh: Pelacak Kampanye Ramadhan 2026..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#166ee1]">
+            <button type="button" data-action="generate-omni-base" class="px-3.5 py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">Generate</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <span class="text-xs text-slate-500">Terhubung ke MCP &amp; asisten AI</span>
+          <button type="button" data-action="open-footer-page" data-slug="mcp-integrations" class="text-xs font-semibold text-[#166ee1] hover:underline cursor-pointer">Integrasi MCP</button>
+        </div>
+      </div>
+
+      <div class="p-7 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-lg transition flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono font-bold text-[#166ee1]">04 · UNIVERSAL ANALYTICS</span>
+          <h3 class="text-xl font-bold text-slate-950 mt-2 mb-3">Analytics Lintas-Workspace &amp; Base</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">Audit performa seluruh Workspace, Base, dan Tabel secara dinamis—lengkap dengan statistik mata uang Rupiah, beban kerja tim, dan tabel pivot silang.</p>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button type="button" data-action="open-analytics" class="text-sm font-semibold text-[#166ee1] hover:underline inline-flex items-center gap-1.5 cursor-pointer">
+            <span>Buka Analytics</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" data-action="open-footer-page" data-slug="hyperdb" class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer">HyperDB Scale</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Plays Cards -->
+    <div class="border-t border-slate-200 pt-14">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#166ee1] mb-1">AI Plays &amp; Templates</p>
+          <h3 class="text-2xl font-extrabold text-slate-950">Blueprint siap pakai untuk langsung dijalankan</h3>
+        </div>
+        <button type="button" data-action="open-footer-page" data-slug="ai-plays" class="text-xs font-bold text-[#166ee1] hover:underline cursor-pointer">Lihat Semua AI Plays →</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Ecommerce &amp; Retail</span>
+            <h4 class="font-bold text-slate-950 text-base mt-3 mb-2">Ecommerce Fair 2026 Campaign Tracker</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-5">Kelola aset poster, banner 12.12, tiket marcom, dan persetujuan desain bulanan.</p>
+          </div>
+          <button type="button" data-action="open-base" data-base-id="base-ecommerce" class="w-full py-2 rounded-xl bg-white border border-slate-300 hover:border-[#166ee1] text-xs font-semibold text-slate-900 cursor-pointer">Buka Base Ini →</button>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#166ee1] text-[11px] font-bold">Product Ops</span>
+            <h4 class="font-bold text-slate-950 text-base mt-3 mb-2">Q4 Product Launch &amp; Roadmap</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-5">Lacak milestone rilis, pemilik tugas, skor prioritas, dan anggaran kuartalan.</p>
+          </div>
+          <button type="button" data-action="open-base" data-base-id="base-q4" class="w-full py-2 rounded-xl bg-white border border-slate-300 hover:border-[#166ee1] text-xs font-semibold text-slate-900 cursor-pointer">Buka Base Ini →</button>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-bold">Executive BI</span>
+            <h4 class="font-bold text-slate-950 text-base mt-3 mb-2">Universal Cross-Base Analytics</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-5">Gabungkan indikator dari seluruh Workspace &amp; Base menjadi ringkasan KPI instan.</p>
+          </div>
+          <button type="button" data-action="open-analytics" class="w-full py-2 rounded-xl bg-white border border-slate-300 hover:border-[#166ee1] text-xs font-semibold text-slate-900 cursor-pointer">Buka Analytics →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Quote -->
+  <section class="py-16 px-4 sm:px-6 bg-slate-950 text-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-4">Customer Impact</p>
+      <blockquote class="text-xl sm:text-3xl font-semibold leading-snug mb-6">
+        “Firetable memungkinkan tim kreatif, operasional, dan produk kami bergerak dalam satu irama—menghemat puluhan jam koordinasi setiap minggu.”
+      </blockquote>
+      <div class="text-sm text-slate-400 font-medium">Angela Yanes · VP of Operations &amp; Creative Systems</div>
+    </div>
+  </section>
+
+  <!-- 5-COLUMN FOOTER (ALL 25 LINKS) -->
+  <footer id="main-footer" class="bg-white border-t border-slate-200 pt-16 pb-14 px-4 sm:px-6 mt-auto">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10 pb-14 border-b border-slate-200">
+        <div>
+          <h4 class="text-xs font-bold tracking-wider uppercase text-slate-950 mb-4">PLATFORM</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#page/firetable-platform" data-action="open-footer-page" data-slug="firetable-platform" class="hover:text-[#166ee1] transition">Firetable Platform</a></li>
+            <li><a href="#page/ai-app-building" data-action="open-footer-page" data-slug="ai-app-building" class="hover:text-[#166ee1] transition">AI App Building</a></li>
+            <li><a href="#page/ai-agents" data-action="open-footer-page" data-slug="ai-agents" class="hover:text-[#166ee1] transition">AI Agents</a></li>
+            <li><a href="#page/mcp-integrations" data-action="open-footer-page" data-slug="mcp-integrations" class="hover:text-[#166ee1] transition">MCP Integrations</a></li>
+            <li><a href="#page/hyperdb" data-action="open-footer-page" data-slug="hyperdb" class="hover:text-[#166ee1] transition">HyperDB</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold tracking-wider uppercase text-slate-950 mb-4">SOLUTIONS</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#page/product" data-action="open-footer-page" data-slug="product" class="hover:text-[#166ee1] transition">Product</a></li>
+            <li><a href="#page/marketing" data-action="open-footer-page" data-slug="marketing" class="hover:text-[#166ee1] transition">Marketing</a></li>
+            <li><a href="#page/project-management" data-action="open-footer-page" data-slug="project-management" class="hover:text-[#166ee1] transition">Project Management</a></li>
+            <li><a href="#page/operations" data-action="open-footer-page" data-slug="operations" class="hover:text-[#166ee1] transition">Operations</a></li>
+            <li><a href="#page/ecommerce" data-action="open-footer-page" data-slug="ecommerce" class="hover:text-[#166ee1] transition">Ecommerce</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold tracking-wider uppercase text-slate-950 mb-4">RESOURCES</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#page/ai-plays" data-action="open-footer-page" data-slug="ai-plays" class="hover:text-[#166ee1] transition">AI Plays</a></li>
+            <li><a href="#page/templates" data-action="open-footer-page" data-slug="templates" class="hover:text-[#166ee1] transition">Templates</a></li>
+            <li><a href="#page/builders-breakthroughs" data-action="open-footer-page" data-slug="builders-breakthroughs" class="hover:text-[#166ee1] transition">Builders &amp; Breakthroughs</a></li>
+            <li><a href="#page/customer-stories" data-action="open-footer-page" data-slug="customer-stories" class="hover:text-[#166ee1] transition">Customer Stories</a></li>
+            <li><a href="#page/blog" data-action="open-footer-page" data-slug="blog" class="hover:text-[#166ee1] transition">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold tracking-wider uppercase text-slate-950 mb-4">LEARN</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#page/firetable-academy" data-action="open-footer-page" data-slug="firetable-academy" class="hover:text-[#166ee1] transition">Firetable Academy</a></li>
+            <li><a href="#page/certification" data-action="open-footer-page" data-slug="certification" class="hover:text-[#166ee1] transition">Certification</a></li>
+            <li><a href="#page/help-center" data-action="open-footer-page" data-slug="help-center" class="hover:text-[#166ee1] transition">Help Center</a></li>
+            <li><a href="#page/api-docs" data-action="open-footer-page" data-slug="api-docs" class="hover:text-[#166ee1] transition">API Docs</a></li>
+            <li><a href="#page/community" data-action="open-footer-page" data-slug="community" class="hover:text-[#166ee1] transition">Community</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold tracking-wider uppercase text-slate-950 mb-4">COMPANY</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#page/about" data-action="open-footer-page" data-slug="about" class="hover:text-[#166ee1] transition">About</a></li>
+            <li><a href="#page/careers" data-action="open-footer-page" data-slug="careers" class="hover:text-[#166ee1] transition">Careers</a></li>
+            <li><a href="#page/enterprise" data-action="open-footer-page" data-slug="enterprise" class="hover:text-[#166ee1] transition">Enterprise</a></li>
+            <li><a href="#page/pricing" data-action="open-footer-page" data-slug="pricing" class="hover:text-[#166ee1] transition">Pricing</a></li>
+            <li><a href="#page/security" data-action="open-footer-page" data-slug="security" class="hover:text-[#166ee1] transition">Security</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="flex items-center gap-2 font-semibold text-slate-800">
+          <img src="img/logo-light.svg" alt="Firetable" class="h-8 w-auto" draggable="false" />
+          <span>Connected Workspace © 2026</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <button type="button" data-action="open-footer-page" data-slug="security" class="hover:text-slate-900 cursor-pointer">Privacy &amp; Security</button>
+          <button type="button" data-action="open-footer-page" data-slug="privacy" class="hover:text-slate-900 cursor-pointer">Privacy Policy</button>
+          <button type="button" data-action="open-footer-page" data-slug="terms" class="hover:text-slate-900 cursor-pointer">Terms of Service</button>
+          <button type="button" data-action="open-footer-page" data-slug="pricing" class="hover:text-slate-900 cursor-pointer">Plans &amp; Pricing</button>
+          <button type="button" data-action="enter-workspace" class="text-[#166ee1] font-semibold hover:underline cursor-pointer">Launch Workspace →</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================================================================== -->
+<!-- SCREEN 2A: FOOTER SUB-PAGE VIEW                                       -->
+<!-- ===================================================================== -->
+<div id="screen-footer-page" class="hidden min-h-screen bg-white text-slate-900 flex flex-col">
+  <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+    <div class="flex items-center gap-3">
+    <div class="lang-switch " role="group" aria-label="Language"><button type="button" data-action="set-lang" data-lang="en" class="lang-btn" title="English">EN</button><button type="button" data-action="set-lang" data-lang="id" class="lang-btn" title="Bahasa Indonesia">ID</button></div>
+      <button type="button" data-action="go-landing" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer">
+        <span>← Beranda</span>
+      </button>
+      <span id="subpage-category-badge" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#166ee1] text-[11px] font-bold uppercase tracking-wider">PLATFORM</span>
+    </div>
+    <button type="button" data-action="enter-workspace" class="px-4 py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">
+      Buka Workspace →
+    </button>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 flex-1 w-full">
+    <div class="max-w-3xl">
+      <p id="subpage-eyebrow" class="text-xs font-bold tracking-widest uppercase text-[#166ee1] mb-3"></p>
+      <h1 id="subpage-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-tight mb-6"></h1>
+      <p id="subpage-lead" class="text-base sm:text-xl text-slate-600 leading-relaxed mb-8"></p>
+      <div class="flex flex-wrap items-center gap-3 mb-14">
+        <button type="button" id="subpage-primary-cta" data-action="run-subpage-cta" class="px-6 py-3.5 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"></button>
+        <button type="button" data-action="open-analytics" class="px-6 py-3.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-sm transition inline-flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+          <span>Analytics</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="subpage-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-10 border-t border-slate-200"></div>
+
+    <div class="mt-16 pt-10 border-t border-slate-200">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Jelajahi Semua 25 Halaman Footer</div>
+      <div id="subpage-quick-pills" class="flex flex-wrap gap-2"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ===================================================================== -->
+<!-- SCREEN 2B: FIRETABLE HOME DASHBOARD (WORKSPACE, ROLE & GOOGLE DRIVE)    -->
+<!-- ===================================================================== -->
+<div id="screen-home" class="hidden min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+  <header id="home-top-header" class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-3 sticky top-0 z-30">
+    <div class="flex items-center gap-3">
+      <button type="button" data-action="go-landing" class="flex items-center gap-2 font-bold text-slate-950 text-lg cursor-pointer" title="Kembali ke Firetable.app">
+        <img src="img/logo-light.svg" alt="Firetable" class="h-8 w-auto" draggable="false" />
+      </button>
+    </div>
+
+    <div class="flex-1 max-w-md">
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+        <input id="home-search-input" type="text" placeholder="Cari workspace, base, atau template... (⌘K)" class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-100 border border-transparent focus:bg-white focus:border-slate-300 text-xs sm:text-sm focus:outline-none">
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div class="lang-switch " role="group" aria-label="Language"><button type="button" data-action="set-lang" data-lang="en" class="lang-btn" title="English">EN</button><button type="button" data-action="set-lang" data-lang="id" class="lang-btn" title="Bahasa Indonesia">ID</button></div>
+      <button type="button" data-action="open-workspace-invite" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer">
+        <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.25"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.9a3.25 3.25 0 010 6.2"/><path d="M18 14.3c1.7.7 3 2.3 3 5.2"/></svg><span>Undang &amp; Role</span></span>
+      </button>
+
+      <div class="relative">
+        <button type="button" data-action="toggle-dropdown" data-target="home-user-dropdown" class="flex items-center gap-2 p-1 pr-2.5 rounded-full hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+          <span id="home-user-initials" class="w-7 h-7 rounded-full bg-[#166ee1] text-white text-xs font-bold flex items-center justify-center">AF</span>
+          <span id="home-user-name" translate="no" class="hidden sm:inline text-xs font-semibold text-slate-700">James Carter</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="home-user-dropdown" class="dropdown-panel hidden absolute right-0 mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-xl py-1.5 z-50 text-xs">
+          <div class="px-3.5 py-2 border-b border-slate-100">
+            <div id="dropdown-user-name" translate="no" class="font-bold text-slate-900">James Carter</div>
+            <div id="dropdown-user-email" class="text-slate-500 truncate">james@workspace-pro.com</div>
+            <div id="dropdown-user-role" translate="no" class="hidden text-slate-600 truncate mt-0.5"></div>
+            <button type="button" data-action="open-profile" class="mt-1.5 text-[#166ee1] hover:underline font-semibold cursor-pointer">Edit profile</button>
+          </div>
+          <button type="button" data-action="open-workspace-invite" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-semibold block cursor-pointer">Kelola Undangan &amp; Role Workspace</button>
+          <button type="button" data-action="go-landing" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 block cursor-pointer">Beranda Firetable.app</button>
+          <button type="button" data-action="open-analytics" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 block cursor-pointer">Analytics</button>
+          <div class="border-t border-slate-100 my-1"></div>
+          <button type="button" data-action="logout" class="w-full text-left px-3.5 py-2 hover:bg-rose-50 text-rose-600 font-semibold flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- Left Sidebar (Rata Kiri / Left-Aligned) -->
+    <aside class="w-64 bg-white border-r border-slate-200 p-3 flex flex-col justify-between shrink-0 overflow-y-auto custom-scroll">
+      <div class="space-y-1 text-left">
+        <button type="button" data-action="set-home-filter" data-filter="all" class="home-nav-btn w-full flex items-center justify-start gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-left bg-blue-50 text-[#166ee1] cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="truncate">Home</span>
+        </button>
+        <button type="button" data-action="set-home-filter" data-filter="starred" class="home-nav-btn w-full flex items-center justify-start gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-left text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 3z"/></svg>
+          <span class="truncate">Starred</span>
+        </button>
+        <button type="button" data-action="set-home-filter" data-filter="shared" class="home-nav-btn w-full flex items-center justify-start gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-left text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 20v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <span class="truncate">Shared</span>
+        </button>
+        <button type="button" data-action="set-home-filter" data-filter="templates" class="home-nav-btn w-full flex items-center justify-start gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-left text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="truncate">Templates and apps</span>
+        </button>
+        <button type="button" data-action="set-home-filter" data-filter="analytics" class="home-nav-btn w-full flex items-center justify-start gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-left text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          <svg class="w-4 h-4 text-[#166ee1] shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+          <span class="truncate">Analytics</span>
+          <span class="ml-auto px-1.5 py-0.5 text-[10px] rounded-full bg-blue-100 text-[#166ee1] font-bold">BI</span>
+        </button>
+
+        <div class="pt-4 pb-1 px-3 flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Workspaces</span>
+          <button type="button" data-action="open-create-workspace" class="p-1 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer" title="Buat Workspace Baru">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div id="home-workspaces-list" class="space-y-1 text-left"></div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 space-y-2">
+        <button type="button" data-action="open-create-base" class="w-full py-2.5 px-3 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          <span>Create Base</span>
+        </button>
+        <button type="button" data-action="logout" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Pane -->
+    <main class="flex-1 p-5 sm:p-8 overflow-y-auto custom-scroll">
+      <div id="home-standard-pane" class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h1 id="home-heading" class="text-2xl font-extrabold text-slate-950">Home Workspace</h1>
+              <span id="home-active-role-badge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#166ee1] text-[11px] font-bold">Creator</span>
+              <button type="button" id="home-ws-rename-btn" data-action="open-rename-workspace" class="hidden p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 hover:text-[#166ee1] cursor-pointer" title="Rename workspace" aria-label="Rename workspace">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17l-1 3z"/><path d="M14.5 7.5l3 3"/></svg>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">Kelola Workspace, undang anggota dengan role akses, aktifkan backup Google Sheet ke Google Drive, atau buka Base.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="open-teams" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10.5" r="2"/><path d="M5.5 17c.4-1.7 1.8-2.7 3.5-2.7s3.1 1 3.5 2.7"/><path d="M15 9.5h3.5M15 13h3.5"/></svg>
+              <span>Teams</span>
+            </button>
+            <button type="button" id="home-chat-btn" data-action="open-chat" class="hidden px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-3.6A8 8 0 1120 12z"/><path d="M9 11h6M9 14h4"/></svg>
+              <span>Chat</span>
+            </button>
+            <button type="button" data-action="open-workspace-invite" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.25"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.9a3.25 3.25 0 010 6.2"/><path d="M18 14.3c1.7.7 3 2.3 3 5.2"/></svg><span>Undang User</span></span>
+            </button>
+            <button type="button" data-action="set-home-filter" data-filter="analytics" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 inline-flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+              <span>Analytics</span>
+            </button>
+            <button type="button" id="home-create-base-btn" data-action="open-create-base" class="px-4 py-2 rounded-xl bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">
+              + Create Base
+            </button>
+          </div>
+        </div>
+
+        <div id="home-bases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Analytics View -->
+      <div id="home-analytics-pane" class="hidden max-w-6xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#166ee1] mb-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+              <span>Universal Data Intelligence</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-950">Analytics</h1>
+            <p class="text-xs sm:text-sm text-slate-500">Analisis dinamis lintas-Workspace, Base, dan Tabel secara real-time.</p>
+          </div>
+          <button type="button" data-action="set-home-filter" data-filter="all" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+            ← Kembali ke Daftar Base
+          </button>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Workspace</label>
+            <select id="analytics-ws-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Base</label>
+            <select id="analytics-base-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Tabel</label>
+            <select id="analytics-table-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Kelompokkan Pivot</label>
+            <select id="analytics-pivot-group" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50">
+              <option value="status">Berdasarkan Status</option>
+              <option value="collaborator">Berdasarkan PIC / Kolaborator</option>
+              <option value="table">Berdasarkan Nama Tabel</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="analytics-dynamic" class="space-y-4"></div>
+        <div id="analytics-kpi-row" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="analytics-panels" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+          <div class="mb-4">
+            <h3 class="text-sm font-bold text-slate-950">Tabel Pivot Dinamis Lintas-Kolom</h3>
+            <p id="analytics-pivot-subtitle" class="text-xs text-slate-500">Agregasi otomatis jumlah record dan metrik aktual sesuai kolom yang tersedia di tabel.</p>
+          </div>
+          <div id="analytics-pivot-container" class="overflow-x-auto"></div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-950">Laporan Analisis Lengkap Berdasarkan Data Tabel &amp; Baris</h3>
+              <p class="text-xs text-slate-500">Ringkasan audit otomatis tiap tabel serta rincian lengkap seluruh kolom dan baris yang tercatat.</p>
+            </div>
+            <span id="analytics-schema-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold"></span>
+          </div>
+          <div id="analytics-detailed-report" class="space-y-5"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- SCREEN 3: INSIDE BASE EDITOR (DARK DEFAULT & LIGHT MODE)              -->
+<!-- ===================================================================== -->
+<div id="screen-base" class="hidden h-screen flex overflow-hidden select-none">
+  <div id="base-icon-rail" class="w-11 shrink-0 border-r flex flex-col items-center justify-between py-3 z-30">
+    <div class="flex flex-col items-center gap-3">
+      <button type="button" data-action="enter-workspace" class="p-1.5 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Back to Firetable Home">
+        <img src="img/icon.svg" alt="Firetable" class="w-5 h-6 object-contain" draggable="false" />
+      </button>
+      <button type="button" data-action="toggle-omni-drawer" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Core AI Assistant">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1"/></svg>
+      </button>
+      <button type="button" data-action="toggle-base-theme" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Ganti Tema Gelap / Terang">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg>
+      </button>
+      <button type="button" data-action="open-analytics-from-base" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Analytics">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center gap-3">
+      <button type="button" data-action="open-footer-page" data-slug="help-center" class="p-2 rounded-lg hover:bg-black/10 transition cursor-pointer" title="Help Center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9.5 9a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 3.5m0 3h.01"/></svg>
+      </button>
+      <div class="relative">
+        <button type="button" id="base-user-avatar" data-action="toggle-dropdown" data-target="base-user-dropdown" class="w-7 h-7 rounded-full bg-[#166ee1] text-white text-[11px] font-bold flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-[#166ee1] transition" title="Profile" aria-label="Profile menu" translate="no"></button>
+        <div id="base-user-dropdown" class="dropdown-panel hidden absolute left-full bottom-0 ml-2 w-64 bg-white text-slate-800 rounded-2xl border border-slate-200 shadow-xl py-1.5 z-50 text-xs" style="text-align:left">
+          <div class="px-3.5 py-2 border-b border-slate-100">
+            <div id="base-dropdown-name" translate="no" class="font-bold text-slate-900"></div>
+            <div id="base-dropdown-email" translate="no" class="text-slate-500 truncate"></div>
+            <div id="base-dropdown-role" translate="no" class="hidden text-slate-600 truncate mt-0.5"></div>
+            <button type="button" data-action="open-profile" class="mt-1.5 text-[#166ee1] hover:underline font-semibold cursor-pointer">Edit profile</button>
+          </div>
+          <button type="button" data-action="enter-workspace" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 block cursor-pointer">Beranda Firetable</button>
+          <div class="border-t border-slate-100 my-1"></div>
+          <button type="button" data-action="logout" class="w-full text-left px-3.5 py-2 hover:bg-rose-50 text-rose-600 font-semibold flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Base Workspace -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+    <div id="base-top-bar" class="h-12 border-b px-3 sm:px-4 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" id="base-color-badge" data-action="open-customize-base" title="Ubah Ikon, Warna & Pengaturan Base" class="w-7 h-7 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 hover:ring-2 hover:ring-offset-1 hover:ring-[#166ee1] transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </button>
+        <button type="button" data-action="open-customize-base" class="font-bold text-sm truncate hover:text-[#166ee1] transition cursor-pointer text-left">
+          <span id="base-title-label">ECOMMERCE-HARBOR-BRAND EXPO 2026</span>
+        </button>
+        <span id="base-role-pill" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-blue-500/15 text-[#166ee1] text-[10px] font-bold shrink-0">Creator</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-1 text-xs font-semibold">
+        <button type="button" data-action="set-base-view" data-view="grid" class="px-3 py-1.5 rounded-lg bg-[#166ee1]/15 text-[#166ee1] cursor-pointer">Data</button>
+        <button type="button" data-action="notify" data-msg="Automations aktif: Rumus formula, hari kerja & backup Google Sheet siap" class="px-3 py-1.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer">Automations</button>
+        <button type="button" data-action="set-base-view" data-view="gallery" class="px-3 py-1.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer">Interfaces</button>
+        <button type="button" data-action="open-public-form" class="px-3 py-1.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer">Forms</button>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="base-gdrive-btn" data-action="open-gdrive-backup" class="px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer" title="Atur Backup Otomatis Google Drive (Google Sheet)">
+          <svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M13.2,39H24.35l-7.8-13.5H11.1L8.2,30.45q-0.75,1.3-0.75,2.82T8.2,36.12t2.1,2.1T13.2,39ZM24,32.3l3.95-6.8H20l4,6.8ZM12.8,22.5H29.7l2.7-4.7l-3.45-5.95q-0.75-1.3-2.06-2.08T24,9q-1.55,0-2.88,0.75T19,11.85L12.8,22.5ZM25.7,42H13.2q-2.38,0-4.42-1.17T5.57,37.6T4.4,33.25T5.55,28.9L16.4,10.35q1.2-2.05,3.2-3.2T23.98,6t4.4,1.16t3.18,3.19L40.4,25.5q-0.87-0.09-1.76-0.12T36.9,25.45l-2.75-4.7L29.3,29.1q-1.9,1.8-2.97,4.25t-1.08,5.3q0,0.85,0.1,1.7T25.7,42ZM37,46V40H31V37h6V31h3v6h6v3H40v6H37ZM34.15,20.75Z"/></svg>
+          <span id="base-gdrive-label" class="hidden sm:inline">Google Drive Backup</span>
+        </button>
+        <button type="button" data-action="open-analytics-from-base" class="px-2.5 py-1 rounded-lg border border-current/20 text-xs font-semibold inline-flex items-center gap-1 hover:bg-black/5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+          <span class="hidden sm:inline">Analytics</span>
+        </button>
+        <button type="button" data-action="undo" class="p-1.5 rounded-lg hover:bg-black/10 cursor-pointer" title="Undo (Ctrl+Z)" aria-label="Undo">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3"/></svg>
+        </button>
+        <button type="button" data-action="redo" class="p-1.5 rounded-lg hover:bg-black/10 cursor-pointer" title="Redo (Ctrl+Y)" aria-label="Redo">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3"/></svg>
+        </button>
+        <button type="button" data-action="manual-save" class="px-2.5 py-1 rounded-lg border border-current/20 text-xs font-semibold inline-flex items-center gap-1 hover:bg-black/5 cursor-pointer" title="Simpan (Ctrl+S)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>
+          <span class="hidden sm:inline">Simpan</span>
+        </button>
+        <button type="button" data-action="open-workspace-invite" class="px-3 py-1 rounded-lg bg-[#166ee1] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">
+          Share
+        </button>
+      </div>
+    </div>
+
+    <!-- Table Tabs Bar -->
+    <div id="base-table-tabs-bar" class="h-9 border-b px-2 flex items-center justify-between gap-2 shrink-0 overflow-x-auto custom-scroll">
+      <div id="table-tabs-list" class="flex items-center gap-1 h-full"></div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" id="add-table-btn" data-action="add-table" class="px-2.5 py-1 rounded-md text-xs font-semibold hover:bg-black/10 inline-flex items-center gap-1 cursor-pointer" title="Tambah Tabel Baru">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          <span class="hidden sm:inline">Add table</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- View & Field Toolbar -->
+    <div id="base-view-toolbar" class="h-10 border-b px-3 flex items-center justify-between gap-2 shrink-0 text-xs overflow-x-auto custom-scroll">
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-action="set-base-view" data-view="grid" class="view-switch-btn px-2.5 py-1 rounded-md font-semibold bg-[#166ee1]/15 text-[#166ee1] cursor-pointer">Grid</button>
+        <button type="button" data-action="set-base-view" data-view="kanban" class="view-switch-btn px-2.5 py-1 rounded-md font-semibold opacity-75 hover:opacity-100 cursor-pointer">Kanban</button>
+        <button type="button" data-action="set-base-view" data-view="calendar" class="view-switch-btn px-2.5 py-1 rounded-md font-semibold opacity-75 hover:opacity-100 cursor-pointer">Calendar</button>
+        <button type="button" data-action="set-base-view" data-view="gallery" class="view-switch-btn px-2.5 py-1 rounded-md font-semibold opacity-75 hover:opacity-100 cursor-pointer">Gallery</button>
+        <span class="opacity-30">|</span>
+        <button type="button" id="toolbar-add-field-btn" data-action="open-add-field" class="px-2.5 py-1 rounded-md font-semibold hover:bg-black/10 inline-flex items-center gap-1 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          <span>Tambah Kolom</span>
+        </button>
+        <button type="button" id="toolbar-add-record-btn" data-action="add-record" class="px-2.5 py-1 rounded-md font-semibold hover:bg-black/10 inline-flex items-center gap-1 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          <span>Tambah Baris</span>
+        </button>
+        <button type="button" data-vt="hide" class="vt-btn px-2 py-1 rounded-md font-semibold hover:bg-black/10 inline-flex items-center gap-1 cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3.2 3.7M6.6 7.6A16 16 0 0 0 2.5 12S6 18 12 18a9.6 9.6 0 0 0 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span>Hide fields</span><span class="vt-count hidden"></span></button>
+        <button type="button" data-vt="filter" class="vt-btn px-2 py-1 rounded-md font-semibold hover:bg-black/10 inline-flex items-center gap-1 cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filter</span><span class="vt-count hidden"></span></button>
+        <button type="button" data-vt="group" class="vt-btn px-2 py-1 rounded-md font-semibold hover:bg-black/10 inline-flex items-center gap-1 cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><span>Group</span><span class="vt-count hidden"></span></button>
+        <button type="button" data-vt="sort" class="vt-btn px-2 py-1 rounded-md font-semibold hover:bg-black/10 inline-flex items-center gap-1 cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16m0 0-3-3m3 3 3-3M16 20V4m0 0-3 3m3-3 3 3"/></svg><span>Sort</span><span class="vt-count hidden"></span></button>
+        <button type="button" data-vt="color" class="vt-btn px-2 py-1 rounded-md font-semibold hover:bg-black/10 inline-flex items-center gap-1 cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/></svg><span>Color</span><span class="vt-count hidden"></span></button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input id="base-search-input" type="text" placeholder="Cari baris..." class="w-32 sm:w-44 px-2.5 py-1 rounded-md border border-current/20 bg-transparent text-xs focus:outline-none">
+      </div>
+    </div>
+
+    <!-- Main Data Canvas + Core AI Drawer -->
+    <div class="flex-1 flex overflow-hidden relative">
+      <div id="base-data-canvas" class="flex-1 overflow-auto custom-scroll relative pb-14"></div>
+
+      <div class="fixed bottom-10 left-16 z-30 flex items-center rounded-full shadow-lg border border-slate-300/60 bg-white text-slate-900 overflow-hidden text-xs font-semibold">
+        <button type="button" data-action="add-record" class="px-3.5 py-1.5 hover:bg-slate-100 inline-flex items-center gap-1 cursor-pointer" title="Tambah Baris Baru">
+          <svg class="w-3.5 h-3.5 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <span class="h-4 w-px bg-slate-200"></span>
+        <button type="button" data-action="toggle-omni-drawer" class="px-3.5 py-1.5 hover:bg-slate-100 inline-flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1"/></svg>
+          <span>Add...</span>
+        </button>
+      </div>
+
+      <aside id="omni-ai-drawer" class="hidden w-80 border-l p-4 flex flex-col justify-between shrink-0 overflow-y-auto custom-scroll">
+        <div>
+          <div class="flex items-center justify-between pb-3 border-b border-current/15 mb-3">
+            <div class="flex items-center gap-2 font-bold text-sm">
+              <svg class="w-4 h-4 text-[#166ee1]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1"/></svg>
+              <span>Core AI Assistant</span>
+            </div>
+            <button type="button" data-action="close-omni-drawer" class="p-1 rounded hover:bg-black/10 cursor-pointer">✕</button>
+          </div>
+          <div id="omni-chat-feed" class="space-y-2.5 text-xs mb-4">
+            <div class="p-3 rounded-xl bg-[#166ee1]/10 border border-[#166ee1]/20">
+              Halo! Saya siap meringkas data tabel aktif, menghitung total anggaran Rupiah, atau menambahkan baris kampanye baru.
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2 pt-3 border-t border-current/15">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-action="omni-preset" data-prompt="Ringkas status & anggaran tabel ini" class="px-2.5 py-1 rounded-lg border border-current/20 text-[11px] hover:bg-black/5 cursor-pointer">Ringkas Tabel</button>
+            <button type="button" data-action="omni-preset" data-prompt="Tambahkan contoh kampanye baru" class="px-2.5 py-1 rounded-lg border border-current/20 text-[11px] hover:bg-black/5 cursor-pointer">+ Tambah Baris AI</button>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="omni-drawer-input" type="text" maxlength="1000" placeholder="Tanya Core AI..." class="flex-1 px-3 py-1.5 rounded-lg border border-current/20 bg-transparent text-xs">
+            <button type="button" data-action="submit-omni-drawer" class="px-3 py-1.5 rounded-lg bg-[#166ee1] text-white text-xs font-semibold cursor-pointer">Kirim</button>
+          </div>
+          <p class="text-[10px] opacity-60 leading-snug">Pertanyaan dan data tabel aktif (maks. 40 baris) dikirim ke Google Gemini. Jawaban AI bisa keliru, periksa kembali.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div id="base-footer-bar" class="h-7 border-t px-3 flex items-center justify-between text-[11px] shrink-0 gap-2">
+      <div id="base-record-summary" class="truncate">0 records</div>
+      <div id="base-gdrive-status" class="truncate font-medium text-emerald-500"></div>
+      <div id="base-currency-summary" class="font-mono opacity-80 shrink-0"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- TABLE DROPDOWN MENU (CONTEXT MENU)                                    -->
+<!-- ===================================================================== -->
+<div id="table-context-menu" class="dropdown-panel hidden fixed z-[110] w-60 bg-white text-slate-800 rounded-xl border border-slate-200 shadow-2xl py-1.5 text-xs">
+  <button type="button" data-action="open-csv-import" class="w-full text-left px-3.5 py-2 hover:bg-slate-100 block cursor-pointer">Import data (CSV)</button>
+  <button type="button" data-action="open-rename-table" class="w-full text-left px-3.5 py-2 hover:bg-slate-100 block cursor-pointer">Rename table</button>
+  <button type="button" data-action="toggle-hide-table" class="w-full text-left px-3.5 py-2 hover:bg-slate-100 block cursor-pointer">Hide / Show hidden tables</button>
+  <button type="button" data-action="open-add-field" class="w-full text-left px-3.5 py-2 hover:bg-slate-100 flex items-center justify-between cursor-pointer">
+    <span>Manage fields</span>
+    <span class="px-1.5 py-0.5 rounded bg-blue-50 text-[#166ee1] text-[10px] font-bold">Team</span>
+  </button>
+  <button type="button" data-action="open-duplicate-table" class="w-full text-left px-3.5 py-2 hover:bg-slate-100 block font-medium cursor-pointer">Duplicate table</button>
+  <div class="border-t border-slate-100 my-1"></div>
+  <button type="button" data-action="clear-table-data" class="w-full text-left px-3.5 py-2 hover:bg-amber-50 text-amber-700 block cursor-pointer">Clear data</button>
+  <button type="button" data-action="delete-table" class="w-full text-left px-3.5 py-2 hover:bg-rose-50 text-rose-600 font-semibold block cursor-pointer">Delete table</button>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL BACKDROP                                                        -->
+<!-- ===================================================================== -->
+<div id="modal-backdrop" data-action="backdrop-close" class="hidden fixed inset-0 z-[130] bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-content" class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto custom-scroll"></div>
+</div>
+
+
+  <!-- Firebase SDK (compat build; configured in FIREBASE_CONFIG below) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/data.js?v=202612220958"></script>
+  <script src="js/state.js?v=202612220958"></script>
+  <script src="js/footer-pages.js?v=202612220958"></script>
+  <script src="js/i18n.js?v=202612220958"></script>
+  <script src="js/i18n-dict.js?v=202612220958"></script>
+  <script src="js/i18n-footer.js?v=202612220958"></script>
+  <script src="js/email-config.js?v=202612220958"></script>
+  <script src="js/firebase.js?v=202612220958"></script>
+  <script src="js/sharing.js?v=202612220958"></script>
+  <script src="js/editing.js?v=202612220958"></script>
+  <script src="js/routing.js?v=202612220958"></script>
+  <script src="js/auth.js?v=202612220958"></script>
+  <script src="js/utils.js?v=202612220958"></script>
+  <script src="js/date-engine.js?v=202612220958"></script>
+  <script src="js/gdrive-config.js?v=202612220958"></script>
+  <script src="js/gdrive-backup.js?v=202612220958"></script>
+  <script src="js/workspaces.js?v=202612220958"></script>
+  <script src="js/base-customization.js?v=202612220958"></script>
+  <script src="js/templates-industry.js?v=202612220958"></script>
+  <script src="js/templates.js?v=202612220958"></script>
+  <script src="js/landing.js?v=202612220958"></script>
+  <script src="js/dashboard-analytics.js?v=202612220958"></script>
+  <script src="js/base-editor.js?v=202612220958"></script>
+  <script src="js/longtext-editor.js?v=202612220958"></script>
+  <script src="js/field-roles.js?v=202612220958"></script>
+  <script src="js/analytics-engine.js?v=202612220958"></script>
+  <script src="js/analytics-catalog.js?v=202612220958"></script>
+  <script src="js/analytics-dnd.js?v=202612220958"></script>
+  <script src="js/field-options.js?v=202612220958"></script>
+  <script src="js/view-tools.js?v=202612220958"></script>
+  <script src="js/field-modal.js?v=202612220958"></script>
+  <script src="js/row-menu.js?v=202612220958"></script>
+  <script src="js/column-select.js?v=202612220958"></script>
+  <script src="js/attachments.js?v=202612220958"></script>
+  <script src="js/profile.js?v=202612220958"></script>
+  <script src="js/teams.js?v=202612220958"></script>
+  <script src="js/chat.js?v=202612220958"></script>
+  <script src="js/ai.js?v=202612220958"></script>
+  <script src="js/events.js?v=202612220958"></script>
+  <script src="js/main.js?v=202612220958"></script>
+</body>
+</html>
