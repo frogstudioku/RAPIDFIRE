@@ -166,7 +166,7 @@
       ai.rows.forEach(raw => { const rec = sanitizeAiRow(tbl, raw); if (rec) added.push(rec); });
       if (added.length) {
         pushUndo();
-        tbl.records.push(...added);
+        added.forEach(r => { if (typeof applyAutoNumbers === 'function') applyAutoNumbers(tbl, r); tbl.records.push(r); });
         saveState();
         syncBaseToGoogleDrive(base.id, 'Tambah baris via Core AI');
         renderBaseEditor();
@@ -252,7 +252,7 @@
         const cf = tbl.fields.find(f => f.type === 'currency');
         newRec[cf.id] = 3500000;
       }
-      tbl.records.push(newRec);
+      if (typeof applyAutoNumbers === 'function') applyAutoNumbers(tbl, newRec); tbl.records.push(newRec);
       saveState();
       syncBaseToGoogleDrive(base.id, 'Tambah baris via Core AI');
       renderBaseEditor();

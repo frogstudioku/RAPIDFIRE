@@ -227,7 +227,7 @@
                       data-field-id="${field.id}"
                       class="px-2.5 py-2.5 border-r ${borderCls} relative group select-none">
                     <div class="flex items-center justify-between gap-1.5 pr-2">
-                      <span class="flex-1 text-left truncate" title="${esc(field.name)}">
+                      <span class="flex-1 text-left truncate" title="${esc(field.name)}${field.hint ? ' — ' + esc(field.hint) : ''}">
                         ${iconHint}${esc(field.name)}
                       </span>
                       ${SORT[table.id] && SORT[table.id].fieldId === field.id ? `<span class="col-sort-ind" title="Sorted">${SORT[table.id].dir === 'desc' ? '↓' : '↑'}</span>` : ''}

@@ -107,6 +107,7 @@
           icon: 'rocket'
         }
       ];
+      if (typeof INDUSTRY_TEMPLATES !== 'undefined') INDUSTRY_TEMPLATES.forEach(t => templates.push({ id: t.id, badge: t.badge + ' · ' + t.cols.length + ' Kolom', name: t.name, desc: t.desc, color: t.color, icon: t.icon }));
       basesGridEl.innerHTML = templates.map(tpl => `
         <div class="tpl-card rounded-2xl bg-white border border-slate-200 hover:border-[#166ee1] shadow-2xs flex flex-col justify-between overflow-hidden">
           <div>
@@ -241,6 +242,7 @@
           <select id="new-base-template" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
             <option value="blank" ${prefillTemplateId === 'blank' ? 'selected' : ''}>Standard Project Table (Default)</option>
             <option value="tpl-marcom-tracker" ${prefillTemplateId === 'tpl-marcom-tracker' ? 'selected' : ''}>Campaign &amp; Marcom Ticket Tracker (12 Kolom + Work Duration Hari Kerja)</option>
+            ${(typeof INDUSTRY_TEMPLATES !== 'undefined' ? INDUSTRY_TEMPLATES : []).map(t => `<option value="${t.id}" ${prefillTemplateId === t.id ? 'selected' : ''}>${esc(t.badge)} — ${esc(t.name)} (${t.cols.length} Kolom)</option>`).join('')}
           </select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">

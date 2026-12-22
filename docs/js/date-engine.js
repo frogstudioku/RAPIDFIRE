@@ -85,7 +85,9 @@
           || table.fields.find(f => f.id === 'f_ticket_accepted' || f.id === 'f_accepted');
 
         if (endField && startField) {
-          const days = calculateWorkingDays(rec[startField.id], rec[endField.id]);
+          const fv = f => (f.type === 'created_time' ? String(rec._createdAt || '').split(' ')[0]
+            : f.type === 'modified_time' ? String(rec._modifiedAt || rec._createdAt || '').split(' ')[0] : rec[f.id]);
+          const days = calculateWorkingDays(fv(startField), fv(endField));
           return days === '' ? '' : `${days} hari`;
         }
         return '';
@@ -104,6 +106,8 @@
       if (!/^[0-9+\-*/().\s]+$/.test(expr)) return '';
       const result = Function(`"use strict"; return (${expr});`)();
       if (!Number.isFinite(result)) return '';
+      if (targetField && targetField.formulaFormat === 'percent') return (Math.round(result * 10) / 10).toLocaleString('id-ID') + '%';
+      if (targetField && targetField.formulaFormat === 'number') return (Math.round(result * 100) / 100).toLocaleString('id-ID');
       return formatRupiah(result);
     } catch {
       return '';

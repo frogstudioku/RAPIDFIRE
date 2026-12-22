@@ -78,6 +78,7 @@
     const rec = { id: 'r-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), _createdAt: nowTimestamp(), _comments: [] };
     // Baris baru benar-benar kosong (tanpa data contoh); checkbox mulai dari tidak dicentang.
     tbl.fields.forEach(f => { if (f.type === 'checkbox') rec[f.id] = false; });
+    if (typeof applyAutoNumbers === 'function') applyAutoNumbers(tbl, rec);
     return rec;
   }
 

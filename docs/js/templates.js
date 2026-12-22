@@ -118,7 +118,8 @@
   function createBaseInstance(name, workspaceId, color, templateId = 'blank', icon = 'initials') {
     const newBaseId = 'base-' + Date.now();
     const firstTblId = 'tbl-' + Date.now();
-    const firstTable = templateId === 'tpl-marcom-tracker'
+    const indTable = (typeof buildIndustryTable === 'function') ? buildIndustryTable(templateId, firstTblId) : null;
+    const firstTable = indTable ? indTable : templateId === 'tpl-marcom-tracker'
       ? buildMarcomTicketTrackerTable(firstTblId)
       : {
           id: firstTblId,

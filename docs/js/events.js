@@ -659,7 +659,7 @@
         rec[firstTextField.id] = cols[0] || `Imported Row ${i + 1}`;
         if (cols[1] && tbl.fields.some(f => f.id === 'f_status')) rec.f_status = cols[1];
         if (currField && cols[2]) rec[currField.id] = Number(String(cols[2]).replace(/[^0-9.-]/g, '')) || 0;
-        tbl.records.push(rec);
+        if (typeof applyAutoNumbers === 'function') applyAutoNumbers(tbl, rec); tbl.records.push(rec);
       });
       saveState();
       syncBaseToGoogleDrive(base.id, `Impor CSV ke tabel "${tbl.name}"`);
@@ -783,7 +783,7 @@
       }
       pushUndo();
       const newRec = blankRecord(tbl);
-      tbl.records.push(newRec);
+      if (typeof applyAutoNumbers === 'function') applyAutoNumbers(tbl, newRec); tbl.records.push(newRec);
       saveState();
       syncBaseToGoogleDrive(base.id, `Tambah baris baru di "${tbl.name}"`);
       renderBaseEditor();
@@ -1024,7 +1024,7 @@
       newRec[firstText.id] = titleVal;
       if (tbl.fields.some(f => f.id === 'f_status')) newRec.f_status = 'To do';
       if (currFld) newRec[currFld.id] = budgetVal;
-      tbl.records.push(newRec);
+      if (typeof applyAutoNumbers === 'function') applyAutoNumbers(tbl, newRec); tbl.records.push(newRec);
       saveState();
       syncBaseToGoogleDrive(base.id, `Input baru dari Form Publik (${titleVal})`);
       closeModal();
