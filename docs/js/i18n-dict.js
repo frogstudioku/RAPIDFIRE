@@ -1003,8 +1003,8 @@
 "Tambah baris baru"
 ],
 [
-"12 Columns · Automatic Working Days",
-"12 Kolom · Hari Kerja Otomatis"
+"Automatic Working Days",
+"Hari Kerja Otomatis"
 ],
 [
 "Cumulative Budget (Rp)",
@@ -1035,12 +1035,12 @@
 "Cakupan Base & Kolom"
 ],
 [
-"Campaign & Marcom Ticket Tracker (12 Columns)",
-"Campaign & Marcom Ticket Tracker (12 Kolom)"
+"Campaign & Marcom Ticket Tracker",
+"Campaign & Marcom Ticket Tracker"
 ],
 [
-"Campaign & Marcom Ticket Tracker (12 Columns + Working-Day Work Duration)",
-"Campaign & Marcom Ticket Tracker (12 Kolom + Work Duration Hari Kerja)"
+"Campaign & Marcom Ticket Tracker (with Working-Day Work Duration)",
+"Campaign & Marcom Ticket Tracker (+ Work Duration Hari Kerja)"
 ],
 [
 "Example: Marketing & Creative Studio 2026",

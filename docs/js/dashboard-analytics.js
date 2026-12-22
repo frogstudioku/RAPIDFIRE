@@ -84,8 +84,8 @@
       const templates = [
         {
           id: 'tpl-marcom-tracker',
-          badge: '12 Kolom · Hari Kerja Otomatis',
-          name: 'Campaign & Marcom Ticket Tracker (12 Kolom)',
+          badge: 'Hari Kerja Otomatis',
+          name: 'Campaign & Marcom Ticket Tracker',
           desc: 'Pantau tiket campaign & marcom, status pengerjaan, dan durasi hari kerja otomatis.',
           color: '#ea580c',
           icon: 'ticket'
@@ -241,7 +241,7 @@
           <label class="block text-xs font-semibold mb-1">Pilih Template Struktur Tabel</label>
           <select id="new-base-template" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
             <option value="blank" ${prefillTemplateId === 'blank' ? 'selected' : ''}>Standard Project Table (Default)</option>
-            <option value="tpl-marcom-tracker" ${prefillTemplateId === 'tpl-marcom-tracker' ? 'selected' : ''}>Campaign &amp; Marcom Ticket Tracker (12 Kolom + Work Duration Hari Kerja)</option>
+            <option value="tpl-marcom-tracker" ${prefillTemplateId === 'tpl-marcom-tracker' ? 'selected' : ''}>Campaign &amp; Marcom Ticket Tracker (+ Work Duration Hari Kerja)</option>
             ${(typeof INDUSTRY_TEMPLATES !== 'undefined' ? INDUSTRY_TEMPLATES : []).map(t => `<option value="${t.id}" ${prefillTemplateId === t.id ? 'selected' : ''}>${esc(t.badge)} — ${esc(t.name)} (${t.cols.length} Kolom)</option>`).join('')}
           </select>
         </div>
